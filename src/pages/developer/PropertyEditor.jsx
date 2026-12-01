@@ -3,9 +3,11 @@ import { useNavigate, useParams, Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import {
   supabase,
-  uploadPropertyPhotos,
   deletePropertyPhoto,
 } from '../../lib/supabase'
+import {
+  announceInvalidFields, describeFailedUploads, storedPhotoUrls, uploadPendingPhotos,
+} from '../../lib/propertySave'
 import { Button, Input, Textarea, Select, LoadingSpinner } from '../../components/ui'
 import { VideoEmbed } from '../../components/VideoEmbed'
 import { isValidVideoUrl } from '../../lib/video'
@@ -65,6 +67,10 @@ const PropertyEditor = () => {
   const navigate = useNavigate()
   const { user } = useAuth()
   const isEditing = !!propertyId
+  // Set once a new listing's row exists, so pressing Save again after a
+  // failed photo upload updates that row instead of inserting a duplicate
+  // (which the unique slug would refuse).
+  const [createdId, setCreatedId] = useState(null)
 
   const fileInputRef = useRef(null)
 
@@ -243,6 +249,7 @@ const PropertyEditor = () => {
       e.external_booking_url = 'Required for short-term rentals'
     }
     setErrors(e)
+    announceInvalidFields(e)
     return Object.keys(e).length === 0
   }
 
@@ -280,12 +287,12 @@ const PropertyEditor = () => {
       }
 
       // Step 1: insert/update the row to get an id
-      let savedId = propertyId
-      if (isEditing) {
+      let savedId = propertyId || createdId
+      if (savedId) {
         const { error } = await supabase
           .from('properties')
           .update(payload)
-          .eq('id', propertyId)
+          .eq('id', savedId)
         if (error) throw error
       } else {
         // Start with empty photo_urls; we'll set them after upload
@@ -296,29 +303,20 @@ const PropertyEditor = () => {
           .single()
         if (error) throw error
         savedId = data.id
+        setCreatedId(data.id)
       }
 
-      // Step 2: upload any new photos
-      const newFiles = photos.filter(p => p.isNew && p.file).map(p => p.file)
-      let uploadedByFile = []
-      if (newFiles.length > 0) {
-        uploadedByFile = await uploadPropertyPhotos(user.id, savedId, newFiles)
-      }
+      // Step 2: upload any new photos. Each photo succeeds or fails on its
+      // own; uploaded ones stop being pending so a retry skips them.
+      const { photos: nextPhotos, failed } = await uploadPendingPhotos({
+        ownerId: user.id, propertyId: savedId, photos,
+      })
+      setPhotos(nextPhotos)
 
-      // Step 3: build the ordered photo_urls array preserving user order
-      const uploadedQueue = [...uploadedByFile]
-      const finalUrls = photos.map(p => {
-        if (p.isNew) {
-          const next = uploadedQueue.shift()
-          return next ? next.url : null
-        }
-        return p.url
-      }).filter(Boolean)
-
-      // Step 4: persist final photo URLs
+      // Step 3-4: persist the uploaded photo URLs in the user's order
       const { error: photoErr } = await supabase
         .from('properties')
-        .update({ photo_urls: finalUrls })
+        .update({ photo_urls: storedPhotoUrls(nextPhotos) })
         .eq('id', savedId)
       if (photoErr) throw photoErr
 
@@ -327,6 +325,13 @@ const PropertyEditor = () => {
         await Promise.all(removedPaths.map(async (url) => {
           try { await deletePropertyPhoto(url) } catch (e) { console.warn('Delete photo failed', e) }
         }))
+        setRemovedPaths([])
+      }
+
+      if (failed.length > 0) {
+        // Stay on the page with the failed photos still pending.
+        toast.error(describeFailedUploads(failed), { duration: 8000 })
+        return
       }
 
       toast.success(isEditing ? 'Property updated' : 'Property created')

@@ -37,6 +37,11 @@ describe('describeLeadNotes', () => {
     ])
   })
 
+  it('says when the visitor was sent on to book', () => {
+    const notes = JSON.stringify({ timeline: '', budget: '', message: '', sent_to_booking: 'Airbnb' })
+    expect(describeLeadNotes(notes)).toEqual([{ label: 'Next step', value: 'Sent to Airbnb to book' }])
+  })
+
   it('shows a plain-text message from a property page as the message', () => {
     expect(describeLeadNotes('Is parking included?')).toEqual([
       { label: 'Message', value: 'Is parking included?' },
