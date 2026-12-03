@@ -8,6 +8,7 @@ import {
   MapPin, ChevronLeft, ChevronRight, X, Download, FileText, Image, ExternalLink,
 } from 'lucide-react'
 import { notifyNewLead } from '../../lib/notifications'
+import { ListingVideos } from '../../components/ListingVideos'
 import { creditTrackingLeadByToken } from '../../lib/tracking'
 import {
   LEAD_INTENTS, INTEREST_LEVELS, TIMELINE_OPTIONS, TIMELINE_LABEL, BUDGET_FIELD, defaultIntentFor,
@@ -103,7 +104,7 @@ const LeadCaptureForm = () => {
             property_images,
             brochure_urls,
             key_selling_points,
-            property:properties(listing_category, external_booking_url, nightly_rate, guest_capacity, booking_platform),
+            property:properties(listing_category, external_booking_url, nightly_rate, guest_capacity, booking_platform, video_urls),
             developer:profiles!developer_id (full_name, company_name, avatar_url)
           `)
           .eq('id', campaignId)
@@ -377,6 +378,8 @@ const LeadCaptureForm = () => {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Left Column - Property Info */}
           <div className="space-y-6">
+            <ListingVideos urls={campaign?.property?.video_urls} />
+
             {/* Property Description */}
             {campaign?.description && (
               <Card>

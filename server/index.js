@@ -12,6 +12,7 @@ import { validateBatch, validateNotification } from './validation.js';
 import { isUuid, resolveLeadNotification } from './leads.js';
 import { EMAIL_TYPES, sendNotification } from './email.js';
 import { registerImageTransformRoute } from './imageTransform.js';
+import { registerVideoLinkRoute } from './videoLinks.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -282,6 +283,9 @@ app.get('/api/health', (req, res) => {
 // Resized/re-encoded property photo variants. Registered before the
 // production static/catch-all block below so it is never shadowed by it.
 registerImageTransformRoute(app);
+
+// Follows TikTok share links to the full video link the player needs.
+registerVideoLinkRoute(app);
 
 /** Surface body-parser and CORS errors as JSON rather than HTML stack traces. */
 app.use((error, req, res, next) => {

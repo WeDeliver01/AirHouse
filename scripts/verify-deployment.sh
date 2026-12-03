@@ -185,6 +185,11 @@ if [ -n "$csp" ]; then
     *"default-src 'self'"*) ok "a Content-Security-Policy is set" ;;
     *) no "the Content-Security-Policy does not restrict default-src" ;;
   esac
+  # Listing videos play in each platform's iframe player.
+  case "$csp" in
+    *frame-src*youtube.com*tiktok.com*instagram.com*) ok "the CSP lets the YouTube, TikTok and Instagram players load" ;;
+    *) no "the CSP blocks listing videos" "Add frame-src for youtube.com, tiktok.com and instagram.com: copy deploy/nginx/airhouse.co.za.conf to the server and reload Nginx." ;;
+  esac
 else
   no "no Content-Security-Policy"
 fi
