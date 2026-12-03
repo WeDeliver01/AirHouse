@@ -5,13 +5,21 @@ import { Card, Button, Input, Textarea, Select, LoadingSpinner, ErrorState, Smar
 import { toast } from 'react-hot-toast'
 import { 
   Building2, User, Mail, Phone, CheckCircle, 
-  MapPin, ChevronLeft, ChevronRight, X, Download, FileText, Image
+  MapPin, ChevronLeft, ChevronRight, X, Download, FileText, Image, ExternalLink,
 } from 'lucide-react'
 import { notifyNewLead } from '../../lib/notifications'
 import { creditTrackingLeadByToken } from '../../lib/tracking'
 import {
   LEAD_INTENTS, INTEREST_LEVELS, TIMELINE_OPTIONS, TIMELINE_LABEL, BUDGET_FIELD, defaultIntentFor,
 } from '../../lib/leadDetails'
+import {
+  bookingPlatformLabel, buildBookingUrl, hasRequiredLeadDetails, safeBookingUrl,
+} from '../../lib/bookingLink'
+
+// Wait at most this long for the creator credit and the developer's email to
+// go out before sending a visitor on to book. Navigating away cancels any
+// request still in flight; the lead itself is already saved by then.
+const BOOKING_HANDOFF_WAIT_MS = 1500
 
 const LeadCaptureForm = () => {
   const { campaignId } = useParams()
@@ -20,9 +28,17 @@ const LeadCaptureForm = () => {
 
   const [campaign, setCampaign] = useState(null)
   const isAccommodation = campaign?.property?.listing_category === 'short_term_rental'
+  // A stay with its own booking page (Airbnb etc.): we take the visitor's
+  // details as a lead, then send them there to book rather than waiting for
+  // the developer to get back to them.
+  const bookingUrl = isAccommodation ? safeBookingUrl(campaign?.property?.external_booking_url) : null
+  const isBookingFlow = Boolean(bookingUrl)
+  const platformLabel = bookingPlatformLabel(campaign?.property?.booking_platform, bookingUrl)
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  // Where the visitor is being sent once their lead is saved (booking flow).
+  const [redirectTo, setRedirectTo] = useState(null)
   const [selectedImageIndex, setSelectedImageIndex] = useState(null)
 
   const [formData, setFormData] = useState({
@@ -143,12 +159,26 @@ const LeadCaptureForm = () => {
     return Object.keys(newErrors).length === 0
   }
 
+  const canBook = hasRequiredLeadDetails(formData)
+
+  const sendToBooking = () => {
+    const destination = buildBookingUrl(bookingUrl, {
+      checkIn: formData.check_in_date,
+      checkOut: formData.check_out_date,
+      guests: formData.guest_count,
+    })
+    setRedirectTo(destination)
+    setSubmitted(true)
+    window.location.assign(destination)
+  }
+
   const CONSENT_TEXT =
     'I agree that my details may be shared with this developer so they can ' +
     'contact me about this property.'
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (isBookingFlow && !canBook) return
     if (!validate()) return
 
     // Bot protection. Neither check inconveniences a real visitor, and both
@@ -156,7 +186,8 @@ const LeadCaptureForm = () => {
     // migration 024 are the real defence; these just cut the obvious noise.
     if (formData.ah_hp_field) {
       // Honeypot filled: silently accept so the bot does not learn why.
-      setSubmitted(true)
+      if (isBookingFlow) sendToBooking()
+      else setSubmitted(true)
       return
     }
 
@@ -199,6 +230,7 @@ const LeadCaptureForm = () => {
           timeline: formData.timeline,
           budget: formData.budget,
           message: formData.message,
+          ...(isBookingFlow ? { sent_to_booking: platformLabel } : {}),
         }),
         source_url: window.location.href,
         status: 'new',
@@ -211,18 +243,30 @@ const LeadCaptureForm = () => {
 
       if (error) throw error
 
-      if (refCode) {
-        creditTrackingLeadByToken(refCode)
-      }
+      const followUps = [
+        refCode ? creditTrackingLeadByToken(refCode) : null,
+        // The developer's notification is raised server-side from the stored
+        // lead, so this public page never supplies a recipient address or
+        // email content. Failure to notify must not fail the submission.
+        notifyNewLead(leadId),
+      ]
 
-      // The developer's notification is raised server-side from the stored
-      // lead, so this public page never supplies a recipient address or email
-      // content. Failure to notify must not fail the visitor's submission.
-      notifyNewLead(leadId)
+      if (isBookingFlow) {
+        // Leaving the page cancels unfinished requests, so give these a
+        // short head start. Both swallow their own errors.
+        await Promise.race([
+          Promise.allSettled(followUps),
+          new Promise((resolve) => setTimeout(resolve, BOOKING_HANDOFF_WAIT_MS)),
+        ])
+        sendToBooking()
+        return
+      }
       setSubmitted(true)
     } catch (error) {
       console.error('Error submitting lead:', error)
-      toast.error('Something went wrong. Please try again.')
+      toast.error(isBookingFlow
+        ? "We couldn't save your details. Please try again."
+        : 'Something went wrong. Please try again.')
     } finally {
       setSubmitting(false)
     }
@@ -233,6 +277,29 @@ const LeadCaptureForm = () => {
 
   if (loading) return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><LoadingSpinner size="lg" text="Loading..." /></div>
   if (fetchError) return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><ErrorState message={fetchError} onRetry={() => window.location.reload()} /></div>
+
+  if (submitted && isBookingFlow) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <Card className="max-w-md w-full text-center">
+          <LoadingSpinner size="lg" />
+          <h2 className="text-xl font-bold text-gray-900 mt-4 mb-2">
+            Taking you to {platformLabel}
+          </h2>
+          <p className="text-gray-600 mb-6">
+            Your details are saved. Pick your dates and book there.
+          </p>
+          <a
+            href={redirectTo || bookingUrl}
+            className="inline-flex items-center justify-center gap-2 text-primary font-semibold underline"
+          >
+            Not moving? Continue to {platformLabel}
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </Card>
+      </div>
+    )
+  }
 
   if (submitted) {
     return (
@@ -372,12 +439,14 @@ const LeadCaptureForm = () => {
           {/* Right Column - Lead Form */}
           <Card>
             <h2 className="text-lg font-semibold mb-1">
-              {isAccommodation ? 'Enquire About This Stay' : 'Request Information'}
+              {isBookingFlow ? 'Book This Stay' : isAccommodation ? 'Enquire About This Stay' : 'Request Information'}
             </h2>
             <p className="text-sm text-gray-500 mb-6">
-              {isAccommodation
-                ? "Tell us your dates and we'll get back to you with availability."
-                : "Fill in your details and we'll get back to you with more information."}
+              {isBookingFlow
+                ? `Add your details, then continue to ${platformLabel} to check availability and book.`
+                : isAccommodation
+                  ? "Tell us your dates and we'll get back to you with availability."
+                  : "Fill in your details and we'll get back to you with more information."}
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -429,13 +498,13 @@ const LeadCaptureForm = () => {
                 <>
                   <div className="grid grid-cols-2 gap-3">
                     <Input
-                      label="Check-in"
+                      label={isBookingFlow ? 'Check-in (Optional)' : 'Check-in'}
                       type="date"
                       value={formData.check_in_date}
                       onChange={(e) => updateField('check_in_date', e.target.value)}
                     />
                     <Input
-                      label="Check-out"
+                      label={isBookingFlow ? 'Check-out (Optional)' : 'Check-out'}
                       type="date"
                       value={formData.check_out_date}
                       onChange={(e) => updateField('check_out_date', e.target.value)}
@@ -443,7 +512,7 @@ const LeadCaptureForm = () => {
                     />
                   </div>
                   <Input
-                    label="Number of Guests"
+                    label={isBookingFlow ? 'Number of Guests (Optional)' : 'Number of Guests'}
                     type="number"
                     min="1"
                     value={formData.guest_count}
@@ -552,14 +621,35 @@ const LeadCaptureForm = () => {
               </div>
 
               {/* Submit */}
-              <Button
-                type="submit"
-                variant="primary"
-                className="w-full"
-                isLoading={submitting}
-              >
-                Submit Enquiry
-              </Button>
+              {isBookingFlow ? (
+                <div>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    className="w-full"
+                    isLoading={submitting}
+                    disabled={!canBook}
+                    aria-describedby="book-stay-hint"
+                  >
+                    Book Stay
+                    <ExternalLink className="w-4 h-4 ml-2" />
+                  </Button>
+                  <p id="book-stay-hint" className="text-xs text-gray-500 text-center mt-2">
+                    {canBook
+                      ? `You'll continue to ${platformLabel} to book.`
+                      : 'Add your name, email and phone number and tick the box above to continue.'}
+                  </p>
+                </div>
+              ) : (
+                <Button
+                  type="submit"
+                  variant="primary"
+                  className="w-full"
+                  isLoading={submitting}
+                >
+                  Submit Enquiry
+                </Button>
+              )}
 
               {/* Privacy Note (POPIA) */}
               <p className="text-xs text-gray-500 text-center">

@@ -7,6 +7,7 @@ import { Building2, User, Mail, Phone, MapPin, CheckCircle, ExternalLink } from 
 import { recordPageView, recordOutboundClick } from '../../lib/siteAnalytics'
 import { formatCurrency } from '../../lib/utils'
 import { notifyNewLead } from '../../lib/notifications'
+import { bookingPlatformLabel, safeBookingUrl } from '../../lib/bookingLink'
 
 const TYPE_LABEL = {
   getaway_stay: 'Getaway Stay',
@@ -72,7 +73,7 @@ const ListingLanding = () => {
   }, [slug])
 
   const isShortTermRental = property?.listing_category === 'short_term_rental'
-  const canRedirect = isShortTermRental && !!property?.external_booking_url
+  const canRedirect = isShortTermRental && !!safeBookingUrl(property?.external_booking_url)
 
   const browseUrl = property ? `/properties?type=${property.property_type}` : '/properties'
   const typeLabel = property ? (TYPE_LABEL[property.property_type] || 'Properties') : ''
@@ -84,7 +85,7 @@ const ListingLanding = () => {
     // Give the analytics write a brief head start before navigating away;
     // it is fire-and-forget either way, this just improves delivery odds.
     setTimeout(() => {
-      window.location.href = property.external_booking_url
+      window.location.href = safeBookingUrl(property.external_booking_url)
     }, 150)
   }
 
@@ -216,7 +217,7 @@ const ListingLanding = () => {
                 <>
                   <h2 className="text-lg font-semibold mb-1">Ready to book?</h2>
                   <p className="text-sm text-on-surface-variant mb-6">
-                    You'll continue on {property.booking_platform || 'our booking partner'} to complete your booking.
+                    You'll continue on {bookingPlatformLabel(property.booking_platform, property.external_booking_url)} to complete your booking.
                   </p>
                   <Button
                     variant="primary"
@@ -224,7 +225,7 @@ const ListingLanding = () => {
                     isLoading={redirecting}
                     onClick={handleContinueToBook}
                   >
-                    Continue to book on {property.booking_platform || 'booking site'}
+                    Continue to book on {bookingPlatformLabel(property.booking_platform, property.external_booking_url)}
                     <ExternalLink className="w-4 h-4 ml-2" />
                   </Button>
                 </>

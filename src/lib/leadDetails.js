@@ -66,7 +66,8 @@ const labelFor = (options, value) => options.find((o) => o.value === value)?.lab
 /**
  * Turn a lead's stored `notes` into labelled rows for display.
  *
- * Campaign enquiries store JSON ({ intent, timeline, budget, message });
+ * Campaign enquiries store JSON ({ intent, timeline, budget, message }, plus
+ * sent_to_booking when the visitor was sent on to Airbnb etc. to book);
  * enquiries from a property's own page store the message as plain text.
  */
 export const describeLeadNotes = (notes) => {
@@ -99,6 +100,9 @@ export const describeLeadNotes = (notes) => {
   }
   if (parsed.message) {
     rows.push({ label: 'Message', value: parsed.message })
+  }
+  if (parsed.sent_to_booking) {
+    rows.push({ label: 'Next step', value: `Sent to ${parsed.sent_to_booking} to book` })
   }
   return rows
 }
