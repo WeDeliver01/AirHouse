@@ -417,6 +417,19 @@ The CSP allows `connect-src` to `https://*.supabase.co` only. A Supabase
 custom domain, or any other API the app talks to, has to be added to the
 `Content-Security-Policy` line in `deploy/nginx/airhouse.co.za.conf`.
 
+**Listing videos show a blank or grey box.**
+
+The players are iframes from YouTube, TikTok and Instagram, allowed by the
+CSP's `frame-src`. Nginx only picks up a change to that line when the file is
+copied to the server and reloaded:
+
+```bash
+sudo cp /srv/airhouse/deploy/nginx/airhouse.co.za.conf /etc/nginx/sites-available/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+`./scripts/verify-deployment.sh` reports it if the players are still blocked.
+
 **Auth emails link to localhost.**
 
 Step 5 was skipped. Fix the Site URL in Supabase.

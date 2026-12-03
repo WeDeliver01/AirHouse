@@ -10,7 +10,7 @@ import {
 } from '../../lib/propertySave'
 import { Button, Input, Textarea, Select, LoadingSpinner } from '../../components/ui'
 import { VideoEmbed } from '../../components/VideoEmbed'
-import { isValidVideoUrl } from '../../lib/video'
+import { isTikTokShortLink, isValidVideoUrl, resolveVideoUrl } from '../../lib/video'
 import { toast } from 'react-hot-toast'
 import {
   ArrowLeft, Upload, ChevronUp, ChevronDown, Trash2, Save, Plus, Video,
@@ -219,14 +219,18 @@ const PropertyEditor = () => {
   }
 
   // Video handlers
-  const addVideoUrl = () => {
-    const url = videoUrlInput.trim()
-    if (!url) return
-    if (!isValidVideoUrl(url)) {
+  const addVideoUrl = async () => {
+    const typed = videoUrlInput.trim()
+    if (!typed) return
+    if (!isValidVideoUrl(typed)) {
       setVideoUrlError('Must be a YouTube, TikTok or Instagram link')
       return
     }
-    if (videos.includes(url)) {
+    // A TikTok share link (vt.tiktok.com/...) is stored as the full video
+    // link, which the player needs. If it cannot be followed right now, keep
+    // the share link: the player tries again when the video is shown.
+    const url = isTikTokShortLink(typed) ? (await resolveVideoUrl(typed)) || typed : typed
+    if (videos.includes(url) || videos.includes(typed)) {
       setVideoUrlError('That video is already added')
       return
     }

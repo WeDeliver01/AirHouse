@@ -8,6 +8,7 @@ import { recordPageView, recordOutboundClick } from '../../lib/siteAnalytics'
 import { formatCurrency } from '../../lib/utils'
 import { notifyNewLead } from '../../lib/notifications'
 import { bookingPlatformLabel, safeBookingUrl } from '../../lib/bookingLink'
+import { ListingVideos } from '../../components/ListingVideos'
 
 const TYPE_LABEL = {
   getaway_stay: 'Getaway Stay',
@@ -48,7 +49,7 @@ const ListingLanding = () => {
             id, slug, title, description, price_zar, location_city, location_suburb,
             bedrooms, bathrooms, property_type, listing_category,
             nightly_rate, guest_capacity, external_booking_url, booking_platform,
-            photo_urls, developer_id,
+            photo_urls, video_urls, developer_id,
             developer:profiles!developer_id (full_name, company_name)
           `)
           .eq('slug', slug)
@@ -196,6 +197,7 @@ const ListingLanding = () => {
 
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="space-y-6">
+            <ListingVideos urls={property.video_urls} />
             {property.description && (
               <Card>
                 <h3 className="font-semibold mb-3">About This Listing</h3>
