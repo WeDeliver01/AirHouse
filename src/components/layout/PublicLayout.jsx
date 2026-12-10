@@ -2,76 +2,65 @@ import { Outlet, Link } from 'react-router-dom'
 import Navbar from './Navbar'
 import { COMPANY, formatAddress } from '../../data/companyInfo'
 import { openCookieSettings } from '../CookieConsentBanner'
+import Logo from '../brand/Logo'
+
+const linkCls = 'text-on-surface-variant hover:text-on-surface transition-colors'
 
 const PublicLayout = () => {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
       <Navbar />
       <main className="flex-grow">
         <Outlet />
       </main>
 
-      {/* Footer */}
-      <footer className="w-full bg-surface-container-lowest">
-        <div className="h-1.5 w-full bg-primary" aria-hidden />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            {/* Brand + ECTA s.43 business identity */}
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-3">
-                <img src="/logo.png" alt="AirHouse" className="w-7 h-7 object-contain" />
-                <span className="font-bold text-primary">{COMPANY.tradingName}</span>
-              </div>
-              <p className="font-body-sm text-body-sm text-on-surface-variant mb-2">
-                {COMPANY.legalName}
-                {' · '}Registration No. {COMPANY.regNumber}
-              </p>
-              <p className="font-body-sm text-body-sm text-on-surface-variant mb-2">
-                {formatAddress()}
-              </p>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">
-                <a className="hover:text-primary" href={`mailto:${COMPANY.email.support}`}>{COMPANY.email.support}</a>
-                {' · '}
-                <a className="hover:text-primary" href={`tel:${COMPANY.phone.replace(/\s+/g, '')}`}>{COMPANY.phone}</a>
+      <footer className="w-full bg-surface-container-low border-t border-black/[0.05]">
+        <div className="max-w-content mx-auto px-5 sm:px-8 pt-14 pb-10">
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-10 mb-12">
+            <div className="col-span-2 md:col-span-6">
+              <Logo size={28} />
+              <p className="mt-4 text-[14px] leading-relaxed text-on-surface-variant max-w-sm">
+                Shareable listing pages and creator-led campaigns that turn
+                attention into real enquiries for stays, homes and developments.
               </p>
             </div>
 
-            {/* Legal column */}
-            <div>
-              <p className="font-label-lg text-label-lg text-on-surface mb-3">Legal</p>
-              <ul className="space-y-2 font-body-sm text-body-sm">
-                <li><Link to="/legal/terms" className="text-on-surface-variant hover:text-primary">Terms of Service</Link></li>
-                <li><Link to="/legal/privacy" className="text-on-surface-variant hover:text-primary">Privacy Policy</Link></li>
-                <li><Link to="/legal/cookies" className="text-on-surface-variant hover:text-primary">Cookie Policy</Link></li>
-                <li><Link to="/legal/refunds" className="text-on-surface-variant hover:text-primary">Refund Policy</Link></li>
-                <li><Link to="/legal/aup" className="text-on-surface-variant hover:text-primary">Acceptable Use</Link></li>
-                <li><Link to="/legal/paia" className="text-on-surface-variant hover:text-primary">PAIA Manual</Link></li>
+            <div className="md:col-span-3">
+              <p className="text-[12px] font-semibold text-on-surface mb-4">Legal</p>
+              <ul className="space-y-2.5 text-[13px]">
+                <li><Link to="/legal/terms" className={linkCls}>Terms of Service</Link></li>
+                <li><Link to="/legal/privacy" className={linkCls}>Privacy Policy</Link></li>
+                <li><Link to="/legal/cookies" className={linkCls}>Cookie Policy</Link></li>
+                <li><Link to="/legal/refunds" className={linkCls}>Refund Policy</Link></li>
+                <li><Link to="/legal/aup" className={linkCls}>Acceptable Use</Link></li>
+                <li><Link to="/legal/paia" className={linkCls}>PAIA Manual</Link></li>
               </ul>
             </div>
 
-            {/* Help column */}
-            <div>
-              <p className="font-label-lg text-label-lg text-on-surface mb-3">Help</p>
-              <ul className="space-y-2 font-body-sm text-body-sm">
-                <li><Link to="/help" className="text-on-surface-variant hover:text-primary">Help Centre</Link></li>
-                <li><Link to="/legal" className="text-on-surface-variant hover:text-primary">All Policies</Link></li>
+            <div className="md:col-span-3">
+              <p className="text-[12px] font-semibold text-on-surface mb-4">Help</p>
+              <ul className="space-y-2.5 text-[13px]">
+                <li><Link to="/help" className={linkCls}>Help Centre</Link></li>
+                <li><Link to="/legal" className={linkCls}>All Policies</Link></li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={openCookieSettings}
-                    className="text-on-surface-variant hover:text-primary"
-                  >
+                  <button type="button" onClick={openCookieSettings} className={linkCls}>
                     Cookie Settings
                   </button>
                 </li>
-                <li><a href={`mailto:${COMPANY.email.support}`} className="text-on-surface-variant hover:text-primary">Contact Support</a></li>
+                <li><a href={`mailto:${COMPANY.email.support}`} className={linkCls}>Contact Support</a></li>
               </ul>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-            <p className="font-label-md text-label-md text-on-surface-variant">
+          <div className="pt-6 border-t border-black/[0.08] flex flex-col lg:flex-row justify-between gap-3 text-[12px] leading-relaxed text-on-surface-variant">
+            <p>
               © {new Date().getFullYear()} {COMPANY.tradingName}. All rights reserved. Governed by {COMPANY.governingLaw}.
+            </p>
+            <p className="lg:text-right">
+              {COMPANY.legalName} · Reg. {COMPANY.regNumber} · {formatAddress()} ·{' '}
+              <a className="hover:text-on-surface" href={`mailto:${COMPANY.email.support}`}>{COMPANY.email.support}</a>
+              {' · '}
+              <a className="hover:text-on-surface" href={`tel:${COMPANY.phone.replace(/\s+/g, '')}`}>{COMPANY.phone}</a>
             </p>
           </div>
         </div>

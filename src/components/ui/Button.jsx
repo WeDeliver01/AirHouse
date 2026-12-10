@@ -15,8 +15,9 @@ const Button = forwardRef(({
     primary: 'btn-primary',
     secondary: 'btn-secondary',
     danger: 'btn-danger',
-    ghost: 'bg-transparent border-transparent hover:bg-gray-100',
-    link: 'bg-transparent border-transparent text-primary hover:underline p-0',
+    accent: 'btn-accent',
+    ghost: 'bg-transparent border-transparent hover:bg-surface-container-low',
+    link: 'bg-transparent border-transparent text-secondary hover:underline p-0 h-auto',
   }
 
   const sizes = {
@@ -39,7 +40,7 @@ const Button = forwardRef(({
       {...props}
     >
       {isLoading && (
-        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+        <Loader2 className="w-4 h-4 animate-spin" />
       )}
       {children}
     </button>

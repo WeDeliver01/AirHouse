@@ -19,7 +19,7 @@ export default function TopAppBar({
       className={cn(
         sticky && 'sticky top-0 z-40',
         'flex items-center justify-between gap-md px-md py-sm',
-        'bg-surface/85 backdrop-blur border-b border-outline-variant',
+        'glass border-b border-black/[0.06]',
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ export function TopAppBarIconButton({ icon, label, onClick, className, ...props 
       onClick={onClick}
       aria-label={label}
       className={cn(
-        'inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant',
+        'inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant',
         'hover:bg-surface-variant hover:text-on-surface transition-colors',
         className,
       )}

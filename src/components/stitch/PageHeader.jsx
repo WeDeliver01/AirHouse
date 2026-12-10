@@ -24,15 +24,15 @@ export default function PageHeader({
     >
       <div className="min-w-0">
         {eyebrow && (
-          <div className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant mb-xs">
+          <div className="text-[13px] font-semibold text-secondary mb-1.5">
             {eyebrow}
           </div>
         )}
         {title && (
-          <h1 className="font-headline-lg text-headline-lg text-on-surface">{title}</h1>
+          <h1 className="text-[30px] sm:text-[34px] leading-[1.1] font-bold tracking-[-0.03em] text-on-surface">{title}</h1>
         )}
         {description && (
-          <p className="font-body-md text-body-md text-on-surface-variant mt-sm max-w-2xl">
+          <p className="text-[16px] leading-relaxed text-on-surface-variant mt-2 max-w-2xl">
             {description}
           </p>
         )}

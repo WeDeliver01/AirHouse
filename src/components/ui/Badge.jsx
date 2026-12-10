@@ -7,7 +7,8 @@ const Badge = ({
   ...props 
 }) => {
   const variants = {
-    primary: 'bg-primary-soft text-primary',
+    primary: 'bg-primary-soft text-on-surface',
+    accent: 'bg-secondary-container text-on-secondary-container',
     success: 'bg-success-soft text-success',
     warning: 'bg-warning-soft text-warning',
     danger: 'bg-danger-soft text-danger',

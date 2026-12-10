@@ -1,6 +1,5 @@
 import { forwardRef, useId } from 'react'
 import { cn } from '../../lib/utils'
-import { ChevronDown } from 'lucide-react'
 
 const Select = forwardRef(({
   id,
@@ -20,7 +19,7 @@ const Select = forwardRef(({
   return (
     <div className="w-full">
       {label && (
-        <label htmlFor={controlId} className="block text-xs text-gray-500 mb-1.5 font-medium uppercase tracking-wide">
+        <label htmlFor={controlId} className="label">
           {label}
         </label>
       )}
@@ -29,11 +28,11 @@ const Select = forwardRef(({
         id={controlId}
           ref={ref}
           className={cn(
-            'w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white',
-            'focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary',
-            'appearance-none cursor-pointer pr-10',
+            'w-full h-11 px-4 rounded-xl border border-outline-variant text-sm bg-white text-on-surface',
+            'hover:border-outline focus:outline-none focus:border-secondary',
+            'appearance-none cursor-pointer',
             'transition-all duration-200',
-            error && 'border-red-500 focus:ring-red-200 focus:border-red-500',
+            error && 'border-danger focus:border-danger',
             className
           )}
           style={{ WebkitAppearance: 'none', MozAppearance: 'none' }}
@@ -54,12 +53,11 @@ const Select = forwardRef(({
             </>
           )}
         </select>
-        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
       </div>
       {(error || helperText) && (
         <p className={cn(
           'mt-1.5 text-xs',
-          error ? 'text-red-500' : 'text-gray-500'
+          error ? 'text-danger' : 'text-on-surface-variant'
         )}>
           {error || helperText}
         </p>

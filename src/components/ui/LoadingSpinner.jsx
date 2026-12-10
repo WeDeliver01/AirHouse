@@ -15,17 +15,17 @@ const LoadingSpinner = ({
 
   return (
     <div className={cn('flex flex-col items-center justify-center', className)}>
-      <Loader2 className={cn('animate-spin text-primary', sizes[size])} />
+      <Loader2 className={cn('animate-spin text-on-surface-variant', sizes[size])} strokeWidth={1.8} />
       {text && (
-        <p className="mt-2 text-sm text-text-secondary">{text}</p>
+        <p className="mt-3 text-sm text-on-surface-variant">{text}</p>
       )}
     </div>
   )
 }
 
 export const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center">
-    <LoadingSpinner size="lg" text="Loading..." />
+  <div className="min-h-screen flex items-center justify-center bg-background">
+    <LoadingSpinner size="lg" />
   </div>
 )
 

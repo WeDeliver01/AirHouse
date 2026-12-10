@@ -29,7 +29,7 @@ export const Dropdown = ({
       {isOpen && (
         <div
           className={cn(
-            'absolute top-full mt-1 min-w-[200px] bg-white border border-border rounded-card shadow-lg py-1 z-50 animate-fade-in',
+            'absolute top-full mt-2 min-w-[220px] bg-white/95 backdrop-blur-xl border border-black/[0.06] rounded-2xl shadow-xl p-1.5 z-50 animate-scale-in',
             align === 'right' ? 'right-0' : 'left-0',
             className
           )}
@@ -54,10 +54,10 @@ export const DropdownItem = ({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        'flex items-center gap-2 w-full px-4 py-2 text-sm text-left transition-colors',
+        'flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm text-left transition-colors',
         danger 
           ? 'text-danger hover:bg-danger-soft' 
-          : 'text-text-primary hover:bg-gray-50',
+          : 'text-on-surface hover:bg-surface-container-low',
         disabled && 'opacity-50 cursor-not-allowed',
         className
       )}
@@ -69,7 +69,7 @@ export const DropdownItem = ({
 }
 
 export const DropdownDivider = () => (
-  <div className="border-t border-border my-1" />
+  <div className="border-t border-outline-variant my-1.5 mx-2" />
 )
 
 export default Dropdown

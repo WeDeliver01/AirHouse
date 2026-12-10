@@ -2,16 +2,16 @@ import { cn } from '../../lib/utils'
 import Icon from './Icon'
 
 /**
- * Stitch Chip — small, non-rounded rectangle for status, tags, filters.
- * Per DESIGN.md: light tint of the status color, darker text variant.
+ * Chip: small pill for status, tags and filters. Soft tint of the status
+ * colour with a darker text tone.
  */
 const TONES = {
-  neutral:   'bg-surface-variant text-on-surface-variant',
-  primary:   'bg-primary-container/20 text-primary',
+  neutral:   'bg-surface-container text-on-surface-variant',
+  primary:   'bg-primary text-on-primary',
   secondary: 'bg-secondary-container text-on-secondary-container',
   tertiary:  'bg-tertiary-fixed text-on-tertiary-fixed-variant',
-  success:   'bg-secondary-container text-on-secondary-container',
-  warning:   'bg-error-container text-on-error-container',
+  success:   'bg-success-soft text-success',
+  warning:   'bg-warning-soft text-warning',
   danger:    'bg-error-container text-on-error-container',
 }
 
@@ -26,7 +26,7 @@ export default function Chip({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-xs px-sm py-xs rounded font-label-md text-label-md',
+        'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] leading-4 font-medium',
         TONES[tone] || TONES.neutral,
         className,
       )}

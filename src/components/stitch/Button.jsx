@@ -4,24 +4,26 @@ import Icon from './Icon'
 
 const VARIANTS = {
   primary:
-    'bg-secondary text-on-secondary hover:opacity-90 active:opacity-80 disabled:bg-surface-container-high disabled:text-on-surface-variant',
+    'bg-primary text-on-primary hover:bg-black shadow-sm disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:shadow-none',
   secondary:
-    'bg-primary text-on-primary hover:opacity-90 active:opacity-80 disabled:bg-surface-container-high disabled:text-on-surface-variant',
+    'bg-white text-on-surface border border-black/[0.08] shadow-xs hover:bg-surface-container-low disabled:text-on-surface-variant',
+  accent:
+    'bg-secondary text-on-secondary hover:bg-blue-700 shadow-sm disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:shadow-none',
   ghost:
-    'bg-transparent text-on-surface border border-outline hover:bg-surface-variant active:bg-surface-container-high disabled:text-on-surface-variant disabled:border-outline-variant',
+    'bg-transparent text-on-surface hover:bg-surface-container-low active:bg-surface-container disabled:text-on-surface-variant',
   destructive:
-    'bg-error text-on-error hover:opacity-90 active:opacity-80 disabled:bg-surface-container-high disabled:text-on-surface-variant',
+    'bg-error text-on-error hover:opacity-90 disabled:bg-surface-container-high disabled:text-on-surface-variant',
 }
 
 const SIZES = {
-  sm: 'px-sm py-xs text-label-md font-label-md',
-  md: 'px-md py-sm text-label-lg font-label-lg',
-  lg: 'px-lg py-sm text-label-lg font-label-lg',
+  sm: 'h-8 px-3.5 text-[13px] font-medium',
+  md: 'h-10 px-5 text-[14px] font-medium',
+  lg: 'h-12 px-7 text-[15px] font-medium',
 }
 
 /**
- * Stitch Button — primary | secondary | ghost | destructive.
- * Always rectangular with `rounded` (4px) per the Stitch DESIGN.md shape language.
+ * Button: primary (ink) | secondary (white, hairline) | accent (blue) |
+ * ghost | destructive. Pill shaped, with a subtle press-down scale.
  */
 const Button = forwardRef(function Button(
   {
@@ -43,7 +45,8 @@ const Button = forwardRef(function Button(
       type={type}
       disabled={disabled}
       className={cn(
-        'inline-flex items-center justify-center gap-sm rounded transition-colors',
+        'inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap tracking-[-0.01em]',
+        'transition-all duration-200 ease-apple active:scale-[0.98] disabled:active:scale-100',
         'disabled:cursor-not-allowed',
         VARIANTS[variant] || VARIANTS.primary,
         SIZES[size] || SIZES.md,

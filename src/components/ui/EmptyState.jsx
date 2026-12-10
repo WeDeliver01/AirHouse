@@ -12,22 +12,22 @@ const EmptyState = ({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center py-12 px-4 text-center',
+        'flex flex-col items-center justify-center py-16 px-4 text-center',
         className
       )}
     >
       {Icon && (
-        <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
-          <Icon className="w-8 h-8 text-text-secondary" />
+        <div className="w-16 h-16 rounded-[20px] bg-white shadow-card border border-black/[0.04] flex items-center justify-center mb-5">
+          <Icon className="w-7 h-7 text-on-surface" strokeWidth={1.6} />
         </div>
       )}
       {title && (
-        <h3 className="text-lg font-semibold text-text-primary mb-2">
+        <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-on-surface mb-1.5">
           {title}
         </h3>
       )}
       {description && (
-        <p className="text-sm text-text-secondary max-w-sm mb-4">
+        <p className="text-[15px] leading-relaxed text-on-surface-variant max-w-sm mb-5">
           {description}
         </p>
       )}

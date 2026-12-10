@@ -1,6 +1,5 @@
 import { forwardRef, useId } from 'react'
 import { cn } from '../../lib/utils'
-import Icon from './Icon'
 
 /**
  * Stitch Select — wraps the native <select> with the Stitch field skin.
@@ -27,7 +26,7 @@ const Select = forwardRef(function Select(
       {label && (
         <label
           htmlFor={inputId}
-          className="block font-label-md text-label-md uppercase tracking-wider text-on-surface-variant mb-xs"
+          className="block text-[13px] font-medium tracking-[-0.005em] text-on-surface mb-1.5"
         >
           {label}
         </label>
@@ -37,12 +36,12 @@ const Select = forwardRef(function Select(
           id={inputId}
           ref={ref}
           className={cn(
-            'w-full appearance-none bg-surface-container-lowest text-on-surface',
-            'px-sm pr-9 py-sm rounded border font-body-md text-body-md transition-colors',
-            'focus:outline-none focus:ring-0',
+            'w-full h-11 appearance-none bg-white text-on-surface cursor-pointer',
+            'px-3.5 rounded-xl border font-body-md text-body-md transition-all duration-200',
+            'focus:outline-none',
             error
               ? 'border-error focus:border-error'
-              : 'border-outline-variant focus:border-primary',
+              : 'border-outline-variant hover:border-outline focus:border-secondary',
             className,
           )}
           {...props}
@@ -60,11 +59,6 @@ const Select = forwardRef(function Select(
               ))
             : children}
         </select>
-        <Icon
-          name="expand_more"
-          size={18}
-          className="pointer-events-none absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant"
-        />
       </div>
       {(error || helperText) && (
         <p

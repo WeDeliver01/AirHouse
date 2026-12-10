@@ -32,7 +32,7 @@ const OUT_DIR = path.join(SRC_DIR, 'generated');
 // Decorative, full-bleed backgrounds referenced directly from page CSS
 // (see src/pages/public/Home.jsx and Campaigns.jsx). Not a build-time import,
 // so Vite never touches these — this script is the only thing that does.
-const SOURCES = ['hero-property.png', 'campaigns-hero.png', 'why-platform-bg.png', 'cta-property.jpg'];
+const SOURCES = ['hero-property.png', 'campaigns-hero.png', 'why-platform-bg.png', 'cta-property.jpg', 'who-for-bg.jpg'];
 
 async function isStale(src, out) {
   try {

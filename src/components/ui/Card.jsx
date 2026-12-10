@@ -4,9 +4,9 @@ export function Card({ className, children, hover = false, glass = false, ...pro
   return (
     <div
       className={cn(
-        'bg-white/95 backdrop-blur-sm border border-gray-100 rounded-2xl p-6 transition-all duration-200',
-        hover && 'hover:shadow-lg hover:border-gray-200 cursor-pointer',
-        glass && 'bg-white/80',
+        'bg-white border border-black/[0.05] rounded-3xl p-6 shadow-card transition-all duration-300 ease-apple',
+        hover && 'hover:shadow-card-hover hover:-translate-y-0.5 cursor-pointer',
+        glass && 'glass',
         className
       )}
       {...props}
@@ -26,7 +26,7 @@ export function CardHeader({ className, children, ...props }) {
 
 export function CardTitle({ className, children, ...props }) {
   return (
-    <h3 className={cn('text-lg font-semibold text-gray-900', className)} {...props}>
+    <h3 className={cn('text-[17px] font-semibold tracking-[-0.015em] text-on-surface', className)} {...props}>
       {children}
     </h3>
   )
@@ -50,7 +50,7 @@ export function CardContent({ className, children, ...props }) {
 
 export function CardFooter({ className, children, ...props }) {
   return (
-    <div className={cn('mt-4 pt-4 border-t border-gray-100', className)} {...props}>
+    <div className={cn('mt-5 pt-5 border-t border-outline-variant', className)} {...props}>
       {children}
     </div>
   )

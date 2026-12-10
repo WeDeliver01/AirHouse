@@ -18,9 +18,9 @@ export default function SidebarItem({
   return (
     <Tag
       className={cn(
-        'group flex items-center gap-sm px-sm py-sm rounded font-label-lg text-label-lg transition-colors cursor-pointer',
+        'group flex items-center gap-sm px-sm h-9 rounded-lg font-label-lg text-label-lg transition-colors cursor-pointer',
         active
-          ? 'bg-surface-container text-primary'
+          ? 'bg-surface-container text-on-surface'
           : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface',
         className,
       )}
@@ -35,7 +35,7 @@ export default function SidebarItem({
       )}
       <span className="flex-1 truncate">{label}</span>
       {badge != null && (
-        <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-xs rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+        <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-secondary text-on-secondary text-[11px] font-semibold">
           {badge}
         </span>
       )}

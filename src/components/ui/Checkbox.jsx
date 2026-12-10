@@ -28,12 +28,12 @@ const Checkbox = forwardRef(({
           {...props}
         />
         <div className={cn(
-          'w-5 h-5 rounded border-2 transition-all flex items-center justify-center',
-          checked 
-            ? 'bg-primary border-primary' 
-            : 'border-border bg-white hover:border-primary/50'
+          'w-5 h-5 rounded-md border transition-all flex items-center justify-center',
+          checked
+            ? 'bg-secondary border-secondary'
+            : 'border-outline bg-white hover:border-secondary'
         )}>
-          {checked && <Check className="w-3 h-3 text-white" />}
+          {checked && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
         </div>
       </div>
       {(label || description) && (

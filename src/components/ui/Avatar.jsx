@@ -38,7 +38,7 @@ const Avatar = ({
   return (
     <div
       className={cn(
-        'rounded-full bg-primary-soft text-primary font-semibold flex items-center justify-center',
+        'rounded-full bg-[#e8e8ed] text-[#424245] font-semibold tracking-[-0.01em] flex items-center justify-center',
         sizes[size],
         className
       )}
