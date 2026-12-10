@@ -71,13 +71,13 @@ const RevenueLineChart = ({ data, height = 240 }) => {
       >
         {/* Grid lines */}
         {[0, 25, 50, 75, 100].map((g) => (
-          <line key={g} x1={0} x2={w} y1={g} y2={g} stroke="#c7d1cf" strokeWidth="0.2" />
+          <line key={g} x1={0} x2={w} y1={g} y2={g} stroke="#e3e3e8" strokeWidth="0.2" />
         ))}
-        <polygon points={`0,${h} ${points} ${w},${h}`} fill="#015D47" fillOpacity="0.15" />
+        <polygon points={`0,${h} ${points} ${w},${h}`} fill="#1d1d1f" fillOpacity="0.15" />
         <polyline
           points={points}
           fill="none"
-          stroke="#015D47"
+          stroke="#1d1d1f"
           strokeWidth="0.8"
           vectorEffect="non-scaling-stroke"
           strokeLinecap="round"
@@ -92,7 +92,7 @@ const RevenueLineChart = ({ data, height = 240 }) => {
               cx={x}
               cy={y}
               r="0.9"
-              fill="#015D47"
+              fill="#1d1d1f"
               vectorEffect="non-scaling-stroke"
             >
               <title>{`${d.label}: ${formatCurrency(d.value)}`}</title>

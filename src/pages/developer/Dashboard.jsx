@@ -21,7 +21,7 @@ const STAGE_TONE = {
   lost: 'danger',
 }
 
-const SparklineChart = ({ data, color = '#015D47', height = 36 }) => {
+const SparklineChart = ({ data, color = '#1d1d1f', height = 36 }) => {
   if (!data?.length) return null
   const max = Math.max(...data), min = Math.min(...data), range = max - min || 1
   const points = data

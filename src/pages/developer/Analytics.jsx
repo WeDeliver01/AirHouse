@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
-const SparklineChart = ({ data, color = '#d2f9f0', height = 40 }) => {
+const SparklineChart = ({ data, color = '#0071e3', height = 40 }) => {
   if (!data || data.length < 2) return null
   const max = Math.max(...data), min = Math.min(...data), range = max - min || 1
   const points = data.map((val, i) => `${(i / (data.length - 1)) * 100},${100 - ((val - min) / range) * 100}`).join(' ')
@@ -42,12 +42,12 @@ const BarChart = ({ data, height = 200 }) => {
   )
 }
 
-const DonutChart = ({ value, max = 100, size = 140, color = '#d2f9f0' }) => {
+const DonutChart = ({ value, max = 100, size = 140, color = '#0071e3' }) => {
   const r = (size - 14) / 2, c = 2 * Math.PI * r, p = (value / max) * c
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="transform -rotate-90">
-        <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#E5E7EB" strokeWidth="14" />
+        <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#ececf0" strokeWidth="14" />
         <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth="14" 
           strokeDasharray={c} strokeDashoffset={c - p} strokeLinecap="round" className="transition-all duration-1000" />
       </svg>
@@ -248,7 +248,7 @@ const DeveloperAnalytics = () => {
               <TrendingUp className="w-6 h-6 text-white" />
             </div>
           </div>
-          <SparklineChart data={[10, 15, 12, 20, 18, 25, 22, 30, stats.leads]} height={35} color="#10B981" />
+          <SparklineChart data={[10, 15, 12, 20, 18, 25, 22, 30, stats.leads]} height={35} color="#1f8a3d" />
           <div className="flex items-center gap-2 mt-2">
             <span className="flex items-center gap-1 text-sm font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700">
               <ArrowUpRight className="w-3 h-3" />+18%
@@ -286,7 +286,7 @@ const DeveloperAnalytics = () => {
               <DollarSign className="w-6 h-6 text-white" />
             </div>
           </div>
-          <SparklineChart data={[500, 450, 480, 420, 400, 380, 350, 320, stats.costPerLead]} height={35} color="#8B5CF6" />
+          <SparklineChart data={[500, 450, 480, 420, 400, 380, 350, 320, stats.costPerLead]} height={35} color="#0071e3" />
           <div className="flex items-center gap-2 mt-2">
             <span className="flex items-center gap-1 text-sm font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700">
               <ArrowDownRight className="w-3 h-3" />-12%

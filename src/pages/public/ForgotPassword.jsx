@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import AuthShell, { authInput, authLabel, authPrimaryButton } from '../../components/layout/AuthShell'
 import { useAuth } from '../../context/AuthContext'
 
 const ForgotPassword = () => {
@@ -28,20 +29,20 @@ const ForgotPassword = () => {
 
   if (sent) {
     return (
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4">
-        <div className="w-full max-w-[440px] bg-surface-container-lowest border border-outline-variant rounded-xl p-8 text-center ambient-shadow">
-          <div className="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-on-secondary-container text-[32px]">check_circle</span>
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-16 px-5 bg-white">
+        <div className="w-full max-w-[420px] text-center animate-rise-in">
+          <div className="w-20 h-20 bg-secondary-container rounded-[26px] flex items-center justify-center mx-auto mb-6">
+            <span className="material-symbols-outlined text-secondary text-[36px]">check_circle</span>
           </div>
-          <h2 className="font-headline-md text-headline-md text-on-surface mb-2">Check your email</h2>
-          <p className="font-body-md text-body-md text-on-surface-variant mb-6">
+          <h2 className="text-[34px] leading-tight font-bold tracking-[-0.035em] text-on-surface mb-3">Check your email</h2>
+          <p className="text-[16px] leading-relaxed text-on-surface-variant mb-8">
             {isDemoMode
               ? 'Demo mode: No email sent, but the flow is simulated.'
               : `We've sent password reset instructions to ${email}`}
           </p>
           <Link
             to="/login"
-            className="block w-full h-11 leading-[44px] text-center bg-secondary text-on-secondary font-label-lg text-label-lg rounded hover:opacity-90 transition-colors"
+            className={authPrimaryButton}
           >
             Back to Login
           </Link>
@@ -51,27 +52,14 @@ const ForgotPassword = () => {
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4">
-      <div className="w-full max-w-[440px]">
-        <Link
-          to="/login"
-          className="inline-flex items-center gap-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface mb-6 transition-colors"
-        >
-          <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-          Back to login
-        </Link>
-
-        <div className="text-center mb-8">
-          <h1 className="font-headline-md text-headline-md text-on-surface">Reset your password</h1>
-          <p className="mt-2 font-body-md text-body-md text-on-surface-variant">
-            Enter your email and we'll send you instructions to reset your password
-          </p>
-        </div>
-
-        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8 ambient-shadow">
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="email" className="font-label-md text-label-md text-on-surface">
+    <AuthShell
+      title="Reset your password"
+      subtitle="Enter your email and we'll send you instructions to reset your password."
+      image="bg-how-it-works"
+    >
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="email" className={authLabel}>
                 Email Address
               </label>
               <input
@@ -81,17 +69,15 @@ const ForgotPassword = () => {
                 onChange={(e) => { setEmail(e.target.value); setError('') }}
                 placeholder="you@example.com"
                 autoComplete="email"
-                className={`w-full h-11 px-3 bg-surface-container-lowest border rounded font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 transition-shadow ${
-                  error ? 'border-error focus:border-error focus:ring-error' : 'border-outline-variant focus:border-primary focus:ring-primary'
-                }`}
+                className={authInput(!!error)}
               />
-              {error && <p className="font-label-md text-label-md text-error mt-1">{error}</p>}
+              {error && <p className="text-[13px] text-error">{error}</p>}
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 bg-secondary text-on-secondary font-label-lg text-label-lg rounded hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+              className={authPrimaryButton}
             >
               {loading ? (
                 <>
@@ -101,9 +87,14 @@ const ForgotPassword = () => {
               ) : 'Send Reset Link'}
             </button>
           </form>
-        </div>
-      </div>
-    </div>
+          <Link
+            to="/login"
+            className="mt-6 inline-flex items-center gap-1 text-[14px] font-medium text-secondary hover:underline"
+          >
+            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            Back to login
+          </Link>
+    </AuthShell>
   )
 }
 

@@ -8,7 +8,7 @@ const VARIANTS = {
   secondary:
     'bg-white text-on-surface border border-black/[0.08] shadow-xs hover:bg-surface-container-low disabled:text-on-surface-variant',
   accent:
-    'bg-secondary text-on-secondary hover:bg-blue-700 shadow-sm disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:shadow-none',
+    'bg-primary text-on-primary hover:bg-blue-700 shadow-sm disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:shadow-none',
   ghost:
     'bg-transparent text-on-surface hover:bg-surface-container-low active:bg-surface-container disabled:text-on-surface-variant',
   destructive:

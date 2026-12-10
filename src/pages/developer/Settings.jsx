@@ -118,7 +118,7 @@ const DeveloperSettings = () => {
               type="text"
               value={companyForm.company_name}
               onChange={(e) => setCompanyForm(p => ({ ...p, company_name: e.target.value }))}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
               placeholder="Your company name"
             />
           </div>
@@ -128,7 +128,7 @@ const DeveloperSettings = () => {
               type="tel"
               value={companyForm.phone}
               onChange={(e) => setCompanyForm(p => ({ ...p, phone: e.target.value }))}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
               placeholder="+27 123 456 7890"
             />
           </div>
@@ -138,7 +138,7 @@ const DeveloperSettings = () => {
               value={companyForm.bio}
               onChange={(e) => setCompanyForm(p => ({ ...p, bio: e.target.value }))}
               rows={3}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15 resize-none"
               placeholder="Brief description of your company..."
             />
           </div>
@@ -228,21 +228,21 @@ const DeveloperSettings = () => {
                 placeholder="Current password"
                 value={passwordForm.current}
                 onChange={(e) => setPasswordForm(p => ({ ...p, current: e.target.value }))}
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
               />
               <input
                 type="password"
                 placeholder="New password"
                 value={passwordForm.new}
                 onChange={(e) => setPasswordForm(p => ({ ...p, new: e.target.value }))}
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
               />
               <input
                 type="password"
                 placeholder="Confirm new password"
                 value={passwordForm.confirm}
                 onChange={(e) => setPasswordForm(p => ({ ...p, confirm: e.target.value }))}
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
               />
               <Button 
                 variant="primary" 

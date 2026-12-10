@@ -330,7 +330,7 @@ const PayoutRequest = () => {
                   placeholder="0.00"
                   min={PAYMENT_CONFIG.MIN_PAYOUT_AMOUNT}
                   max={wallet?.balance || 0}
-                  className="w-full bg-surface-container-lowest text-on-surface pl-7 pr-sm py-sm rounded border border-outline-variant focus:border-primary focus:outline-none font-body-md text-body-md transition-colors"
+                  className="w-full bg-surface-container-lowest text-on-surface pl-7 pr-sm py-sm rounded border border-outline-variant focus:border-secondary focus:outline-none font-body-md text-body-md transition-colors"
                 />
               </div>
               <div className="flex justify-between mt-xs font-body-sm text-body-sm">

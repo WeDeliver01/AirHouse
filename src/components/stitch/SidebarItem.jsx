@@ -35,7 +35,7 @@ export default function SidebarItem({
       )}
       <span className="flex-1 truncate">{label}</span>
       {badge != null && (
-        <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-secondary text-on-secondary text-[11px] font-semibold">
+        <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary text-[11px] font-semibold">
           {badge}
         </span>
       )}

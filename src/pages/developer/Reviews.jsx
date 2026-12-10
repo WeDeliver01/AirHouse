@@ -265,7 +265,7 @@ const DeveloperReviews = () => {
   }
 
   const deleteReview = async (review) => {
-    // eslint-disable-next-line no-alert
+     
     if (!confirm('Are you sure you want to delete this review?')) return
     try {
       await supabase.from('creator_reviews').delete().eq('id', review.id)

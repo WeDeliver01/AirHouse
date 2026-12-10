@@ -96,7 +96,7 @@ const Campaigns = () => {
             <input
               type="text" placeholder="Search campaigns..."
               value={filter.search} onChange={(e) => setFilter(f => ({ ...f, search: e.target.value }))}
-              className="w-full pl-9 sm:pl-10 pr-4 py-2.5 sm:py-3 border border-gray-200 rounded-lg sm:rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full pl-9 sm:pl-10 pr-4 py-2.5 sm:py-3 border border-gray-200 rounded-lg sm:rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
             />
           </div>
           <div className="relative">
@@ -104,7 +104,7 @@ const Campaigns = () => {
             <input
               type="text" placeholder="Location..."
               value={filter.location} onChange={(e) => setFilter(f => ({ ...f, location: e.target.value }))}
-              className="w-full pl-9 sm:pl-10 pr-4 py-2.5 sm:py-3 border border-gray-200 rounded-lg sm:rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full pl-9 sm:pl-10 pr-4 py-2.5 sm:py-3 border border-gray-200 rounded-lg sm:rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
             />
           </div>
         </div>

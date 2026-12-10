@@ -14,7 +14,7 @@ const STAGE_COLORS = {
   contacted: 'bg-tertiary-fixed text-on-surface',
   qualified: 'bg-primary-container/20 text-primary',
   negotiating: 'bg-surface-container-highest text-on-surface',
-  converted: 'bg-secondary text-on-secondary',
+  converted: 'bg-primary text-on-primary',
   lost: 'bg-error-container text-on-error-container',
 }
 
@@ -112,11 +112,11 @@ const AdminLeads = () => {
           <input
             type="text" placeholder="Search leads..."
             value={filter.search} onChange={(e) => setFilter(f => ({ ...f, search: e.target.value }))}
-            className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15"
           />
         </div>
         <select value={filter.stage} onChange={(e) => setFilter(f => ({ ...f, stage: e.target.value }))}
-          className="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary">
+          className="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary">
           <option value="">All Stages</option>
           {PIPELINE_STAGES.map(s => <option key={s} value={s} className="capitalize">{s}</option>)}
         </select>

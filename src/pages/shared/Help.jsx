@@ -143,7 +143,7 @@ const Help = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search articles, e.g. payouts, escrow, disputes…"
-              className="w-full pl-12 pr-4 py-3 bg-surface-container border border-outline-variant rounded-lg text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
+              className="w-full pl-12 pr-4 py-3 bg-surface-container border border-outline-variant rounded-lg text-body-md focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none transition-colors"
             />
           </div>
         </div>
@@ -284,7 +284,7 @@ const Help = () => {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your name"
-                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
                 />
                 <input
                   type="email"
@@ -292,12 +292,12 @@ const Help = () => {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="Email"
-                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
                 />
                 <select
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
                 >
                   <option value="">What is this about? (optional)</option>
                   {CATEGORIES.map((c) => (
@@ -312,7 +312,7 @@ const Help = () => {
                   onChange={(e) => setForm({ ...form, subject: e.target.value })}
                   placeholder="Subject"
                   maxLength={200}
-                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
                 />
                 <textarea
                   required
@@ -321,7 +321,7 @@ const Help = () => {
                   placeholder="Tell us what's going on. Please include any campaign or ticket references."
                   rows={5}
                   maxLength={5000}
-                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none"
+                  className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none resize-none"
                 />
                 <button
                   type="submit"

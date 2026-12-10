@@ -242,7 +242,7 @@ const CreatorVerification = () => {
                 <select
                   value={formData.socialPlatform}
                   onChange={(e) => setFormData(f => ({ ...f, socialPlatform: e.target.value }))}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary/15"
                 >
                   <option value="instagram">Instagram</option>
                   <option value="tiktok">TikTok</option>

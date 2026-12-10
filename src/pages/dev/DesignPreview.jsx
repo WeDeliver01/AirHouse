@@ -88,7 +88,7 @@ export default function DesignPreview() {
               ['surface-variant', 'bg-surface-variant'],
               ['primary', 'bg-primary text-on-primary'],
               ['primary-container', 'bg-primary-container text-on-primary-container'],
-              ['secondary', 'bg-secondary text-on-secondary'],
+              ['secondary', 'bg-primary text-on-primary'],
               ['secondary-container', 'bg-secondary-container text-on-secondary-container'],
               ['tertiary', 'bg-tertiary text-on-tertiary'],
               ['error', 'bg-error text-on-error'],

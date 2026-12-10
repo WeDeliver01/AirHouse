@@ -123,7 +123,7 @@ const TransactionLedger = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by reference or note…"
-            className="w-full bg-surface-container pl-9 pr-3 py-2 border border-outline-variant rounded-lg outline-none text-body-sm placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+            className="w-full bg-surface-container pl-9 pr-3 py-2 border border-outline-variant rounded-lg outline-none text-body-sm placeholder:text-outline focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-colors"
           />
         </div>
       </div>

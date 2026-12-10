@@ -264,7 +264,7 @@ const FilterSidebar = ({ filters, setFilters, onReset, canFavorite, favoritesCou
               placeholder="Min"
               value={filters.minFollowers}
               onChange={updateField('minFollowers')}
-              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
             />
             <input
               type="number"
@@ -272,7 +272,7 @@ const FilterSidebar = ({ filters, setFilters, onReset, canFavorite, favoritesCou
               placeholder="Max"
               value={filters.maxFollowers}
               onChange={updateField('maxFollowers')}
-              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
             />
           </div>
         </div>
@@ -289,7 +289,7 @@ const FilterSidebar = ({ filters, setFilters, onReset, canFavorite, favoritesCou
               placeholder="Min"
               value={filters.minRate}
               onChange={updateField('minRate')}
-              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
             />
             <input
               type="number"
@@ -297,7 +297,7 @@ const FilterSidebar = ({ filters, setFilters, onReset, canFavorite, favoritesCou
               placeholder="Max"
               value={filters.maxRate}
               onChange={updateField('maxRate')}
-              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+              className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
             />
           </div>
         </div>
@@ -310,7 +310,7 @@ const FilterSidebar = ({ filters, setFilters, onReset, canFavorite, favoritesCou
             placeholder="e.g. Cape Town"
             value={filters.city}
             onChange={updateField('city')}
-            className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+            className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
           />
         </div>
 
@@ -320,7 +320,7 @@ const FilterSidebar = ({ filters, setFilters, onReset, canFavorite, favoritesCou
             type="checkbox"
             checked={filters.verifiedOnly}
             onChange={updateField('verifiedOnly')}
-            className="rounded border-outline-variant text-primary focus:ring-primary"
+            className="rounded border-outline-variant text-primary focus:ring-secondary/15"
           />
           <span className="font-label-lg text-label-lg text-on-surface">Verified creators only</span>
         </label>
@@ -332,7 +332,7 @@ const FilterSidebar = ({ filters, setFilters, onReset, canFavorite, favoritesCou
               type="checkbox"
               checked={filters.favoritesOnly}
               onChange={updateField('favoritesOnly')}
-              className="rounded border-outline-variant text-primary focus:ring-primary"
+              className="rounded border-outline-variant text-primary focus:ring-secondary/15"
             />
             <span className="font-label-lg text-label-lg text-on-surface flex-1">
               Favourites only
@@ -656,7 +656,7 @@ const Marketplace = () => {
                 placeholder="Search creators by name…"
                 value={filters.search}
                 onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))}
-                className="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                className="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none"
               />
             </div>
             <button
@@ -670,7 +670,7 @@ const Marketplace = () => {
             {!isAuthenticated && (
               <Link
                 to="/register?role=developer"
-                className="hidden sm:inline-flex items-center justify-center gap-2 bg-secondary text-on-secondary px-5 py-3 rounded-lg font-label-lg text-label-lg hover:opacity-90 transition-colors"
+                className="hidden sm:inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-lg font-label-lg text-label-lg hover:opacity-90 transition-colors"
               >
                 Sign up to invite
                 <span className="material-symbols-outlined text-[18px]">arrow_forward</span>

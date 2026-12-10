@@ -465,7 +465,7 @@ const AdminDashboard = () => {
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="admin@airhouse.co.za (optional)"
-                className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm text-on-surface transition-colors placeholder:text-on-surface-variant/70"
+                className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 font-body-sm text-body-sm text-on-surface transition-colors placeholder:text-on-surface-variant/70"
               />
               <button
                 type="submit"

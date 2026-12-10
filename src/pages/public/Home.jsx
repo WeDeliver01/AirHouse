@@ -41,7 +41,7 @@ const Home = () => {
             className="animate-rise-in inline-flex items-center gap-2 h-8 pl-1.5 pr-3 rounded-full bg-surface-container-low hover:bg-surface-container text-[13px] font-medium text-on-surface transition-colors"
           >
             <span className="inline-flex items-center h-5 px-2 rounded-full bg-primary text-white text-[11px] font-semibold">New</span>
-            Browse stays and homes listed on AirHouse
+            Browse stays and homes<span className="hidden sm:inline">&nbsp;listed on AirHouse</span>
             <Icon name="chevron_right" className="text-[16px] text-on-surface-variant" />
           </Link>
 

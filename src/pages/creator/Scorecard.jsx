@@ -26,14 +26,14 @@ const TIER_DEFS = [
 ]
 const tierFor = (score) => TIER_DEFS.find((t) => score >= t.min) || TIER_DEFS[TIER_DEFS.length - 1]
 
-const ScoreRing = ({ value, max = 100, size = 180, color = '#FD550A' }) => {
+const ScoreRing = ({ value, max = 100, size = 180, color = '#0071e3' }) => {
   const r = (size - 16) / 2
   const c = 2 * Math.PI * r
   const p = (value / max) * c
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="transform -rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e4e7e7" strokeWidth="14" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ececf0" strokeWidth="14" />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -57,14 +57,14 @@ const ScoreRing = ({ value, max = 100, size = 180, color = '#FD550A' }) => {
   )
 }
 
-const RingProgress = ({ value, size = 110, color = '#FD550A' }) => {
+const RingProgress = ({ value, size = 110, color = '#0071e3' }) => {
   const r = (size - 12) / 2
   const c = 2 * Math.PI * r
   const p = (Math.max(0, Math.min(100, value)) / 100) * c
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="transform -rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e4e7e7" strokeWidth="12" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ececf0" strokeWidth="12" />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -185,7 +185,7 @@ const CreatorScorecard = () => {
     fetchData()
   }, [fetchData])
 
-  const scoreColor = (s) => (s >= 90 ? '#FD550A' : s >= 70 ? '#ca8a04' : '#ba1a1a')
+  const scoreColor = (s) => (s >= 90 ? '#0071e3' : s >= 70 ? '#c27803' : '#d70015')
   const scoreLabel = (s) => (s >= 90 ? 'Excellent' : s >= 70 ? 'Good' : 'Needs Improvement')
 
   if (loading)
@@ -334,7 +334,7 @@ const CreatorScorecard = () => {
           </div>
           <h3 className="font-headline-md text-headline-md text-on-surface mb-md">Content Approval</h3>
           <div className="flex items-center justify-center py-sm">
-            <RingProgress value={stats.contentApprovalRate ?? 0} color="#FD550A" />
+            <RingProgress value={stats.contentApprovalRate ?? 0} color="#0071e3" />
           </div>
           <p className="font-body-sm text-body-sm text-on-surface-variant text-center mt-sm">
             {stats.contentApprovalRate != null
@@ -349,7 +349,7 @@ const CreatorScorecard = () => {
           </div>
           <h3 className="font-headline-md text-headline-md text-on-surface mb-md">On-Time Delivery</h3>
           <div className="flex items-center justify-center py-sm">
-            <RingProgress value={stats.onTimeDelivery ?? 0} color="#015D47" />
+            <RingProgress value={stats.onTimeDelivery ?? 0} color="#1d1d1f" />
           </div>
           <p className="font-body-sm text-body-sm text-on-surface-variant text-center mt-sm">
             {stats.onTimeDelivery != null

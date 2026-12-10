@@ -20,7 +20,7 @@ const PublicLayout = () => {
             <div className="col-span-2 md:col-span-6">
               <Logo size={28} />
               <p className="mt-4 text-[14px] leading-relaxed text-on-surface-variant max-w-sm">
-                Shareable listing pages and creator-led campaigns that turn
+                Shareable listing pages and social campaigns that turn
                 attention into real enquiries for stays, homes and developments.
               </p>
             </div>
