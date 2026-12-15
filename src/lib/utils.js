@@ -24,13 +24,17 @@ export function formatDate(date, options = {}) {
     ...options,
   }
   
-  return new Intl.DateTimeFormat('en-ZA', defaultOptions).format(new Date(date))
+  const d = new Date(date)
+  // A missing or malformed timestamp should not take the whole page down.
+  if (date == null || Number.isNaN(d.getTime())) return ''
+  return new Intl.DateTimeFormat('en-ZA', defaultOptions).format(d)
 }
 
 // Format relative time
 export function formatRelativeTime(date) {
   const now = new Date()
   const then = new Date(date)
+  if (date == null || Number.isNaN(then.getTime())) return ''
   const diffInSeconds = Math.floor((now - then) / 1000)
   
   if (diffInSeconds < 60) return 'Just now'
