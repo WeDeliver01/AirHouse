@@ -21,23 +21,23 @@ const ErrorState = ({
       )}
     >
       <div className={cn(
-        'w-16 h-16 rounded-full flex items-center justify-center mb-4',
-        variant === 'network' ? 'bg-amber-50' : 'bg-red-50'
+        'w-16 h-16 rounded-[20px] flex items-center justify-center mb-5',
+        variant === 'network' ? 'bg-warning-soft' : 'bg-danger-soft'
       )}>
         <Icon className={cn(
-          'w-8 h-8',
-          variant === 'network' ? 'text-amber-500' : 'text-red-400'
+          'w-7 h-7',
+          variant === 'network' ? 'text-warning' : 'text-danger'
         )} />
       </div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">
+      <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-on-surface mb-1.5">
         {title}
       </h3>
-      <p className="text-sm text-gray-500 max-w-sm mb-6">
+      <p className="text-[15px] leading-relaxed text-on-surface-variant max-w-sm mb-6">
         {message}
       </p>
       {onRetry && (
         <Button onClick={onRetry} variant="secondary" size="sm">
-          <RefreshCw className="w-4 h-4 mr-2" />
+          <RefreshCw className="w-4 h-4" />
           {retryLabel}
         </Button>
       )}

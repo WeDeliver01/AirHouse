@@ -397,7 +397,7 @@ const AdminVerification = () => {
               <select
                 value={filterRole}
                 onChange={(e) => setFilterRole(e.target.value)}
-                className="appearance-none pl-8 pr-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary cursor-pointer"
+                className="appearance-none pl-8 pr-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded font-label-md text-label-md text-on-surface focus:outline-none focus:border-secondary cursor-pointer"
               >
                 <option value="all">All</option>
                 <option value="creator">Creators</option>
@@ -794,7 +794,7 @@ const AdminVerification = () => {
                     value={adminNote}
                     onChange={(e) => setAdminNote(e.target.value)}
                     placeholder="Add observations regarding document clarity, social profile authenticity, or specific approval conditions…"
-                    className="w-full bg-surface-container-lowest border border-outline-variant rounded p-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none transition-shadow"
+                    className="w-full bg-surface-container-lowest border border-outline-variant rounded p-2 font-body-sm text-body-sm text-on-surface focus:border-secondary focus:ring-4 focus:ring-secondary/15 outline-none resize-none transition-shadow"
                   />
                   <p className="mt-2 font-label-md text-label-md text-on-surface-variant">
                     Notes are saved to the verification request alongside your decision.
@@ -834,7 +834,7 @@ const AdminVerification = () => {
                     type="button"
                     onClick={handleApprove}
                     disabled={submitting}
-                    className="px-md py-2 rounded bg-secondary text-on-secondary hover:bg-secondary/90 transition-colors font-label-lg text-label-lg font-semibold flex items-center gap-2 shadow-sm disabled:opacity-60"
+                    className="px-md py-2 rounded bg-primary text-on-primary hover:bg-black transition-colors font-label-lg text-label-lg font-semibold flex items-center gap-2 shadow-sm disabled:opacity-60"
                   >
                     <CheckCircle className="w-4 h-4" />
                     {submitting ? 'Approving…' : 'Approve & Verify'}

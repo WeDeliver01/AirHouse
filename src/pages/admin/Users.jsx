@@ -121,18 +121,18 @@ const AdminUsers = () => {
           <input
             type="text" placeholder="Search by name or email..."
             value={filter.search} onChange={(e) => setFilter(f => ({ ...f, search: e.target.value }))}
-            className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15"
           />
         </div>
         <select value={filter.role} onChange={(e) => setFilter(f => ({ ...f, role: e.target.value }))}
-          className="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary">
+          className="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary">
           <option value="">All Roles</option>
           <option value="creator">Creators</option>
           <option value="developer">Developers</option>
           <option value="admin">Admins</option>
         </select>
         <select value={filter.verified} onChange={(e) => setFilter(f => ({ ...f, verified: e.target.value }))}
-          className="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary">
+          className="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary">
           <option value="">All Status</option>
           <option value="yes">Verified</option>
           <option value="no">Unverified</option>

@@ -34,7 +34,7 @@ const STATUS_FILTERS = [
 
 const statusColor = (status) => {
   switch (status) {
-    case 'completed': return 'bg-secondary text-on-secondary'
+    case 'completed': return 'bg-primary text-on-primary'
     case 'pending':   return 'bg-tertiary-fixed text-on-surface'
     case 'failed':    return 'bg-error-container text-on-error-container'
     default:          return 'bg-surface-container text-on-surface-variant'
@@ -174,7 +174,7 @@ const AdminPayments = () => {
               placeholder="Search user, reference or description..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+              className="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15"
             />
           </div>
           <Select

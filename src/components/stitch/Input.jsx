@@ -17,7 +17,7 @@ const Input = forwardRef(function Input(
       {label && (
         <label
           htmlFor={inputId}
-          className="block font-label-md text-label-md uppercase tracking-wider text-on-surface-variant mb-xs"
+          className="block text-[13px] font-medium tracking-[-0.005em] text-on-surface mb-1.5"
         >
           {label}
         </label>
@@ -27,13 +27,13 @@ const Input = forwardRef(function Input(
         ref={ref}
         type={type}
         className={cn(
-          'w-full bg-surface-container-lowest text-on-surface px-sm py-sm rounded',
-          'border font-body-md text-body-md transition-colors',
-          'placeholder:text-on-surface-variant/60',
-          'focus:outline-none focus:ring-0',
+          'w-full h-11 bg-white text-on-surface px-3.5 rounded-xl',
+          'border font-body-md text-body-md transition-all duration-200',
+          'placeholder:text-ink-faint',
+          'focus:outline-none',
           error
             ? 'border-error focus:border-error'
-            : 'border-outline-variant focus:border-primary',
+            : 'border-outline-variant hover:border-outline focus:border-secondary',
           className,
         )}
         {...props}

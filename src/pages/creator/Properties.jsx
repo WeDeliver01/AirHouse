@@ -100,13 +100,13 @@ const Properties = () => {
               placeholder="Search by title..."
               value={filter.search}
               onChange={(e) => setFilter(f => ({ ...f, search: e.target.value }))}
-              className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
             />
           </div>
           <select
             value={filter.city}
             onChange={(e) => setFilter(f => ({ ...f, city: e.target.value }))}
-            className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
           >
             <option value="">All cities</option>
             {cities.map(c => <option key={c} value={c}>{c}</option>)}
@@ -114,7 +114,7 @@ const Properties = () => {
           <select
             value={filter.bedrooms}
             onChange={(e) => setFilter(f => ({ ...f, bedrooms: e.target.value }))}
-            className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
           >
             <option value="">Any bedrooms</option>
             {bedroomOptions.map(b => (
@@ -124,7 +124,7 @@ const Properties = () => {
           <select
             value={filter.priceIdx}
             onChange={(e) => setFilter(f => ({ ...f, priceIdx: e.target.value }))}
-            className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
           >
             {PRICE_RANGES.map((r, i) => <option key={r.label} value={i}>{r.label}</option>)}
           </select>

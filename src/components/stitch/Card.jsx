@@ -1,9 +1,9 @@
 import { cn } from '../../lib/utils'
 
 /**
- * Stitch Card — the primary surface for property listings, dashboards, and
- * data modules. 1px outline-variant border, 4px corner radius, no shadow by
- * default. Set `elevated` to add the canonical `.ambient-shadow`.
+ * Card: the primary surface for listings, dashboards and data modules.
+ * White, large radius, hairline edge and a soft resting shadow. `elevated`
+ * lifts it further.
  */
 export default function Card({
   className,
@@ -22,9 +22,9 @@ export default function Card({
   return (
     <Tag
       className={cn(
-        'bg-surface border border-outline-variant rounded',
+        'bg-surface border border-black/[0.05] rounded-3xl shadow-card',
         padMap[padding] ?? padMap.md,
-        elevated && 'ambient-shadow',
+        elevated && 'shadow-card-hover',
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ export function CardHeader({ className, children, ...props }) {
 export function CardTitle({ className, children, ...props }) {
   return (
     <h3
-      className={cn('font-headline-md text-headline-md text-on-surface', className)}
+      className={cn('text-[19px] leading-7 font-semibold tracking-[-0.02em] text-on-surface', className)}
       {...props}
     >
       {children}
@@ -75,7 +75,7 @@ export function CardContent({ className, children, ...props }) {
 export function CardFooter({ className, children, ...props }) {
   return (
     <div
-      className={cn('mt-md pt-md border-t border-outline-variant', className)}
+      className={cn('mt-md pt-md border-t border-outline-variant/70', className)}
       {...props}
     >
       {children}

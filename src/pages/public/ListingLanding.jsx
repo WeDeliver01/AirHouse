@@ -161,63 +161,95 @@ const ListingLanding = () => {
 
   const photo = property.photo_urls?.[0]
 
+  const facts = [
+    isShortTermRental && property.guest_capacity != null && { icon: 'group', label: `${property.guest_capacity} guests` },
+    property.bedrooms != null && { icon: 'bed', label: `${property.bedrooms} bedrooms` },
+    property.bathrooms != null && { icon: 'bathtub', label: `${property.bathrooms} bathrooms` },
+  ].filter(Boolean)
+
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          {photo ? (
-            <SmartImage
-              src={photo}
-              alt={property.title}
-              width={1200}
-              eager
-              className="w-full max-h-80 object-cover rounded-2xl mb-6"
-            />
-          ) : (
-            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Building2 className="w-8 h-8 text-primary" />
-            </div>
-          )}
-          <h1 className="text-2xl font-bold text-on-surface">{property.title}</h1>
-          <p className="text-on-surface-variant flex items-center justify-center gap-1 mt-1">
-            <MapPin className="w-4 h-4" />
-            {[property.location_suburb, property.location_city].filter(Boolean).join(', ') || 'Location pending'}
-          </p>
-          {property.developer && (
-            <p className="text-sm text-on-surface-variant mt-2">
-              Listed by {property.developer.company_name || property.developer.full_name}
+    <div className="min-h-screen bg-white pb-20">
+      <div className="max-w-content mx-auto px-5 sm:px-8 pt-6 sm:pt-10">
+        <Link
+          to={browseUrl}
+          className="inline-flex items-center gap-1 text-[14px] font-medium text-secondary hover:underline"
+        >
+          <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+          All {typeLabel.toLowerCase()} listings
+        </Link>
+
+        <div className="mt-5 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="text-[34px] sm:text-[44px] leading-[1.05] font-bold tracking-[-0.035em] text-on-surface">
+              {property.title}
+            </h1>
+            <p className="mt-2 text-[16px] text-on-surface-variant flex items-center gap-1.5">
+              <MapPin className="w-4 h-4" strokeWidth={1.8} />
+              {[property.location_suburb, property.location_city].filter(Boolean).join(', ') || 'Location pending'}
+              {property.developer && (
+                <span className="hidden sm:inline">
+                  {' · '}Listed by {property.developer.company_name || property.developer.full_name}
+                </span>
+              )}
             </p>
-          )}
-          <p className="text-lg font-semibold text-on-surface mt-3">
+          </div>
+          <p className="text-[24px] font-semibold tracking-[-0.02em] text-on-surface whitespace-nowrap tabular">
             {isShortTermRental
-              ? (property.nightly_rate ? `${formatCurrency(property.nightly_rate)}/night` : 'Rate on request')
+              ? (property.nightly_rate ? <>{formatCurrency(property.nightly_rate)}<span className="text-[16px] font-normal text-on-surface-variant"> / night</span></> : 'Rate on request')
               : (property.price_zar ? formatCurrency(property.price_zar) : 'Price on request')}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
-          <div className="space-y-6">
+        <div className="mt-6 sm:mt-8">
+          {photo ? (
+            <SmartImage
+              src={photo}
+              alt={property.title}
+              width={1600}
+              eager
+              className="w-full h-[280px] sm:h-[460px] lg:h-[540px] object-cover rounded-[28px] sm:rounded-[36px] bg-surface-container"
+            />
+          ) : (
+            <div className="w-full h-[240px] sm:h-[360px] rounded-[28px] sm:rounded-[36px] bg-surface-container-low flex items-center justify-center">
+              <Building2 className="w-12 h-12 text-outline" strokeWidth={1.4} />
+            </div>
+          )}
+        </div>
+
+        {facts.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {facts.map((f) => (
+              <span key={f.label} className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-surface-container-low text-[14px] font-medium text-on-surface">
+                <span className="material-symbols-outlined text-[20px] text-on-surface-variant">{f.icon}</span>
+                {f.label}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="max-w-content mx-auto px-5 sm:px-8 mt-10">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-7 space-y-6">
             <ListingVideos urls={property.video_urls} />
             {property.description && (
-              <Card>
-                <h3 className="font-semibold mb-3">About This Listing</h3>
-                <p className="text-on-surface-variant text-sm whitespace-pre-line">{property.description}</p>
-              </Card>
+              <section>
+                <h3 className="text-[24px] font-semibold tracking-[-0.025em] text-on-surface mb-3">About this listing</h3>
+                <p className="text-[16px] leading-relaxed text-on-surface-variant whitespace-pre-line">{property.description}</p>
+              </section>
             )}
-            <Card>
-              <Link to={browseUrl}>
-                <Button variant="secondary" className="w-full">
-                  Browse other {typeLabel.toLowerCase()} listings
-                </Button>
-              </Link>
-            </Card>
+            <Link to={browseUrl} className="block">
+              <Button variant="secondary" className="w-full sm:w-auto">
+                Browse other {typeLabel.toLowerCase()} listings
+              </Button>
+            </Link>
           </div>
 
-          <Card>
+          <Card className="lg:col-span-5 lg:sticky lg:top-24 p-6 sm:p-8 shadow-lg">
             {canRedirect ? (
               submitted ? null : (
                 <>
-                  <h2 className="text-lg font-semibold mb-1">Ready to book?</h2>
+                  <h2 className="text-[22px] font-semibold tracking-[-0.02em] mb-1">Ready to book?</h2>
                   <p className="text-sm text-on-surface-variant mb-6">
                     You'll continue on {bookingPlatformLabel(property.booking_platform, property.external_booking_url)} to complete your booking.
                   </p>
@@ -234,8 +266,8 @@ const ListingLanding = () => {
               )
             ) : submitted ? (
               <div className="text-center py-6">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="w-8 h-8 text-green-600" />
+                <div className="w-16 h-16 bg-success-soft rounded-[20px] flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="w-8 h-8 text-success" strokeWidth={1.8} />
                 </div>
                 <h2 className="text-xl font-bold text-on-surface mb-2">Thank You!</h2>
                 <p className="text-on-surface-variant mb-6">
@@ -249,43 +281,43 @@ const ListingLanding = () => {
               </div>
             ) : (
               <>
-                <h2 className="text-lg font-semibold mb-1">Request Information</h2>
+                <h2 className="text-[22px] font-semibold tracking-[-0.02em] mb-1">Request Information</h2>
                 <p className="text-sm text-on-surface-variant mb-6">
                   Fill in your details and we'll get back to you about this listing.
                 </p>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="relative">
-                    <User className="absolute left-3 top-9 w-5 h-5 text-on-surface-variant" />
+                    <User className="absolute left-3.5 top-[38px] w-[18px] h-[18px] text-on-surface-variant" strokeWidth={1.8} />
                     <Input
                       label="Full Name"
                       value={formData.name}
                       onChange={(e) => updateField('name', e.target.value)}
                       error={errors.name}
-                      className="pl-10"
+                      className="pl-11"
                       required
                     />
                   </div>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-9 w-5 h-5 text-on-surface-variant" />
+                    <Mail className="absolute left-3.5 top-[38px] w-[18px] h-[18px] text-on-surface-variant" strokeWidth={1.8} />
                     <Input
                       label="Email Address"
                       type="email"
                       value={formData.email}
                       onChange={(e) => updateField('email', e.target.value)}
                       error={errors.email}
-                      className="pl-10"
+                      className="pl-11"
                       required
                     />
                   </div>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-9 w-5 h-5 text-on-surface-variant" />
+                    <Phone className="absolute left-3.5 top-[38px] w-[18px] h-[18px] text-on-surface-variant" strokeWidth={1.8} />
                     <Input
                       label="Phone Number"
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => updateField('phone', e.target.value)}
                       error={errors.phone}
-                      className="pl-10"
+                      className="pl-11"
                       required
                     />
                   </div>
@@ -295,11 +327,11 @@ const ListingLanding = () => {
                         type="checkbox"
                         checked={formData.consent}
                         onChange={(e) => updateField('consent', e.target.checked)}
-                        className="mt-1 w-4 h-4 rounded accent-primary shrink-0"
+                        className="mt-1 w-4 h-4 rounded shrink-0"
                       />
                       <span className="text-sm text-on-surface-variant">
                         {CONSENT_TEXT}{' '}
-                        <a href="/legal/privacy" target="_blank" rel="noreferrer" className="underline">
+                        <a href="/legal/privacy" target="_blank" rel="noreferrer" className="text-secondary hover:underline">
                           Privacy Policy
                         </a>
                       </span>

@@ -51,21 +51,21 @@ const Modal = ({
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-md animate-fade-in"
     >
       <div
         className={cn(
-          'w-full bg-card rounded-card-lg shadow-xl animate-fade-in',
+          'w-full bg-white rounded-3xl shadow-2xl animate-scale-in max-h-[calc(100vh-2rem)] overflow-y-auto',
           sizes[size],
           className
         )}
       >
         {/* Header */}
         {(title || showCloseButton) && (
-          <div className="flex items-start justify-between p-6 border-b border-border">
+          <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-2">
             <div>
               {title && (
-                <h2 className="text-xl font-semibold text-text-primary">
+                <h2 className="text-[21px] font-semibold tracking-[-0.02em] text-on-surface">
                   {title}
                 </h2>
               )}
@@ -78,16 +78,17 @@ const Modal = ({
             {showCloseButton && (
               <button
                 onClick={onClose}
-                className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
+                className="w-8 h-8 -mr-1 inline-flex items-center justify-center rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors flex-shrink-0"
+                aria-label="Close"
               >
-                <X className="w-5 h-5 text-text-secondary" />
+                <X className="w-4 h-4 text-on-surface-variant" />
               </button>
             )}
           </div>
         )}
 
         {/* Content */}
-        <div className="p-6">
+        <div className="px-6 pb-6 pt-4">
           {children}
         </div>
       </div>
@@ -97,7 +98,7 @@ const Modal = ({
 }
 
 export const ModalFooter = ({ children, className }) => (
-  <div className={cn('flex justify-end gap-3 mt-6 pt-4 border-t border-border', className)}>
+  <div className={cn('flex justify-end gap-3 mt-6 pt-5 border-t border-outline-variant', className)}>
     {children}
   </div>
 )

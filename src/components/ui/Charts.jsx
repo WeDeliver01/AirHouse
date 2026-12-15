@@ -2,11 +2,10 @@ import { cn } from '../../lib/utils'
 import { ArrowUpRight, ArrowDownRight } from 'lucide-react'
 
 // Sparkline Chart
-export const SparklineChart = ({ data, color = '#d2f9f0', height = 40 }) => {
+export const SparklineChart = ({ data, color = '#0071e3', height = 40 }) => {
   if (!data || data.length < 2) return null
   const max = Math.max(...data), min = Math.min(...data), range = max - min || 1
   const points = data.map((val, i) => `${(i / (data.length - 1)) * 100},${100 - ((val - min) / range) * 100}`).join(' ')
-  const id = `spark-${Math.random().toString(36).slice(2)}`
   return (
     <svg viewBox="0 0 100 100" className="w-full" style={{ height }} preserveAspectRatio="none">
       
@@ -17,14 +16,14 @@ export const SparklineChart = ({ data, color = '#d2f9f0', height = 40 }) => {
 }
 
 // Donut/Ring Chart
-export const DonutChart = ({ value, max = 100, size = 120, strokeWidth = 12, color = '#d2f9f0', label }) => {
+export const DonutChart = ({ value, max = 100, size = 120, strokeWidth = 12, color = '#0071e3', label }) => {
   const r = (size - strokeWidth) / 2, c = 2 * Math.PI * r, p = (value / max) * c
   const percent = Math.round((value / max) * 100)
   return (
     <div className="flex flex-col items-center">
       <div className="relative" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="transform -rotate-90">
-          <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#E5E7EB" strokeWidth={strokeWidth} />
+          <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#ececf0" strokeWidth={strokeWidth} />
           <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth={strokeWidth} 
             strokeDasharray={c} strokeDashoffset={c - p} strokeLinecap="round" className="transition-all duration-1000" />
         </svg>
@@ -38,7 +37,7 @@ export const DonutChart = ({ value, max = 100, size = 120, strokeWidth = 12, col
 }
 
 // Bar Chart
-export const BarChart = ({ data, height = 200, color = '#d2f9f0', formatValue }) => {
+export const BarChart = ({ data, height = 200, color = '#0071e3', formatValue }) => {
   if (!data || data.length === 0) return null
   const max = Math.max(...data.map(d => d.value))
   return (
@@ -47,7 +46,7 @@ export const BarChart = ({ data, height = 200, color = '#d2f9f0', formatValue })
         <div key={i} className="flex-1 flex flex-col items-center gap-2">
           <div className="w-full rounded-t-lg hover:opacity-80 transition-all cursor-pointer relative group"
             style={{ height: `${Math.max((item.value / max) * (height - 40), 8)}px`, backgroundColor: color }}>
-            <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+            <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
               {formatValue ? formatValue(item.value) : item.value}
             </div>
           </div>

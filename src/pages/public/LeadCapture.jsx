@@ -276,12 +276,12 @@ const LeadCaptureForm = () => {
   const propertyImages = campaign?.property_images || []
   const brochureUrls = campaign?.brochure_urls || []
 
-  if (loading) return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><LoadingSpinner size="lg" text="Loading..." /></div>
-  if (fetchError) return <div className="min-h-screen bg-gray-50 flex items-center justify-center"><ErrorState message={fetchError} onRetry={() => window.location.reload()} /></div>
+  if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><LoadingSpinner size="lg" text="Loading..." /></div>
+  if (fetchError) return <div className="min-h-screen bg-background flex items-center justify-center"><ErrorState message={fetchError} onRetry={() => window.location.reload()} /></div>
 
   if (submitted && isBookingFlow) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <Card className="max-w-md w-full text-center">
           <LoadingSpinner size="lg" />
           <h2 className="text-xl font-bold text-gray-900 mt-4 mb-2">
@@ -304,9 +304,9 @@ const LeadCaptureForm = () => {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <Card className="max-w-md w-full text-center">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-success-soft rounded-[20px] flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-8 h-8 text-green-600" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -330,15 +330,15 @@ const LeadCaptureForm = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-background py-10 sm:py-14 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Campaign Header */}
         {campaign && (
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Building2 className="w-8 h-8 text-primary" />
+            <div className="w-16 h-16 bg-primary rounded-[20px] flex items-center justify-center mx-auto mb-5">
+              <Building2 className="w-8 h-8 text-white" strokeWidth={1.6} />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-[34px] sm:text-[40px] leading-tight font-bold tracking-[-0.035em] text-gray-900">
               {campaign.property_name}
             </h1>
             <p className="text-gray-500 flex items-center justify-center gap-1 mt-1">
@@ -394,9 +394,20 @@ const LeadCaptureForm = () => {
             {campaign?.key_selling_points && (
               <Card>
                 <h3 className="font-semibold mb-3">Key Features</h3>
-                <p className="text-gray-600 text-sm whitespace-pre-line">
-                  {campaign.key_selling_points}
-                </p>
+                {Array.isArray(campaign.key_selling_points) ? (
+                  <ul className="flex flex-wrap gap-2">
+                    {campaign.key_selling_points.map((point) => (
+                      <li key={point} className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-surface-container-low text-sm text-on-surface">
+                        <CheckCircle className="w-4 h-4 text-secondary" strokeWidth={2} />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-gray-600 text-sm whitespace-pre-line">
+                    {campaign.key_selling_points}
+                  </p>
+                )}
               </Card>
             )}
 
@@ -540,7 +551,7 @@ const LeadCaptureForm = () => {
                           onClick={() => chooseIntent(option.value)}
                           className={`py-2.5 rounded-xl border text-sm font-medium transition-colors ${
                             intent === option.value
-                              ? 'border-primary bg-primary/10 text-primary'
+                              ? 'border-primary bg-primary text-on-primary'
                               : 'border-gray-200 text-gray-600 hover:border-gray-300'
                           }`}
                         >

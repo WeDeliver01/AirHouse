@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import AuthShell, { authInput, authLabel, authPrimaryButton, authSecondaryButton } from '../../components/layout/AuthShell'
 import { cn } from '../../lib/utils'
 import { isStrongPassword } from '../../lib/passwordPolicy'
 import { supabase } from '../../lib/supabase'
@@ -113,27 +114,23 @@ const Register = () => {
     }
   }
 
-  const inputBase = (hasError) =>
-    cn(
-      'w-full h-11 px-3 bg-surface-container-lowest border rounded font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 transition-shadow',
-      hasError ? 'border-error focus:border-error focus:ring-error' : 'border-outline-variant focus:border-primary focus:ring-primary'
-    )
+  const inputBase = (hasError) => authInput(hasError)
 
   if (registrationComplete) {
     return (
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4">
-        <div className="w-full max-w-[440px] bg-surface-container-lowest border border-outline-variant rounded-xl p-8 text-center ambient-shadow">
-          <div className="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-on-secondary-container text-[32px]">mark_email_read</span>
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-16 px-5 bg-white">
+        <div className="w-full max-w-[440px] text-center animate-rise-in">
+          <div className="w-20 h-20 bg-secondary-container rounded-[26px] flex items-center justify-center mx-auto mb-6">
+            <span className="material-symbols-outlined text-secondary text-[36px]">mark_email_read</span>
           </div>
-          <h2 className="font-headline-md text-headline-md text-on-surface mb-2">Check your email</h2>
-          <p className="font-body-md text-body-md text-on-surface-variant mb-6">
+          <h2 className="text-[34px] leading-tight font-bold tracking-[-0.035em] text-on-surface mb-3">Check your email</h2>
+          <p className="text-[16px] leading-relaxed text-on-surface-variant mb-8">
             We've sent a verification link to <strong>{formData.email}</strong>. Click the link to activate your account.
           </p>
           <div className="space-y-3">
             <Link
               to="/login"
-              className="block w-full h-11 leading-[44px] text-center bg-secondary text-on-secondary font-label-lg text-label-lg rounded hover:opacity-90 transition-colors"
+              className={authPrimaryButton}
             >
               Go to Login
             </Link>
@@ -141,7 +138,7 @@ const Register = () => {
               Didn't receive the email? Check your spam folder or{' '}
               <button
                 onClick={() => setRegistrationComplete(false)}
-                className="text-primary hover:underline"
+                className="text-secondary hover:underline"
               >
                 try again
               </button>
@@ -153,26 +150,22 @@ const Register = () => {
   }
 
   return (
-    <div
-      className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/auth-bg.png')" }}
+    <AuthShell
+      title="Create your account"
+      subtitle={step === 1 ? 'Choose how you want to use the platform.' : 'Fill in your details to get started.'}
+      image="bg-interior"
+      panelTitle="Every listing deserves a page worth sharing."
+      panelBody="Add a stay, apartment, house or development and go live in minutes."
     >
-      <div className="absolute inset-0 bg-surface/55" aria-hidden="true" />
-      <div className="relative w-full max-w-[560px]">
-        <div className="text-center mb-8">
-          <h1 className="font-headline-md text-headline-md text-on-surface">Create your account</h1>
-          <p className="mt-2 font-body-md text-body-md text-on-surface-variant">
-            {step === 1 ? 'Choose how you want to use the platform' : 'Fill in your details to get started'}
-          </p>
-        </div>
+      <div>
 
         {isDemoMode && (
-          <div className="mb-6 p-4 bg-primary-fixed border border-primary-fixed-dim rounded-lg">
+          <div className="mb-6 p-4 bg-secondary-container rounded-2xl">
             <div className="flex items-start gap-3">
-              <span className="material-symbols-outlined text-primary text-[20px]">info</span>
+              <span className="material-symbols-outlined text-secondary text-[20px]">info</span>
               <div>
-                <p className="font-label-lg text-label-lg text-on-primary-fixed-variant">Demo Mode Active</p>
-                <p className="text-body-sm text-body-sm text-on-primary-fixed-variant/80 mt-1">
+                <p className="text-[14px] font-semibold text-on-secondary-container">Demo Mode Active</p>
+                <p className="text-[13px] text-on-secondary-container/80 mt-1">
                   Registration will simulate account creation. No email will be sent.
                 </p>
               </div>
@@ -181,24 +174,27 @@ const Register = () => {
         )}
 
         {step === 1 && (
-          <div className="grid max-w-md mx-auto gap-4">
+          <div className="grid gap-4">
             {[
               { role: 'developer', icon: 'home_work', title: 'Host or Property Owner', desc: 'List getaway stays, apartments, homes, or developments and generate real leads', perks: ['Get a shareable link for every listing','Promote listings on social media or with a campaign','Track leads & ROI'] },
             ].map((opt) => (
               <button
                 key={opt.role}
                 onClick={() => selectRole(opt.role)}
-                className="p-6 rounded-xl border border-outline-variant bg-surface-container-lowest text-left ambient-shadow hover:border-primary transition-colors"
+                className="group p-6 rounded-[24px] border border-outline-variant bg-white text-left hover:border-on-surface hover:shadow-card-hover transition-all"
               >
-                <div className="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>{opt.icon}</span>
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white">
+                    <span className="material-symbols-outlined icon-fill">{opt.icon}</span>
+                  </div>
+                  <span className="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface group-hover:translate-x-0.5 transition-all">arrow_forward</span>
                 </div>
-                <h3 className="font-headline-md text-headline-md text-on-surface mb-2">{opt.title}</h3>
+                <h3 className="text-[21px] font-semibold tracking-[-0.02em] text-on-surface mb-1.5">{opt.title}</h3>
                 <p className="font-body-sm text-body-sm text-on-surface-variant mb-4">{opt.desc}</p>
                 <ul className="space-y-2">
                   {opt.perks.map(p => (
                     <li key={p} className="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
-                      <span className="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                      <span className="material-symbols-outlined icon-fill text-secondary text-[18px]">check_circle</span>
                       {p}
                     </li>
                   ))}
@@ -209,31 +205,31 @@ const Register = () => {
         )}
 
         {step === 2 && (
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8 ambient-shadow">
+          <div>
             {/* Role indicator */}
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant">
-              <div className="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+            <div className="flex items-center gap-3 mb-6 p-3 rounded-2xl bg-surface-container-low">
+              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
                 <span className="material-symbols-outlined text-[20px]">
                   {formData.role === 'developer' ? 'domain' : 'video_camera_front'}
                 </span>
               </div>
               <div>
-                <p className="font-label-lg text-label-lg text-on-surface capitalize">
+                <p className="text-[14px] font-semibold text-on-surface capitalize">
                   {formData.role} Account
                 </p>
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="font-label-md text-label-md text-primary hover:underline"
+                  className="text-[13px] text-secondary hover:underline"
                 >
                   Change role
                 </button>
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="fullName" className="font-label-md text-label-md text-on-surface">Full Name</label>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="fullName" className={authLabel}>Full Name</label>
                 <input
                   id="fullName"
                   type="text"
@@ -243,11 +239,11 @@ const Register = () => {
                   autoComplete="name"
                   className={inputBase(!!errors.fullName)}
                 />
-                {errors.fullName && <p className="font-label-md text-label-md text-error mt-1">{errors.fullName}</p>}
+                {errors.fullName && <p className="text-[13px] text-error">{errors.fullName}</p>}
               </div>
 
-              <div className="flex flex-col gap-1">
-                <label htmlFor="email" className="font-label-md text-label-md text-on-surface">Email Address</label>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="email" className={authLabel}>Email Address</label>
                 <input
                   id="email"
                   type="email"
@@ -257,11 +253,11 @@ const Register = () => {
                   autoComplete="email"
                   className={inputBase(!!errors.email)}
                 />
-                {errors.email && <p className="font-label-md text-label-md text-error mt-1">{errors.email}</p>}
+                {errors.email && <p className="text-[13px] text-error">{errors.email}</p>}
               </div>
 
-              <div className="flex flex-col gap-1">
-                <label htmlFor="password" className="font-label-md text-label-md text-on-surface">Password</label>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="password" className={authLabel}>Password</label>
                 <div className="relative">
                   <input
                     id="password"
@@ -270,26 +266,27 @@ const Register = () => {
                     onChange={(e) => updateField('password', e.target.value)}
                     placeholder="••••••••"
                     autoComplete="new-password"
-                    className={cn(inputBase(!!errors.password), 'pr-10')}
+                    className={cn(inputBase(!!errors.password), 'pr-12')}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-black/[0.04]"
                     tabIndex={-1}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     <span className="material-symbols-outlined text-[20px]">
                       {showPassword ? 'visibility_off' : 'visibility'}
                     </span>
                   </button>
                 </div>
-                <p className={cn('font-label-md text-label-md mt-1', errors.password ? 'text-error' : 'text-on-surface-variant')}>
+                <p className={cn('text-[13px]', errors.password ? 'text-error' : 'text-on-surface-variant')}>
                   {errors.password || 'Min 12 chars with uppercase, lowercase, number & symbol.'}
                 </p>
               </div>
 
-              <div className="flex flex-col gap-1">
-                <label htmlFor="confirmPassword" className="font-label-md text-label-md text-on-surface">Confirm Password</label>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="confirmPassword" className={authLabel}>Confirm Password</label>
                 <input
                   id="confirmPassword"
                   type={showPassword ? 'text' : 'password'}
@@ -299,20 +296,20 @@ const Register = () => {
                   autoComplete="new-password"
                   className={inputBase(!!errors.confirmPassword)}
                 />
-                {errors.confirmPassword && <p className="font-label-md text-label-md text-error mt-1">{errors.confirmPassword}</p>}
+                {errors.confirmPassword && <p className="text-[13px] text-error">{errors.confirmPassword}</p>}
               </div>
 
-              <p className="font-label-md text-label-md text-on-surface-variant">
+              <p className="text-[12px] leading-relaxed text-on-surface-variant">
                 By creating an account, you agree to our{' '}
-                <Link to="/legal/terms" target="_blank" className="text-primary hover:underline">Terms of Service</Link>,{' '}
-                <Link to="/legal/privacy" target="_blank" className="text-primary hover:underline">Privacy Policy</Link>
+                <Link to="/legal/terms" target="_blank" className="text-secondary hover:underline">Terms of Service</Link>,{' '}
+                <Link to="/legal/privacy" target="_blank" className="text-secondary hover:underline">Privacy Policy</Link>
                 {formData.role === 'creator' && (
                   <>{' '}and the{' '}
-                    <Link to="/legal/creator-agreement" target="_blank" className="text-primary hover:underline">Creator Agreement</Link></>
+                    <Link to="/legal/creator-agreement" target="_blank" className="text-secondary hover:underline">Creator Agreement</Link></>
                 )}
                 {formData.role === 'developer' && (
                   <>{' '}and the{' '}
-                    <Link to="/legal/developer-agreement" target="_blank" className="text-primary hover:underline">Developer Agreement</Link></>
+                    <Link to="/legal/developer-agreement" target="_blank" className="text-secondary hover:underline">Developer Agreement</Link></>
                 )}
                 . Effective {COMPANY.lastUpdated.terms}.
               </p>
@@ -320,7 +317,7 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-11 bg-secondary text-on-secondary font-label-lg text-label-lg rounded hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                className={authPrimaryButton}
               >
                 {loading ? (
                   <>
@@ -335,8 +332,8 @@ const Register = () => {
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-outline-variant" />
               </div>
-              <div className="relative flex justify-center text-body-sm">
-                <span className="px-2 bg-surface-container-lowest text-on-surface-variant">
+              <div className="relative flex justify-center text-[13px]">
+                <span className="px-3 bg-white text-on-surface-variant">
                   Already have an account?
                 </span>
               </div>
@@ -344,14 +341,14 @@ const Register = () => {
 
             <Link
               to="/login"
-              className="block w-full h-11 leading-[44px] text-center border border-outline text-on-surface font-label-lg text-label-lg rounded hover:bg-surface-container-low transition-colors"
+              className={authSecondaryButton}
             >
               Sign In
             </Link>
           </div>
         )}
       </div>
-    </div>
+    </AuthShell>
   )
 }
 

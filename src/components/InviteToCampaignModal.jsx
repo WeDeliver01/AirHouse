@@ -232,7 +232,7 @@ const InviteToCampaignModal = ({
                       checked={isSelected}
                       disabled={alreadyInvited}
                       onChange={() => setSelectedCampaignId(c.id)}
-                      className="mt-1 text-primary focus:ring-primary"
+                      className="mt-1 text-primary focus:ring-secondary/15"
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">

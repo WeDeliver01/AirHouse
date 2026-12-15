@@ -157,7 +157,7 @@ export default function Contracts() {
               className={
                 'inline-flex items-center gap-xs px-sm py-xs rounded font-label-md text-label-md transition-colors ' +
                 (active
-                  ? 'bg-secondary text-on-secondary'
+                  ? 'bg-primary text-on-primary'
                   : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high')
               }
             >
@@ -702,7 +702,7 @@ function SignModal({ isOpen, onClose, contract, role, onSigned }) {
                 className={
                   'inline-flex items-center gap-xs px-sm py-xs rounded font-label-md text-label-md transition-colors ' +
                   (active
-                    ? 'bg-secondary text-on-secondary'
+                    ? 'bg-primary text-on-primary'
                     : 'text-on-surface-variant hover:text-on-surface')
                 }
               >

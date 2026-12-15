@@ -345,7 +345,7 @@ const Messages = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search messages…"
-              className="w-full bg-surface-container pl-10 pr-3 py-2.5 border border-outline-variant rounded-lg focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none font-body-sm text-body-sm placeholder:text-outline transition-colors"
+              className="w-full bg-surface-container pl-10 pr-3 py-2.5 border border-outline-variant rounded-lg focus:border-secondary-container focus:ring-4 focus:ring-secondary/15-container outline-none font-body-sm text-body-sm placeholder:text-outline transition-colors"
             />
           </div>
         </div>
@@ -581,7 +581,7 @@ const Messages = () => {
                 value={composeQuery}
                 onChange={(e) => setComposeQuery(e.target.value)}
                 placeholder="Search by name…"
-                className="w-full bg-surface-container pl-10 pr-3 py-2.5 border border-outline-variant rounded-lg focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none font-body-sm"
+                className="w-full bg-surface-container pl-10 pr-3 py-2.5 border border-outline-variant rounded-lg focus:border-secondary-container focus:ring-4 focus:ring-secondary/15-container outline-none font-body-sm"
               />
             </div>
             <div className="max-h-72 overflow-y-auto -mx-2">

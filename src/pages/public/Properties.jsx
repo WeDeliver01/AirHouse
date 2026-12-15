@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
-import { EmptyState, ErrorState, LoadingSpinner, SmartImage } from '../../components/ui'
+import { EmptyState, ErrorState, SmartImage } from '../../components/ui'
 import { cn, formatCurrency } from '../../lib/utils'
 import { Home as HomeIcon } from 'lucide-react'
 
@@ -80,84 +80,92 @@ const Properties = () => {
   }, [properties])
 
   return (
-    <div className="bg-background min-h-[calc(100vh-4rem)]">
-      {/* Hero / search */}
-      <section className="border-b border-outline-variant bg-surface-container-lowest">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="max-w-3xl">
-            <span className="inline-block font-label-md text-label-md uppercase tracking-wider text-primary bg-primary-fixed px-3 py-1 rounded-full mb-3">
-              Properties
-            </span>
-            <h1 className="font-headline-xl text-3xl sm:text-4xl font-bold text-on-surface mb-3">
-              Explore stays and homes on AirHouse
-            </h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant">
-              Getaway stays, apartments, and houses listed by our developers —
-              browse what's actually on the platform.
-            </p>
-          </div>
+    <div className="bg-white min-h-[calc(100vh-4rem)]">
+      {/* Header + search */}
+      <section className="section pt-10 sm:pt-16 pb-6">
+        <p className="eyebrow">Properties</p>
+        <h1 className="mt-3 text-[40px] sm:text-display-md text-on-surface max-w-3xl">
+          Discover your next stay.
+          <span className="text-on-surface-variant"> Or your next home.</span>
+        </h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-on-surface-variant max-w-2xl">
+          Getaway stays, apartments and houses listed by hosts and developers on AirHouse.
+        </p>
 
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">
-                search
+        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <label className="relative flex-1">
+            <span className="sr-only">Search by title</span>
+            <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[22px] pointer-events-none">
+              search
+            </span>
+            <input
+              type="text"
+              placeholder="Search places…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full h-14 pl-14 pr-5 bg-surface-container-low border border-transparent rounded-full text-on-surface placeholder:text-on-surface-variant focus:bg-white focus:border-secondary outline-none transition-all"
+            />
+          </label>
+          {cities.length > 0 && (
+            <label className="relative sm:w-60">
+              <span className="sr-only">City</span>
+              <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">
+                location_on
               </span>
-              <input
-                type="text"
-                placeholder="Search by title…"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
-              />
-            </div>
-            {cities.length > 0 && (
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="px-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                className="w-full h-14 pl-12 pr-5 bg-surface-container-low border border-transparent rounded-full text-on-surface focus:bg-white focus:border-secondary outline-none cursor-pointer transition-all"
               >
                 <option value="">All cities</option>
                 {cities.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
-            )}
-          </div>
+            </label>
+          )}
+        </div>
 
-          {/* Category tabs */}
-          <div className="mt-6 flex flex-wrap gap-2">
-            {CATEGORIES.map((c) => {
-              const active = category === c.value
-              return (
-                <button
-                  key={c.value}
-                  type="button"
-                  onClick={() => selectCategory(c.value)}
-                  className={cn(
-                    'px-4 py-2 rounded-full font-label-lg text-label-lg border transition-colors',
-                    active
-                      ? 'bg-primary text-on-primary border-primary'
-                      : 'bg-surface border-outline-variant text-on-surface-variant hover:bg-surface-container-high'
-                  )}
-                >
-                  {c.label}
-                  {countsByCategory[c.value] != null && (
-                    <span className={cn('ml-1.5', active ? 'opacity-80' : 'opacity-60')}>
-                      {countsByCategory[c.value]}
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
+        {/* Category chips */}
+        <div className="mt-5 -mx-5 px-5 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto scrollbar-hide">
+          {CATEGORIES.map((c) => {
+            const active = category === c.value
+            return (
+              <button
+                key={c.value}
+                type="button"
+                onClick={() => selectCategory(c.value)}
+                aria-pressed={active}
+                className={cn(
+                  'flex-shrink-0 inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[14px] font-medium transition-colors',
+                  active
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-container-low text-on-surface hover:bg-surface-container'
+                )}
+              >
+                {c.label}
+                {countsByCategory[c.value] != null && (
+                  <span className={cn('tabular', active ? 'text-white/60' : 'text-on-surface-variant')}>
+                    {countsByCategory[c.value]}
+                  </span>
+                )}
+              </button>
+            )
+          })}
         </div>
       </section>
 
-      {/* Body */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Results */}
+      <section className="section pb-24">
         {error ? (
           <ErrorState title="Couldn't load properties" message={error} onRetry={load} />
         ) : loading ? (
-          <div className="flex items-center justify-center py-24">
-            <LoadingSpinner size="lg" text="Loading properties…" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-8 pt-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i}>
+                <div className="aspect-[4/3] rounded-[24px] bg-surface-container animate-pulse-soft" />
+                <div className="mt-4 h-4 w-2/3 rounded-full bg-surface-container animate-pulse-soft" />
+                <div className="mt-2 h-3 w-1/3 rounded-full bg-surface-container animate-pulse-soft" />
+              </div>
+            ))}
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
@@ -169,10 +177,10 @@ const Properties = () => {
           />
         ) : (
           <>
-            <p className="font-label-md text-label-md text-on-surface-variant mb-4">
+            <p className="pt-4 pb-5 text-[13px] text-on-surface-variant">
               {filtered.length} {filtered.length === 1 ? 'listing' : 'listings'}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-9">
               {filtered.map((p) => <PropertyCard key={p.id} property={p} />)}
             </div>
           </>
@@ -188,59 +196,62 @@ const CATEGORY_LABEL = {
   house: 'House',
 }
 
-const CATEGORY_BADGE_CLASS = {
-  getaway_stay: 'bg-tertiary text-on-tertiary',
-  apartment: 'bg-secondary text-on-secondary',
-  house: 'bg-primary text-on-primary',
-}
+const PropertyCard = ({ property: p }) => {
+  const isStay = p.listing_category === 'short_term_rental'
+  const price = isStay
+    ? (p.nightly_rate ? <>{formatCurrency(p.nightly_rate)}<span className="text-white/70 font-normal">/night</span></> : null)
+    : (p.price_zar ? formatCurrency(p.price_zar) : null)
+  const facts = [
+    isStay && p.guest_capacity != null && `${p.guest_capacity} guests`,
+    p.bedrooms != null && `${p.bedrooms} bed`,
+    p.bathrooms != null && `${p.bathrooms} bath`,
+  ].filter(Boolean)
 
-const PropertyCard = ({ property: p }) => (
-  <Link
-    to={p.slug ? `/${p.slug}` : '#'}
-    className="block bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg hover:border-primary/40 transition-all"
-  >
-    <div className="relative h-44 w-full bg-surface-container">
-      {p.photo_urls?.[0] ? (
-        <SmartImage src={p.photo_urls[0]} alt={p.title} width={400} className="w-full h-full object-cover" />
-      ) : (
-        <div className="w-full h-full flex items-center justify-center text-outline">
-          <span className="material-symbols-outlined text-[40px]">home_work</span>
-        </div>
-      )}
-      <span className={cn(
-        'absolute top-3 left-3 font-label-md text-label-md px-2.5 py-1 rounded-full',
-        CATEGORY_BADGE_CLASS[p.property_type] || 'bg-surface-container-lowest/90 text-on-surface'
-      )}>
-        {CATEGORY_LABEL[p.property_type] || 'House'}
-      </span>
-      {p.listing_category === 'short_term_rental' && (
-        <span className="absolute top-3 right-3 bg-surface-container-lowest/95 text-on-surface font-label-md text-label-md px-2.5 py-1 rounded-full">
-          Short-Term Rental
+  return (
+    <Link to={p.slug ? `/${p.slug}` : '#'} className="group block rounded-[24px]">
+      <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden bg-surface-container">
+        {p.photo_urls?.[0] ? (
+          <SmartImage
+            src={p.photo_urls[0]}
+            alt={p.title}
+            width={600}
+            className="w-full h-full object-cover transition-transform duration-700 ease-spring group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-outline">
+            <span className="material-symbols-outlined text-[44px]">home_work</span>
+          </div>
+        )}
+        <span className="absolute top-3 left-3 inline-flex items-center h-7 px-2.5 rounded-full bg-white/90 backdrop-blur text-on-surface text-[12px] font-medium shadow-sm">
+          {CATEGORY_LABEL[p.property_type] || 'House'}
         </span>
-      )}
-    </div>
-    <div className="p-4">
-      <h3 className="font-label-lg text-label-lg text-on-surface truncate">{p.title}</h3>
-      <p className="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 truncate mt-0.5">
-        <span className="material-symbols-outlined text-[16px]">location_on</span>
-        {[p.location_suburb, p.location_city].filter(Boolean).join(', ') || 'Location pending'}
-      </p>
-      <div className="mt-3 pt-3 border-t border-outline-variant flex items-end justify-between">
-        <div className="font-label-lg text-label-lg text-on-surface font-bold">
-          {p.listing_category === 'short_term_rental'
-            ? (p.nightly_rate ? `${formatCurrency(p.nightly_rate)}/night` : <span className="text-on-surface-variant font-normal">Rate on request</span>)
-            : (p.price_zar ? formatCurrency(p.price_zar) : <span className="text-on-surface-variant font-normal">Rate on request</span>)}
-        </div>
-        <div className="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
-          {p.listing_category === 'short_term_rental' && p.guest_capacity != null && (
-            <span className="flex items-center gap-0.5"><span className="material-symbols-outlined text-[16px]">group</span>{p.guest_capacity}</span>
-          )}
-          {p.bedrooms != null && <span className="flex items-center gap-0.5"><span className="material-symbols-outlined text-[16px]">bed</span>{p.bedrooms}</span>}
-          {p.bathrooms != null && <span className="flex items-center gap-0.5"><span className="material-symbols-outlined text-[16px]">bathtub</span>{p.bathrooms}</span>}
-        </div>
+        {price && (
+          <span className="absolute top-3 right-3 inline-flex items-center h-7 px-2.5 rounded-full glass-dark text-white text-[12px] font-semibold tabular">
+            {price}
+          </span>
+        )}
+        {isStay && (
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 h-6 px-2 rounded-full bg-secondary text-white text-[11px] font-semibold">
+            <span className="material-symbols-outlined icon-fill text-[13px]">bed</span>
+            Bookable stay
+          </span>
+        )}
       </div>
-    </div>
-  </Link>
-)
+      <div className="pt-4 px-1">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-on-surface truncate">{p.title}</h3>
+          {!price && <span className="text-[13px] text-on-surface-variant whitespace-nowrap pt-0.5">Rate on request</span>}
+        </div>
+        <p className="mt-0.5 text-[14px] text-on-surface-variant flex items-center gap-1 truncate">
+          <span className="material-symbols-outlined text-[16px]">location_on</span>
+          {[p.location_suburb, p.location_city].filter(Boolean).join(', ') || 'Location pending'}
+        </p>
+        {facts.length > 0 && (
+          <p className="mt-1.5 text-[13px] text-on-surface-variant">{facts.join(' · ')}</p>
+        )}
+      </div>
+    </Link>
+  )
+}
 
 export default Properties

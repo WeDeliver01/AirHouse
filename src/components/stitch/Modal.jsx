@@ -52,22 +52,22 @@ export default function Modal({
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-50 flex items-center justify-center p-md bg-inverse-surface/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-md bg-black/30 backdrop-blur-md animate-fade-in"
       role="dialog"
       aria-modal="true"
     >
       <div
         className={cn(
-          'w-full bg-surface-container-lowest border border-outline-variant rounded ambient-shadow',
+          'w-full bg-white rounded-3xl shadow-2xl animate-scale-in max-h-[calc(100vh-2rem)] overflow-y-auto',
           sizes[size] || sizes.md,
           className,
         )}
       >
         {(title || showCloseButton) && (
-          <div className="flex items-start justify-between gap-md p-md border-b border-outline-variant">
+          <div className="flex items-start justify-between gap-md px-md pt-md pb-xs">
             <div className="min-w-0">
               {title && (
-                <h2 className="font-headline-md text-headline-md text-on-surface">
+                <h2 className="text-[21px] leading-7 font-semibold tracking-[-0.02em] text-on-surface">
                   {title}
                 </h2>
               )}
@@ -82,16 +82,16 @@ export default function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors"
+                className="inline-flex items-center justify-center w-8 h-8 -mr-1 flex-shrink-0 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
               >
-                <Icon name="close" size={20} />
+                <Icon name="close" size={18} />
               </button>
             )}
           </div>
         )}
         <div className="p-md">{children}</div>
         {footer && (
-          <div className="flex justify-end gap-sm p-md border-t border-outline-variant">
+          <div className="flex justify-end gap-sm px-md py-4 border-t border-outline-variant/70 bg-surface-container-low/60">
             {footer}
           </div>
         )}

@@ -103,7 +103,7 @@ const CreatorBrowser = () => {
           <input
             type="text" placeholder="Search creators..."
             value={filter.search} onChange={(e) => setFilter(f => ({ ...f, search: e.target.value }))}
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-4 focus:ring-secondary/15"
           />
         </div>
         <select value={filter.niche} onChange={(e) => setFilter(f => ({ ...f, niche: e.target.value }))}
@@ -118,7 +118,7 @@ const CreatorBrowser = () => {
         />
         <label className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-xl cursor-pointer">
           <input type="checkbox" checked={filter.verified} onChange={(e) => setFilter(f => ({ ...f, verified: e.target.checked }))}
-            className="rounded border-gray-300 text-primary focus:ring-primary" />
+            className="rounded border-gray-300 text-primary focus:ring-secondary/15" />
           <span className="text-sm">Verified only</span>
         </label>
       </div>

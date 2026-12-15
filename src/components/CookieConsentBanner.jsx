@@ -78,16 +78,16 @@ const CookieConsentBanner = () => {
         <div
           role="dialog"
           aria-label="Cookie consent"
-          className="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant shadow-2xl"
+          className="fixed bottom-3 inset-x-3 sm:bottom-5 sm:inset-x-0 sm:mx-auto sm:w-[min(920px,calc(100vw-2.5rem))] z-30 bg-white/90 backdrop-blur-2xl border border-black/[0.06] rounded-3xl shadow-2xl animate-rise-in"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-start lg:items-center gap-4">
+          <div className="px-5 py-4 sm:px-6 flex flex-col lg:flex-row items-start lg:items-center gap-4">
             <div className="flex items-start gap-3 flex-1">
-              <Cookie className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
-              <p className="font-body-sm text-body-sm text-on-surface">
+              <Cookie className="w-5 h-5 text-on-surface mt-0.5 flex-shrink-0" strokeWidth={1.7} />
+              <p className="font-body-sm text-[13px] leading-5 text-on-surface-variant">
                 We use cookies that are strictly necessary to run AirHouse, plus optional cookies for
                 functionality, analytics and marketing. You can accept all, reject the non-essential ones,
                 or pick what you want. See our{' '}
-                <Link to="/legal/cookies" className="text-primary underline hover:no-underline">
+                <Link to="/legal/cookies" className="text-secondary hover:underline">
                   Cookie Policy
                 </Link>{' '}
                 for details.
@@ -97,21 +97,21 @@ const CookieConsentBanner = () => {
               <button
                 type="button"
                 onClick={() => setShowModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-md border border-outline text-label-md text-on-surface hover:bg-surface-container-low transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-black/[0.05] text-[13px] font-medium text-on-surface hover:bg-black/[0.08] transition-colors"
               >
                 <SettingsIcon className="w-4 h-4" /> Customise
               </button>
               <button
                 type="button"
                 onClick={rejectNonEssential}
-                className="px-4 h-9 rounded-md border border-outline text-label-md text-on-surface hover:bg-surface-container-low transition-colors"
+                className="px-4 h-9 rounded-full bg-black/[0.05] text-[13px] font-medium text-on-surface hover:bg-black/[0.08] transition-colors"
               >
                 Reject non-essential
               </button>
               <button
                 type="button"
                 onClick={acceptAll}
-                className="px-4 h-9 rounded-md bg-secondary text-on-secondary text-label-md hover:opacity-90 transition-colors"
+                className="px-4 h-9 rounded-full bg-primary text-on-primary text-[13px] font-medium hover:bg-black transition-colors"
               >
                 Accept all
               </button>
@@ -123,22 +123,22 @@ const CookieConsentBanner = () => {
       {/* Customise modal */}
       {showModal && (
         <div
-          className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-black/30 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in"
           role="dialog"
           aria-modal="true"
           aria-label="Cookie preferences"
           onClick={(e) => { if (e.target === e.currentTarget) setShowModal(false) }}
         >
-          <div className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto animate-scale-in">
+            <div className="flex items-center justify-between px-6 pt-6 pb-2">
               <h2 className="font-headline-md text-headline-md text-on-surface">Cookie preferences</h2>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1 rounded-md text-on-surface-variant hover:bg-surface-container-low"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high"
                 aria-label="Close"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -173,25 +173,25 @@ const CookieConsentBanner = () => {
               />
             </div>
 
-            <div className="px-6 py-4 border-t border-outline-variant flex flex-wrap items-center justify-end gap-2">
+            <div className="px-6 py-4 border-t border-outline-variant/70 flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={rejectNonEssential}
-                className="px-4 h-9 rounded-md border border-outline text-label-md text-on-surface hover:bg-surface-container-low"
+                className="px-4 h-9 rounded-full bg-black/[0.05] text-[13px] font-medium text-on-surface hover:bg-black/[0.08]"
               >
                 Reject non-essential
               </button>
               <button
                 type="button"
                 onClick={saveCustom}
-                className="px-4 h-9 rounded-md border border-outline text-label-md text-on-surface hover:bg-surface-container-low"
+                className="px-4 h-9 rounded-full bg-black/[0.05] text-[13px] font-medium text-on-surface hover:bg-black/[0.08]"
               >
                 Save choices
               </button>
               <button
                 type="button"
                 onClick={acceptAll}
-                className="px-4 h-9 rounded-md bg-secondary text-on-secondary text-label-md hover:opacity-90"
+                className="px-4 h-9 rounded-full bg-primary text-on-primary text-[13px] font-medium hover:bg-black"
               >
                 Accept all
               </button>
@@ -204,13 +204,13 @@ const CookieConsentBanner = () => {
 }
 
 const CookieToggle = ({ title, description, checked, disabled, onChange }) => (
-  <label className={'flex items-start gap-3 p-3 rounded-lg border border-outline-variant ' + (disabled ? 'bg-surface-container-low' : '')}>
+  <label className={'flex items-start gap-3 p-4 rounded-2xl border border-outline-variant ' + (disabled ? 'bg-surface-container-low' : '')}>
     <input
       type="checkbox"
       checked={!!checked}
       disabled={disabled}
       onChange={onChange}
-      className="mt-1 w-4 h-4 accent-primary"
+      className="mt-1 w-4 h-4"
     />
     <span className="flex-1">
       <span className="block font-label-lg text-label-lg text-on-surface">{title}</span>

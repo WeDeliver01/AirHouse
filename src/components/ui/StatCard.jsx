@@ -16,12 +16,12 @@ const StatCard = ({
     >
       <div className="relative z-10">
         {Icon && (
-          <div className="w-10 h-10 rounded-xl bg-primary-soft flex items-center justify-center mb-3">
-            <Icon className="w-5 h-5 text-primary" />
+          <div className="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center mb-4">
+            <Icon className="w-5 h-5 text-on-surface" />
           </div>
         )}
-        <p className="text-sm text-text-secondary mb-1">{label}</p>
-        <p className="text-3xl font-bold text-text-primary">{value}</p>
+        <p className="text-[13px] font-medium text-on-surface-variant mb-1">{label}</p>
+        <p className="text-[32px] leading-tight font-semibold tracking-[-0.03em] text-on-surface tabular">{value}</p>
         {trend && (
           <p className={cn(
             'text-xs mt-2 font-medium',

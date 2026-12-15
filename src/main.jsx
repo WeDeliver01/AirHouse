@@ -29,22 +29,26 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#ffffff',
-              color: '#0f172a',
-              border: '1px solid #e5e7eb',
-              borderRadius: '12px',
-              padding: '16px',
+              background: 'rgba(255, 255, 255, 0.92)',
+              color: '#1d1d1f',
+              border: '1px solid rgba(0, 0, 0, 0.06)',
+              borderRadius: '16px',
+              padding: '12px 16px',
               fontSize: '14px',
+              fontWeight: 500,
+              boxShadow: '0 4px 8px rgba(0,0,0,0.04), 0 16px 40px rgba(0,0,0,0.10)',
+              backdropFilter: 'saturate(180%) blur(20px)',
+              WebkitBackdropFilter: 'saturate(180%) blur(20px)',
             },
             success: {
               iconTheme: {
-                primary: '#16a34a',
+                primary: '#1f8a3d',
                 secondary: '#ffffff',
               },
             },
             error: {
               iconTheme: {
-                primary: '#dc2626',
+                primary: '#d70015',
                 secondary: '#ffffff',
               },
             },

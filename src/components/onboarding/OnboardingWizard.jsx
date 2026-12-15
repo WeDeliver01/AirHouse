@@ -76,7 +76,7 @@ const InputField = ({ label, helper, error, ...props }) => (
         'w-full h-11 px-3 bg-surface-container-lowest border rounded font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 transition-shadow',
         error
           ? 'border-error focus:border-error focus:ring-error'
-          : 'border-outline-variant focus:border-primary focus:ring-primary'
+          : 'border-outline-variant focus:border-secondary focus:ring-secondary/15'
       )}
     />
     {(error || helper) && (
@@ -92,7 +92,7 @@ const TextareaField = ({ label, helper, ...props }) => (
     <label className="font-label-md text-label-md text-on-surface">{label}</label>
     <textarea
       {...props}
-      className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:border-primary focus:ring-primary transition-shadow resize-none"
+      className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:border-secondary focus:ring-secondary/15 transition-shadow resize-none"
     />
     {helper && <p className="font-label-md text-label-md text-on-surface-variant mt-1">{helper}</p>}
   </div>
@@ -713,7 +713,7 @@ const OnboardingWizard = ({ role, profile, onComplete }) => {
               <select
                 value={data.idDocumentType}
                 onChange={(e) => updateField('idDocumentType', e.target.value)}
-                className="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                className="w-full h-11 px-3 bg-surface-container-lowest border border-outline-variant rounded font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15"
               >
                 {isCreator ? (
                   <>
@@ -829,7 +829,7 @@ const OnboardingWizard = ({ role, profile, onComplete }) => {
       <button
         onClick={handleComplete}
         disabled={saving}
-        className="inline-flex items-center gap-2 bg-secondary text-on-secondary font-label-lg text-label-lg px-8 h-12 rounded-lg hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors min-w-[220px] justify-center"
+        className="inline-flex items-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg px-8 h-12 rounded-lg hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors min-w-[220px] justify-center"
       >
         {saving ? (
           <>
@@ -883,7 +883,7 @@ const OnboardingWizard = ({ role, profile, onComplete }) => {
                 type="button"
                 onClick={handleNext}
                 disabled={!canProceed()}
-                className="inline-flex items-center gap-2 bg-secondary text-on-secondary font-label-lg text-label-lg px-6 h-11 rounded hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="inline-flex items-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg px-6 h-11 rounded hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Next Step
                 <span className="material-symbols-outlined text-[18px]">arrow_forward</span>

@@ -17,7 +17,7 @@ export default function MetricCard({
   ...props
 }) {
   const trendStyles = {
-    positive: 'text-secondary',
+    positive: 'text-success',
     negative: 'text-error',
     neutral: 'text-on-surface-variant',
   }
@@ -29,23 +29,23 @@ export default function MetricCard({
   return (
     <div
       className={cn(
-        'bg-surface border border-outline-variant rounded p-md flex flex-col gap-sm',
+        'bg-surface border border-black/[0.05] rounded-3xl shadow-card p-md flex flex-col gap-2',
         className,
       )}
       {...props}
     >
       <div className="flex items-center justify-between">
-        <span className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">
+        <span className="text-[13px] font-medium text-on-surface-variant">
           {label}
         </span>
         {icon && (
-          <span className="w-8 h-8 rounded bg-primary-container/20 text-primary inline-flex items-center justify-center">
+          <span className="w-9 h-9 rounded-full bg-surface-container-low text-on-surface inline-flex items-center justify-center">
             <Icon name={icon} size={18} />
           </span>
         )}
       </div>
 
-      <div className="font-headline-lg text-headline-lg text-on-surface">{value}</div>
+      <div className="text-[32px] leading-[38px] font-semibold tracking-[-0.03em] text-on-surface tabular">{value}</div>
 
       {(helper || trend) && (
         <div className="flex items-center gap-sm">

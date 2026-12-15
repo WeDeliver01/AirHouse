@@ -8,8 +8,8 @@ export default function Skeleton({ className, rounded = true, ...props }) {
   return (
     <div
       className={cn(
-        'animate-pulse-soft bg-surface-container-high',
-        rounded && 'rounded',
+        'animate-pulse-soft bg-surface-container',
+        rounded && 'rounded-lg',
         className,
       )}
       {...props}

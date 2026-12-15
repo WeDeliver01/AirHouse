@@ -37,13 +37,13 @@ const TopAppBar = ({
   }
 
   return (
-    <header className="h-16 bg-white/80 backdrop-blur-md border-b border-outline-variant px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+    <header className="h-16 glass border-b border-black/[0.06] px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-20">
       {/* Left: hamburger + search */}
       <div className="flex items-center gap-3 flex-1 min-w-0">
         {isMobile ? (
           <button
             onClick={onToggleMobile}
-            className="p-2 -ml-1 rounded-lg hover:bg-surface-container-low transition-colors"
+            className="w-9 h-9 -ml-1 inline-flex items-center justify-center rounded-full hover:bg-black/[0.05] transition-colors"
             aria-label="Open menu"
           >
             <span className="material-symbols-outlined text-on-surface text-[22px]">menu</span>
@@ -52,7 +52,7 @@ const TopAppBar = ({
           desktopCollapsed && (
             <button
               onClick={onToggleDesktopCollapse}
-              className="p-2 -ml-1 rounded-lg hover:bg-surface-container-low transition-colors"
+              className="w-9 h-9 -ml-1 inline-flex items-center justify-center rounded-full hover:bg-black/[0.05] transition-colors"
               aria-label="Expand sidebar"
             >
               <span className="material-symbols-outlined text-on-surface text-[22px]">menu</span>
@@ -60,13 +60,13 @@ const TopAppBar = ({
           )
         )}
         <div className="relative max-w-md flex-1 hidden sm:block">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">
+          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">
             search
           </span>
           <input
             type="text"
             placeholder="Search campaigns, creators, properties…"
-            className="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow"
+            className="w-full h-10 pl-10 pr-4 bg-black/[0.04] border border-transparent rounded-full text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-white focus:border-secondary transition-all"
           />
         </div>
       </div>
@@ -77,7 +77,7 @@ const TopAppBar = ({
 
         <a
           href="mailto:support@airhouse.co.za?subject=AirHouse%20Support%20Request"
-          className="hidden sm:flex p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors items-center justify-center"
+          className="hidden sm:flex w-9 h-9 rounded-full text-on-surface-variant hover:bg-black/[0.05] hover:text-on-surface transition-colors items-center justify-center"
           aria-label="Help & support"
           title="Contact support"
         >
@@ -87,7 +87,7 @@ const TopAppBar = ({
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex items-center gap-2 p-1 pl-1 pr-2 sm:pr-3 rounded-full hover:bg-surface-container-low transition-colors"
+            className="flex items-center gap-2 p-1 pl-1 pr-2 sm:pr-3 rounded-full hover:bg-black/[0.04] transition-colors"
           >
             <Avatar
               src={profile?.avatar_url}
@@ -95,7 +95,7 @@ const TopAppBar = ({
               size="sm"
             />
             <div className="hidden md:block text-left leading-tight">
-              <p className="text-label-md text-label-md text-on-surface font-semibold truncate max-w-[140px]">
+              <p className="text-[13px] text-on-surface font-semibold tracking-[-0.01em] truncate max-w-[140px]">
                 {profile?.full_name || 'Welcome'}
               </p>
               <p className="text-[11px] text-on-surface-variant capitalize">
@@ -108,8 +108,8 @@ const TopAppBar = ({
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-outline-variant rounded-xl ambient-shadow py-2 animate-fade-in">
-              <div className="px-4 py-3 border-b border-outline-variant">
+            <div className="absolute right-0 mt-2 w-72 bg-white/95 backdrop-blur-xl border border-black/[0.06] rounded-2xl shadow-xl p-1.5 animate-scale-in origin-top-right">
+              <div className="px-3 py-3 mb-1 border-b border-outline-variant">
                 <div className="flex items-center gap-3">
                   <Avatar
                     src={profile?.avatar_url}
@@ -131,7 +131,7 @@ const TopAppBar = ({
                 <Link
                   to={dashboardPath}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low transition-colors"
+                  className="flex items-center gap-3 px-3 h-9 rounded-lg text-body-sm text-on-surface hover:bg-surface-container-low transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px] text-on-surface-variant">dashboard</span>
                   Dashboard
@@ -139,7 +139,7 @@ const TopAppBar = ({
                 <Link
                   to={`${dashboardPath}/profile`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low transition-colors"
+                  className="flex items-center gap-3 px-3 h-9 rounded-lg text-body-sm text-on-surface hover:bg-surface-container-low transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
                   Edit Profile
@@ -147,17 +147,17 @@ const TopAppBar = ({
                 <Link
                   to={`${dashboardPath}/settings`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low transition-colors"
+                  className="flex items-center gap-3 px-3 h-9 rounded-lg text-body-sm text-on-surface hover:bg-surface-container-low transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px] text-on-surface-variant">settings</span>
                   Settings
                 </Link>
               </div>
 
-              <div className="border-t border-outline-variant pt-1">
+              <div className="border-t border-outline-variant mt-1 pt-1">
                 <button
                   onClick={handleSignOut}
-                  className="flex items-center gap-3 w-full px-4 py-2 text-body-sm text-error hover:bg-error-container/40 transition-colors"
+                  className="flex items-center gap-3 w-full px-3 h-9 rounded-lg text-body-sm text-error hover:bg-error-container transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px]">logout</span>
                   Sign Out

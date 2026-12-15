@@ -480,7 +480,7 @@ export default function DisputeDetail() {
                     className={
                       'shrink-0 mt-1 w-8 h-8 rounded inline-flex items-center justify-center ' +
                       (t.admin
-                        ? 'bg-secondary text-on-secondary'
+                        ? 'bg-primary text-on-primary'
                         : 'bg-surface-container text-on-surface-variant')
                     }
                   >
@@ -763,7 +763,7 @@ function EvidenceTile({ item }) {
     >
       <div className="aspect-video bg-surface-container flex items-center justify-center overflow-hidden">
         {isImage ? (
-          // eslint-disable-next-line jsx-a11y/img-redundant-alt
+           
           <img src={item.url} alt={item.name} className="w-full h-full object-cover" />
         ) : isVideo ? (
           <Icon name="play_circle" size={36} className="text-on-surface-variant" />
