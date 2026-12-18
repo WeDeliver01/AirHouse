@@ -21,7 +21,6 @@ import { isVisibleToCreator } from '../../lib/creatorVisibility'
 import { toast } from 'react-hot-toast'
 
 import useFeeSettings from '../../hooks/useFeeSettings'
-import { computePayoutFee } from '../../lib/platformSettings'
 
 const TX_ICONS = {
   deposit: 'south_west',
@@ -136,11 +135,8 @@ const CreatorWallet = () => {
 
     setProcessing(true)
     try {
-      // This was four separate browser writes -- payout row, wallet balance,
-      // then two ledger entries -- with the fee computed client-side. A
-      // failure part-way through left the records inconsistent. It now runs
-      // as one transaction in request_creator_payout(), which recomputes the
-      // fee and holds the funds server-side.
+      // One transaction in request_creator_payout(), which holds the funds
+      // server-side. Payouts carry no fee.
       const result = await requestPayout(user.id, amount, selectedBankAccount)
       const netAmount = result?.net_amount ?? amount
 
@@ -187,8 +183,7 @@ const CreatorWallet = () => {
     }
   }
 
-  const payoutFeePreview = computePayoutFee(payoutAmount, feeSettings)
-  const netPayoutPreview = Math.max(parseFloat(payoutAmount || 0) - payoutFeePreview, 0)
+  const netPayoutPreview = Math.max(parseFloat(payoutAmount || 0), 0)
 
   const csvEscape = (value) => {
     const s = value == null ? '' : String(value)

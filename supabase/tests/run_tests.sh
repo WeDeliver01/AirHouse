@@ -80,7 +80,8 @@ OUTPUT="$(
     -f "$HERE/16_creator_lead_count_tests.sql" \
     -f "$HERE/17_purge_blob_media_urls_tests.sql" \
     -f "$HERE/18_signup_social_fees_tests.sql" \
-    -f "$HERE/19_net_pricing_tests.sql" 2>&1
+    -f "$HERE/19_net_pricing_tests.sql" \
+    -f "$HERE/20_remove_payout_fee_tests.sql" 2>&1
 )"
 
 echo "$OUTPUT" | grep -E 'PASS|FAIL|NOTICE:  ---' | sed 's/^psql:[^ ]* //'

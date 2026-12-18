@@ -20,7 +20,6 @@ import { formatCurrency, formatDate, cn } from '../../lib/utils'
 import { notify } from '../../lib/notifications'
 
 import useFeeSettings from '../../hooks/useFeeSettings'
-import { computePayoutFee } from '../../lib/platformSettings'
 
 const SOUTH_AFRICAN_BANKS = [
   { value: 'fnb', label: 'First National Bank (FNB)' },
@@ -168,10 +167,8 @@ const PayoutRequest = () => {
 
     setProcessing(true)
     try {
-      // The request row and the balance hold used to be two separate browser
-      // writes, with the fee computed client-side: if the second failed the
-      // creator kept a balance they had already requested out. Both now happen
-      // inside request_creator_payout(), which recomputes the fee server-side.
+      // The request row and the balance hold happen together inside
+      // request_creator_payout(). Payouts carry no fee.
       await requestPayout(user.id, amountNum, selectedBankId)
 
       toast.success('Payout request submitted')
@@ -189,8 +186,7 @@ const PayoutRequest = () => {
     }
   }
 
-  const fee = computePayoutFee(amount, feeSettings)
-  const net = Math.max((parseFloat(amount) || 0) - fee, 0)
+  const net = Math.max(parseFloat(amount) || 0, 0)
 
   if (loading)
     return (
@@ -347,7 +343,7 @@ const PayoutRequest = () => {
               </div>
             </div>
 
-            {/* What reaches the creator's bank account. Fees are never itemised for creators. */}
+            {/* What reaches the creator's bank account: the full amount. */}
             {parseFloat(amount) > 0 && (
               <div className="bg-surface-container-low border border-outline-variant rounded p-md mb-md space-y-xs">
                 <div className="flex justify-between font-label-lg text-label-lg">

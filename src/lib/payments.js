@@ -46,7 +46,6 @@ const IS_PRODUCTION = Boolean(import.meta.env?.PROD)
 export const PAYMENT_CONFIG = {
   // Defaults only. The live values are admin-set: see useFeeSettings().
   PLATFORM_FEE_RATE: 0.027,
-  PAYOUT_FEE_RATE: 0.03,
   MIN_PAYOUT_AMOUNT: 100, // Minimum R100 to withdraw
   CURRENCY: 'ZAR',
 

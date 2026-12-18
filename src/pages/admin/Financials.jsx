@@ -77,7 +77,6 @@ const AdminFinancials = () => {
         totalDeveloperBalance: developers.reduce((s, w) => s + (parseFloat(w.balance) || 0), 0),
         pendingPayoutCount: pendingPayouts.length,
         pendingPayoutAmount: pendingPayouts.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0),
-        payoutFees: txData?.filter(t => t.transaction_type === 'payout_fee').reduce((s, t) => s + Math.abs(parseFloat(t.fee) || 0), 0) || 0,
       })
     } catch (err) {
       console.error('Error:', err)
@@ -179,14 +178,10 @@ const AdminFinancials = () => {
       </div>
 
       {/* Secondary Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-gutter">
         <div className="bg-surface-container-low border border-outline-variant rounded-xl p-md text-center">
           <p className="font-headline-md text-headline-md text-on-surface">{formatCurrency(stats.pendingPayoutAmount)}</p>
           <p className="font-label-md text-label-md text-on-surface-variant mt-xs">Pending Payouts ({stats.pendingPayoutCount})</p>
-        </div>
-        <div className="bg-surface-container-low border border-outline-variant rounded-xl p-md text-center">
-          <p className="font-headline-md text-headline-md text-on-surface">{formatCurrency(stats.payoutFees)}</p>
-          <p className="font-label-md text-label-md text-on-surface-variant mt-xs">Payout Fees</p>
         </div>
         <div className="bg-surface-container-low border border-outline-variant rounded-xl p-md text-center">
           <p className="font-headline-md text-headline-md text-on-surface">{formatCurrency(stats.totalDeveloperBalance)}</p>
@@ -353,8 +348,6 @@ const AdminFinancials = () => {
                   <th className="py-3 px-md font-medium">Creator</th>
                   <th className="py-3 px-md font-medium">Bank</th>
                   <th className="py-3 px-md font-medium text-right">Amount</th>
-                  <th className="py-3 px-md font-medium text-right">Fee</th>
-                  <th className="py-3 px-md font-medium text-right">Net</th>
                   <th className="py-3 px-md font-medium text-center">Status</th>
                   <th className="py-3 px-md font-medium"></th>
                 </tr>
@@ -365,8 +358,6 @@ const AdminFinancials = () => {
                     <td className="py-3 px-md font-label-lg text-label-lg text-on-surface">{p.user?.full_name}</td>
                     <td className="py-3 px-md text-on-surface-variant">{p.bank_account?.bank_name} ****{p.bank_account?.account_number?.slice(-4)}</td>
                     <td className="py-3 px-md text-right font-data-mono text-data-mono text-on-surface">{formatCurrency(p.amount)}</td>
-                    <td className="py-3 px-md text-right font-data-mono text-data-mono text-tertiary">{formatCurrency(p.payout_fee)}</td>
-                    <td className="py-3 px-md text-right font-data-mono text-data-mono text-on-surface">{formatCurrency(p.net_amount)}</td>
                     <td className="py-3 px-md text-center"><Badge variant={getStatusBadge(p.status)}>{p.status}</Badge></td>
                     <td className="py-3 px-md">
                       {p.status === 'pending' && (

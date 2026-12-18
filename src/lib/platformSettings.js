@@ -29,7 +29,8 @@ export async function getRequireIdentityVerification() {
 }
 
 /**
- * Fee terms and the creator-signup switch, as set by a super admin.
+ * The platform share, minimum payout and creator-signup switch, as set by a
+ * super admin. Payouts carry no fee (migration 045).
  *
  * Read through get_public_signup_settings(), which works before sign-in too
  * (the registration page needs it). The defaults are what the platform
@@ -37,8 +38,6 @@ export async function getRequireIdentityVerification() {
  */
 export const DEFAULT_FEE_SETTINGS = Object.freeze({
   platformFeeRate: 0.027,
-  payoutFeeRate: 0.03,
-  payoutFeeFlat: 0,
   minPayoutAmount: 100,
   allowCreatorSignups: true,
 })
@@ -61,8 +60,6 @@ export function normaliseFeeSettings(raw) {
   if (!raw || typeof raw !== 'object') return { ...d }
   return {
     platformFeeRate: toNumber(raw.platform_fee_rate, d.platformFeeRate),
-    payoutFeeRate: toNumber(raw.payout_fee_rate, d.payoutFeeRate),
-    payoutFeeFlat: toNumber(raw.payout_fee_flat, d.payoutFeeFlat),
     minPayoutAmount: toNumber(raw.min_payout_amount, d.minPayoutAmount),
     allowCreatorSignups: raw.allow_creator_signups !== false,
   }
@@ -90,19 +87,4 @@ export async function getFeeSettings({ fresh = false } = {}) {
 export function formatRate(rate) {
   const pct = Math.round(Number(rate || 0) * 100000) / 1000
   return `${pct}%`
-}
-
-/** Payout fee for a gross amount, matching request_creator_payout(). */
-export function computePayoutFee(amount, settings = DEFAULT_FEE_SETTINGS) {
-  const gross = Number(amount) || 0
-  if (gross <= 0) return 0
-  return Math.round((gross * settings.payoutFeeRate + settings.payoutFeeFlat) * 100) / 100
-}
-
-/** "3%", "3% + R5", or "R5" for display. */
-export function describePayoutFee(settings = DEFAULT_FEE_SETTINGS) {
-  const parts = []
-  if (settings.payoutFeeRate > 0) parts.push(formatRate(settings.payoutFeeRate))
-  if (settings.payoutFeeFlat > 0) parts.push(`R${settings.payoutFeeFlat.toLocaleString('en-ZA')}`)
-  return parts.length ? parts.join(' + ') : 'No fee'
 }

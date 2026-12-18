@@ -50,7 +50,7 @@
       "category": "getting_started",
       "audience": "developer",
       "title": "Developer onboarding: setting up your first property campaign",
-      "body": "As a developer your first campaign takes about 10 minutes:\n\n1. Add a property listing with at least three photos, the price, location and key selling points. Listings can be reused across multiple campaigns.\n2. Create a campaign from the property — set a total budget, the campaign window (start and end date), and a content brief telling creators what you want them to produce.\n3. Fund the campaign. AirHouse splits the budget automatically: 25% platform fee, 75% into a campaign-specific escrow wallet that's only released when content is approved.\n4. Invite specific creators from the marketplace, or open the campaign to applications.\n\nYou can edit the brief, extend the end date or top up the budget at any time. Reducing budget below already-paid amounts is not allowed."
+      "body": "As a developer your first campaign takes about 10 minutes:\n\n1. Add a property listing with at least three photos, the price, location and key selling points. Listings can be reused across multiple campaigns.\n2. Create a campaign from the property — set a total budget, the campaign window (start and end date), and a content brief telling creators what you want them to produce.\n3. Fund the campaign. You pay the total shown at checkout, and the creator is paid once your payment is confirmed.\n4. Invite specific creators from the marketplace, or open the campaign to applications.\n\nYou can edit the brief, extend the end date or top up the budget at any time. Reducing budget below already-paid amounts is not allowed."
     },
     {
       "id": "gs-verification",
@@ -93,20 +93,14 @@
       "id": "pay-platform-fee",
       "category": "payments",
       "audience": "developer",
-      "title": "How the AirHouse 25% platform fee works",
-      "body": "When a developer funds a campaign, AirHouse takes a 25% platform fee off the top and 75% goes into a campaign-specific escrow wallet for creators.\n\nExample on a R10 000 campaign:\n• R2 500 platform fee — funds escrow protection, dispute mediation, payment processing, and the creator marketplace.\n• R7 500 into escrow — paid out to creators as content is approved.\n\nThe platform fee is non-refundable once the campaign is funded, even if the campaign ends with money left in escrow. Unused escrow at campaign close is refunded to the developer's wallet in full."
+      "title": "How campaign pricing works",
+      "body": "Every price you see when booking a creator is the full price you pay. It includes a fee charged at our discretion, which covers matching, payment processing, dispute handling and ongoing platform development.\n\nThe total due is shown before you confirm payment, and nothing is added afterwards. Once your payment is confirmed, the creator is paid for the agreed deliverables.\n\nRefunds are covered by the Refund Policy."
     },
     {
       "id": "pay-payout-timing",
       "category": "payments",
       "title": "Payout timing: when does money actually arrive?",
       "body": "There are two distinct steps for creators getting paid:\n\n1. Escrow → wallet (instant): when a developer approves a content submission, the agreed amount moves from campaign escrow into your creator wallet within seconds.\n\n2. Wallet → bank (1–3 business days): when you request a payout from your wallet, AirHouse processes the bank transfer. Times depend on your bank but are typically:\n   • Same-day for big-four South African banks (Standard Bank, ABSA, FNB, Nedbank) if requested before 12:00.\n   • 1–2 business days for Capitec, TymeBank, Discovery Bank.\n   • 2–3 business days for international or business accounts.\n\nMinimum payout amount is R100. A 3% processing fee is deducted from each payout request to cover bank charges and fraud screening."
-    },
-    {
-      "id": "pay-payout-fee",
-      "category": "payments",
-      "title": "Understanding the 3% payout fee",
-      "body": "Every payout request has a 3% fee. On a R1 000 payout that's R30, leaving R970 transferred to your bank.\n\nThe payout fee covers:\n• Bank transfer charges (EFT/PayShap costs).\n• Fraud screening to protect your account from unauthorised payouts.\n• Compliance and FICA reporting required by South African regulators.\n\nWhy a percentage and not a flat fee? Larger payouts carry more fraud risk and require enhanced screening, so the fee scales. If you'd prefer to pay fewer fees, batch your withdrawals — one R5 000 payout costs R150 in fees, but five R1 000 payouts cost the same R150 total."
     },
     {
       "id": "pay-bank-account",

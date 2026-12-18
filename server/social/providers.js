@@ -144,11 +144,11 @@ function makeHttp(fetchImpl) {
 // Instagram (Instagram API with Instagram Login: professional accounts)
 // ---------------------------------------------------------------------------
 
-function instagram(cfg, http) {
+function instagram(cfg, http, clock = Date.now) {
   const graph = `https://graph.instagram.com/${cfg.graphVersion}`;
   const scopes = ['instagram_business_basic', 'instagram_business_manage_insights'];
 
-  const toTokens = (body, now = Date.now()) => ({
+  const toTokens = (body, now = clock()) => ({
     accessToken: body.access_token,
     refreshToken: null,
     accessExpiresAt: expiresAt(body.expires_in, now),
@@ -200,7 +200,7 @@ function instagram(cfg, http) {
       return toTokens(long);
     },
 
-    needsRefresh(tokens, now = Date.now()) {
+    needsRefresh(tokens, now = clock()) {
       if (!tokens.accessExpiresAt) return false;
       return new Date(tokens.accessExpiresAt).getTime() - now < 7 * DAY_MS;
     },
@@ -233,7 +233,7 @@ function instagram(cfg, http) {
       let views28d = null;
       let reach28d = null;
       try {
-        const until = Math.floor(Date.now() / 1000);
+        const until = Math.floor(clock() / 1000);
         const since = until - 28 * 24 * 60 * 60;
         const insights = await http(`${graph}/me/insights?${auth({
           metric: 'reach,views',
@@ -287,10 +287,10 @@ function instagram(cfg, http) {
 // TikTok (Login Kit v2 + Display API)
 // ---------------------------------------------------------------------------
 
-function tiktok(cfg, http) {
+function tiktok(cfg, http, clock = Date.now) {
   const scopes = ['user.info.basic', 'user.info.profile', 'user.info.stats', 'video.list'];
 
-  const toTokens = (body, now = Date.now()) => ({
+  const toTokens = (body, now = clock()) => ({
     accessToken: body.access_token,
     refreshToken: body.refresh_token || null,
     accessExpiresAt: expiresAt(body.expires_in, now),
@@ -331,7 +331,7 @@ function tiktok(cfg, http) {
       return toTokens(body);
     },
 
-    needsRefresh(tokens, now = Date.now()) {
+    needsRefresh(tokens, now = clock()) {
       if (!tokens.accessExpiresAt) return false;
       return new Date(tokens.accessExpiresAt).getTime() - now < 10 * 60 * 1000;
     },
@@ -403,13 +403,13 @@ function tiktok(cfg, http) {
 // YouTube (Google OAuth + Data API v3 + Analytics API v2)
 // ---------------------------------------------------------------------------
 
-function youtube(cfg, http) {
+function youtube(cfg, http, clock = Date.now) {
   const scopes = [
     'https://www.googleapis.com/auth/youtube.readonly',
     'https://www.googleapis.com/auth/yt-analytics.readonly',
   ];
 
-  const toTokens = (body, previous = {}, now = Date.now()) => ({
+  const toTokens = (body, previous = {}, now = clock()) => ({
     accessToken: body.access_token,
     // Google only returns a refresh token on the first consent; keep ours.
     refreshToken: body.refresh_token || previous.refreshToken || null,
@@ -458,7 +458,7 @@ function youtube(cfg, http) {
       return toTokens(body);
     },
 
-    needsRefresh(tokens, now = Date.now()) {
+    needsRefresh(tokens, now = clock()) {
       if (!tokens.accessExpiresAt) return true;
       return new Date(tokens.accessExpiresAt).getTime() - now < 5 * 60 * 1000;
     },
@@ -572,14 +572,15 @@ export const PLATFORM_IDS = Object.keys(FACTORIES);
 
 /**
  * Build the providers that are configured. A platform without both a client
- * id and secret is simply absent, and the UI shows it as unavailable.
+ * id and secret is simply absent, and the UI shows it as unavailable. `clock`
+ * stamps token expiry; pass the same one the service uses.
  */
-export function buildProviders(socialConfig, fetchImpl = globalThis.fetch) {
+export function buildProviders(socialConfig, fetchImpl = globalThis.fetch, clock = Date.now) {
   const http = makeHttp(fetchImpl);
   const providers = {};
   for (const id of PLATFORM_IDS) {
     const cfg = socialConfig?.[id];
-    if (cfg?.clientId && cfg?.clientSecret) providers[id] = FACTORIES[id](cfg, http);
+    if (cfg?.clientId && cfg?.clientSecret) providers[id] = FACTORIES[id](cfg, http, clock);
   }
   return providers;
 }

@@ -204,18 +204,19 @@ const generatePayoutReceipt = async (invoiceData, payoutId) => {
       unitPrice: payout.amount,
       amount: payout.amount,
     },
-    {
+    // Payouts carry no fee since migration 045; older ones may still show one.
+    ...(Number(payout.payout_fee) > 0 ? [{
       description: 'Payout Fee',
       details: 'Processing fee',
       quantity: 1,
       unitPrice: -payout.payout_fee,
       amount: -payout.payout_fee,
-    },
+    }] : []),
   ]
 
   invoiceData.subtotal = payout.amount
-  invoiceData.fee = payout.payout_fee
-  invoiceData.total = payout.net_amount
+  invoiceData.fee = Number(payout.payout_fee) || 0
+  invoiceData.total = payout.net_amount ?? payout.amount
   invoiceData.isReceipt = true
   invoiceData.payout = payout
 

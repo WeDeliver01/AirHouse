@@ -128,7 +128,7 @@ function setup(opts = {}) {
   const fetchImpl = fakeFetch(opts);
   let clock = Date.parse('2026-12-18T10:00:00Z');
   const service = createSocialService({
-    providers: buildProviders(socialConfig, fetchImpl),
+    providers: buildProviders(socialConfig, fetchImpl, () => clock),
     store,
     key: opts.noKey ? null : KEY,
     redirectBaseUrl: 'https://airhouse.test',
