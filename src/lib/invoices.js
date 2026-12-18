@@ -8,7 +8,6 @@
  */
 
 import { supabase } from './supabase'
-import { PAYMENT_CONFIG } from './payments'
 import { CREATOR_HIDDEN_INVOICE_TYPES } from './creatorVisibility'
 
 // ============================================
@@ -54,7 +53,7 @@ const generateInvoiceNumber = (type, id) => {
  * @param {string} referenceId
  * @param {object} [options]
  * @param {('creator'|'developer'|'admin')} [options.viewerRole] - When 'creator',
- *   developer-side invoices that expose the 25% platform fee are refused.
+ *   developer-side invoices are refused.
  *   The list of refused types lives in src/lib/creatorVisibility.js so every
  *   surface (ledger, CSV, PDF, invoices) shares one policy.
  */
@@ -105,13 +104,8 @@ const generateCampaignFundingInvoice = async (invoiceData, campaignId) => {
 
   if (error) throw error
 
-  const feeRate = campaign.platform_fee_rate ?? PAYMENT_CONFIG.PLATFORM_FEE_RATE
-  const platformFee = campaign.platform_fee || (campaign.total_budget * feeRate)
-  const feePct = campaign.total_budget > 0
-    ? Math.round((platformFee / campaign.total_budget) * 1000) / 10
-    : Math.round(feeRate * 1000) / 10
-  const creatorBudget = campaign.creator_budget || (campaign.total_budget - platformFee)
-  const vat = platformFee * 0.15 // 15% VAT on platform fee only
+  // Developers are shown what they pay, never the platform's share of it.
+  const total = Number(campaign.total_budget) || 0
 
   invoiceData.customer = {
     name: campaign.developer.company_name || campaign.developer.full_name,
@@ -121,32 +115,17 @@ const generateCampaignFundingInvoice = async (invoiceData, campaignId) => {
 
   invoiceData.items = [
     {
-      description: `Campaign Funding: ${campaign.title}`,
-      details: `Property: ${campaign.property_name}`,
+      description: `Campaign: ${campaign.title}`,
+      details: campaign.property_name ? `Property: ${campaign.property_name}` : '',
       quantity: 1,
-      unitPrice: campaign.total_budget,
-      amount: campaign.total_budget,
-    },
-    {
-      description: 'Creator Budget (Held in Escrow)',
-      details: 'Funds held until campaign completion',
-      quantity: 1,
-      unitPrice: -creatorBudget,
-      amount: -creatorBudget,
-    },
-    {
-      description: `Platform Fee (${feePct}%)`,
-      details: 'AirHouse service fee',
-      quantity: 1,
-      unitPrice: platformFee,
-      amount: platformFee,
+      unitPrice: total,
+      amount: total,
     },
   ]
 
-  invoiceData.subtotal = platformFee
-  invoiceData.vat = vat
-  invoiceData.total = platformFee + vat
-  invoiceData.escrowAmount = creatorBudget
+  invoiceData.subtotal = total
+  invoiceData.vat = 0
+  invoiceData.total = total
   invoiceData.campaign = campaign
 
   return invoiceData

@@ -81,8 +81,8 @@ const RefundPolicy = () => (
     <section id="fee">
       <h2>6. The Transaction Fee</h2>
       <p>
-        The 2.7% transaction fee is refundable only where a dispute results in a full refund of the
-        booking. Where a dispute refunds part of a booking, the transaction fee is refunded in the same
+        The transaction fee, charged at our discretion, is refundable only where a dispute results in
+        a full refund of the booking. Where a dispute refunds part of a booking, the transaction fee is refunded in the same
         proportion.
       </p>
     </section>
