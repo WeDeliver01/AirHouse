@@ -8,6 +8,7 @@ import {
   Mail, CheckCircle, Heart, ArrowUpRight
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import { getVerifiedStatsMap } from '../../lib/socialAccounts'
 
 const NICHES = ['Lifestyle', 'Property', 'Finance', 'Travel', 'Family', 'Luxury', 'Tech', 'Food']
 
@@ -18,6 +19,7 @@ const CreatorBrowser = () => {
   const [stats, setStats] = useState({ total: 0, verified: 0, avgFollowers: 0 })
   const [filter, setFilter] = useState({ niche: '', location: '', search: '', verified: false })
   const [favorites, setFavorites] = useState([])
+  const [verified, setVerified] = useState({})
 
   useEffect(() => { fetchCreators() }, [])
 
@@ -32,6 +34,7 @@ const CreatorBrowser = () => {
 
       if (error) throw error
       setCreators(data || [])
+      setVerified(await getVerifiedStatsMap((data || []).map((c) => c.user_id)))
       
       const verified = data?.filter(c => c.user?.is_verified).length || 0
       const totalFollowers = data?.reduce((s, c) => s + (c.follower_count || 0), 0) || 0
@@ -173,8 +176,22 @@ const CreatorBrowser = () => {
 
                 <div className="grid grid-cols-3 gap-2 py-3 border-y border-gray-100 my-3">
                   <div className="text-center">
-                    <p className="text-lg font-bold text-gray-900">{(creator.follower_count || 0).toLocaleString()}</p>
-                    <p className="text-xs text-gray-500">Followers</p>
+                    {verified[creator.user_id]?.length ? (
+                      <>
+                        <p className="text-lg font-bold text-gray-900">
+                          {verified[creator.user_id].reduce((s, r) => s + (Number(r.followers_count) || 0), 0).toLocaleString()}
+                        </p>
+                        <p className="text-xs text-secondary inline-flex items-center gap-0.5">
+                          <span className="material-symbols-outlined icon-fill text-[14px]" aria-hidden="true">verified</span>
+                          Verified
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-lg font-bold text-gray-900">{(creator.follower_count || 0).toLocaleString()}</p>
+                        <p className="text-xs text-gray-500">Followers</p>
+                      </>
+                    )}
                   </div>
                   <div className="text-center">
                     <p className="text-lg font-bold text-green-600">{creator.campaigns_completed || 0}</p>

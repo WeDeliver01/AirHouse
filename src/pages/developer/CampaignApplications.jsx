@@ -41,7 +41,7 @@ const CampaignApplications = () => {
 
       if (campError) throw campError
       setCampaign(campaignData)
-      setAssignBudget(campaignData.creator_budget?.toString() || '')
+      setAssignBudget(campaignData.total_budget?.toString() || '')
 
       // Fetch applications with creator profiles
       const { data: appsData, error: appsError } = await supabase
@@ -203,7 +203,7 @@ const CampaignApplications = () => {
           <div className="flex gap-6 text-sm">
             <div>
               <p className="text-text-secondary">Creator Budget</p>
-              <p className="font-bold text-success">{formatCurrency(campaign?.creator_budget)}</p>
+              <p className="font-bold text-success">{formatCurrency(campaign?.total_budget)}</p>
             </div>
             <div>
               <p className="text-text-secondary">Deliverables</p>
@@ -455,7 +455,7 @@ const CampaignApplications = () => {
               placeholder="Enter agreed budget"
             />
             <p className="text-xs text-text-secondary mt-1">
-              Campaign creator budget: {formatCurrency(campaign?.creator_budget)}
+              Campaign budget: {formatCurrency(campaign?.total_budget)}
             </p>
           </div>
           <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm">

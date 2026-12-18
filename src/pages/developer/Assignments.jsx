@@ -39,7 +39,7 @@ const DeveloperAssignments = () => {
     try {
       const { data: campaignsData } = await supabase
         .from('campaigns')
-        .select('id, title, property_name, property_location, end_date, creator_budget, status')
+        .select('id, title, property_name, property_location, end_date, total_budget, status')
         .eq('developer_id', user.id)
       const campaignIds = campaignsData?.map((c) => c.id) || []
       if (campaignIds.length === 0) {
@@ -53,7 +53,7 @@ const DeveloperAssignments = () => {
         .from('campaign_applications')
         .select(`
           id, status, applied_at, pitch_message,
-          campaign:campaigns(id, title, property_name, property_location, creator_budget),
+          campaign:campaigns(id, title, property_name, property_location, total_budget),
           creator:creator_profiles(id, profiles:profiles(full_name, avatar_url))
         `)
         .in('campaign_id', campaignIds)
@@ -191,7 +191,7 @@ const DeveloperAssignments = () => {
                 <div className="flex items-end justify-between mt-xs">
                   <div>
                     <p className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Budget</p>
-                    <p className="font-data-mono text-on-surface">{formatCurrency(app.campaign?.creator_budget || 0)}</p>
+                    <p className="font-data-mono text-on-surface">{formatCurrency(app.campaign?.total_budget || 0)}</p>
                   </div>
                   <Link to={`/developer/campaigns/${app.campaign?.id}/applications`}>
                     <Button size="sm">Review</Button>

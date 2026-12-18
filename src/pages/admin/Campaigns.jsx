@@ -8,8 +8,13 @@ import {
   Download, CheckCircle
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import { useAuth } from '../../context/AuthContext'
+import useFeeSettings from '../../hooks/useFeeSettings'
+import CampaignSplitControl from './CampaignSplitControl'
 
 const AdminCampaigns = () => {
+  const { isSuperAdmin } = useAuth()
+  const { platformFeeRate } = useFeeSettings()
   const [loading, setLoading] = useState(true)
   const [campaigns, setCampaigns] = useState([])
   const [stats, setStats] = useState({ total: 0, active: 0, totalBudget: 0, totalLeads: 0 })
@@ -135,6 +140,7 @@ const AdminCampaigns = () => {
                 <th className="py-3 px-md font-medium">Campaign</th>
                 <th className="py-3 px-md font-medium">Developer</th>
                 <th className="py-3 px-md font-medium text-right">Budget</th>
+                <th className="py-3 px-md font-medium text-right">Platform share</th>
                 <th className="py-3 px-md font-medium text-center">Creators</th>
                 <th className="py-3 px-md font-medium text-center">Leads</th>
                 <th className="py-3 px-md font-medium text-center">Status</th>
@@ -157,6 +163,14 @@ const AdminCampaigns = () => {
                   </td>
                   <td className="py-3 px-md text-right font-data-mono text-data-mono text-on-surface">
                     {formatCurrency(campaign.total_budget)}
+                  </td>
+                  <td className="py-3 px-md text-right font-body-sm text-body-sm">
+                    <CampaignSplitControl
+                      campaign={campaign}
+                      defaultRate={platformFeeRate}
+                      canEdit={isSuperAdmin}
+                      onSaved={(patch) => setCampaigns((prev) => prev.map((c) => (c.id === campaign.id ? { ...c, ...patch } : c)))}
+                    />
                   </td>
                   <td className="py-3 px-md text-center font-data-mono text-data-mono text-on-surface">{campaign.assignments?.[0]?.count || 0}</td>
                   <td className="py-3 px-md text-center font-data-mono text-data-mono text-primary">{campaign.leads?.[0]?.count || 0}</td>

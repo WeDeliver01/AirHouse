@@ -16,6 +16,7 @@ import { LoadingSpinner, ErrorState } from '../../components/ui'
 import { formatCurrency, formatRelativeTime, cn } from '../../lib/utils'
 import { toast } from 'react-hot-toast'
 import OnboardingWizard from '../../components/onboarding/OnboardingWizard'
+import ConnectAccountsPrompt from '../../components/ConnectAccountsPrompt'
 
 const SparklineChart = ({ data, color = '#0071e3', height = 40 }) => {
   if (!data?.length) return null
@@ -273,6 +274,8 @@ const CreatorDashboard = () => {
         }
       />
 
+      <ConnectAccountsPrompt />
+
       {/* KPI Bento */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
         <MetricCard
@@ -431,7 +434,7 @@ const CreatorDashboard = () => {
                     <span>
                       Budget:{' '}
                       <span className="font-data-mono text-data-mono text-secondary">
-                        {formatCurrency(a.agreed_budget || a.campaign?.creator_budget)}
+                        {formatCurrency(a.campaign?.creator_budget ?? a.agreed_budget)}
                       </span>
                     </span>
                     <span>

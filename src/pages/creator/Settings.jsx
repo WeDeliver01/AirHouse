@@ -2,6 +2,7 @@ import { useState} from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { Button} from '../../components/ui'
 import RateCardSettings from '../../components/RateCardSettings'
+import SocialConnections from '../../components/SocialConnections'
 import { toast } from 'react-hot-toast'
 import { 
   Settings, Bell, Shield, Eye, Lock, 
@@ -95,6 +96,8 @@ const CreatorSettings = () => {
         <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
         <p className="text-gray-500 mt-1">Manage your account preferences</p>
       </div>
+
+      <SocialConnections />
 
       {/* Notifications */}
       <div className="bg-white rounded-2xl p-6 border border-gray-100">

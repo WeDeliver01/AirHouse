@@ -3,10 +3,10 @@
  *
  * A creator prices their own deliverables (platform + type), a developer
  * builds a cart from one creator's rate card, and checkout charges the cart
- * subtotal plus a flat 2.7% platform transaction fee -- see
- * supabase/migrations/030_pricing_cart_checkout.sql. There is no 75/25
- * revenue split and no escrow hold: the creator is paid the remaining 97.3%
- * directly once the payment is confirmed.
+ * subtotal, and the platform keeps a share of it (platform_fee_rate, set by
+ * a super admin in Settings and overridable per campaign; 2.7% by default)
+ * -- see supabase/migrations/030 and 043. There is no escrow hold: the
+ * creator is paid the rest directly once the payment is confirmed.
  */
 
 import { supabase } from './supabase'
@@ -34,12 +34,13 @@ export const DELIVERABLE_TYPES = [
   { value: 'other', label: 'Other' },
 ]
 
-/** Split a subtotal (rand) into the platform's 2.7% fee and the creator's share. */
-export function computeCheckoutTotals(subtotal) {
+/** Split a subtotal (rand) into the platform's fee and the creator's share. */
+export function computeCheckoutTotals(subtotal, feeRate = PLATFORM_FEE_RATE) {
   const sub = Number(subtotal) || 0
-  const platformFee = Math.round(sub * PLATFORM_FEE_RATE * 100) / 100
+  const rate = Number.isFinite(Number(feeRate)) ? Number(feeRate) : PLATFORM_FEE_RATE
+  const platformFee = Math.round(sub * rate * 100) / 100
   const creatorAmount = Math.round((sub - platformFee) * 100) / 100
-  return { subtotal: sub, platformFee, creatorAmount, total: sub }
+  return { subtotal: sub, platformFee, creatorAmount, total: sub, feeRate: rate }
 }
 
 /** The signed-in creator's own rate card, including inactive rows. */

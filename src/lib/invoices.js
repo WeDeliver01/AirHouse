@@ -105,7 +105,11 @@ const generateCampaignFundingInvoice = async (invoiceData, campaignId) => {
 
   if (error) throw error
 
-  const platformFee = campaign.platform_fee || (campaign.total_budget * PAYMENT_CONFIG.PLATFORM_FEE_RATE)
+  const feeRate = campaign.platform_fee_rate ?? PAYMENT_CONFIG.PLATFORM_FEE_RATE
+  const platformFee = campaign.platform_fee || (campaign.total_budget * feeRate)
+  const feePct = campaign.total_budget > 0
+    ? Math.round((platformFee / campaign.total_budget) * 1000) / 10
+    : Math.round(feeRate * 1000) / 10
   const creatorBudget = campaign.creator_budget || (campaign.total_budget - platformFee)
   const vat = platformFee * 0.15 // 15% VAT on platform fee only
 
@@ -131,7 +135,7 @@ const generateCampaignFundingInvoice = async (invoiceData, campaignId) => {
       amount: -creatorBudget,
     },
     {
-      description: `Platform Fee (${PAYMENT_CONFIG.PLATFORM_FEE_RATE * 100}%)`,
+      description: `Platform Fee (${feePct}%)`,
       details: 'AirHouse service fee',
       quantity: 1,
       unitPrice: platformFee,
@@ -222,7 +226,7 @@ const generatePayoutReceipt = async (invoiceData, payoutId) => {
       amount: payout.amount,
     },
     {
-      description: `Payout Fee (${PAYMENT_CONFIG.PAYOUT_FEE_RATE * 100}%)`,
+      description: 'Payout Fee',
       details: 'Processing fee',
       quantity: 1,
       unitPrice: -payout.payout_fee,

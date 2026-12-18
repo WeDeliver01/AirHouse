@@ -7,12 +7,20 @@ import { isStrongPassword } from '../../lib/passwordPolicy'
 import { supabase } from '../../lib/supabase'
 import { COMPANY } from '../../data/companyInfo'
 import { stashPendingTermsAcceptance } from '../../components/PendingTermsAcceptanceFlush'
+import useFeeSettings from '../../hooks/useFeeSettings'
+
+const ROLE_OPTIONS = [
+  { role: 'developer', icon: 'home_work', title: 'Host or Property Owner', desc: 'List getaway stays, apartments, homes, or developments and generate real leads', perks: ['Get a shareable link for every listing','Promote listings on social media or with a campaign','Track leads & ROI'] },
+  { role: 'creator', icon: 'video_camera_front', title: 'Content Creator', desc: 'Get booked by hosts and developers to create content for real properties', perks: ['Connect Instagram, TikTok or YouTube to verify your audience','Set your own rates','Get paid straight to your wallet'] },
+]
 
 const Register = () => {
   const [searchParams] = useSearchParams()
   const requestedRole = searchParams.get('role') || ''
-  // Public self-registration only offers the developer/host role for now.
-  const initialRole = requestedRole === 'developer' ? requestedRole : ''
+  // Creator signup can be closed by a super admin (Settings > Creator signups).
+  const { allowCreatorSignups, loading: settingsLoading } = useFeeSettings()
+  const offeredRoles = allowCreatorSignups ? ['developer', 'creator'] : ['developer']
+  const initialRole = ['developer', 'creator'].includes(requestedRole) ? requestedRole : ''
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -28,6 +36,15 @@ const Register = () => {
   const [registrationComplete, setRegistrationComplete] = useState(false)
 
   const { signUp, isAuthenticated, profile, isDemoMode } = useAuth()
+
+  // A ?role=creator link while signups are closed falls back to the picker.
+  useEffect(() => {
+    if (!settingsLoading && formData.role && !offeredRoles.includes(formData.role)) {
+      setFormData((prev) => ({ ...prev, role: '' }))
+      setStep(1)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsLoading, allowCreatorSignups])
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -60,6 +77,7 @@ const Register = () => {
     }
     if (formData.password !== formData.confirmPassword) newErrors.confirmPassword = 'Passwords do not match'
     if (!formData.role) newErrors.role = 'Please select a role'
+    else if (!offeredRoles.includes(formData.role)) newErrors.role = 'Creator signups are closed right now'
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -175,9 +193,7 @@ const Register = () => {
 
         {step === 1 && (
           <div className="grid gap-4">
-            {[
-              { role: 'developer', icon: 'home_work', title: 'Host or Property Owner', desc: 'List getaway stays, apartments, homes, or developments and generate real leads', perks: ['Get a shareable link for every listing','Promote listings on social media or with a campaign','Track leads & ROI'] },
-            ].map((opt) => (
+            {ROLE_OPTIONS.filter((opt) => offeredRoles.includes(opt.role)).map((opt) => (
               <button
                 key={opt.role}
                 onClick={() => selectRole(opt.role)}
@@ -313,6 +329,8 @@ const Register = () => {
                 )}
                 . Effective {COMPANY.lastUpdated.terms}.
               </p>
+
+              {errors.role && <p className="text-[13px] text-error">{errors.role}</p>}
 
               <button
                 type="submit"

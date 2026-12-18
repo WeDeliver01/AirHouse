@@ -65,6 +65,17 @@ services:
 
       IMG_CACHE_DIR: /var/cache/airhouse/img
 
+      # Connected social accounts (optional; each platform is offered only
+      # when its id and secret are set, and only if SOCIAL_TOKEN_KEY is).
+      SOCIAL_TOKEN_KEY: ${SOCIAL_TOKEN_KEY:-}
+      SOCIAL_REDIRECT_BASE_URL: ${SOCIAL_REDIRECT_BASE_URL:-}
+      INSTAGRAM_APP_ID: ${INSTAGRAM_APP_ID:-}
+      INSTAGRAM_APP_SECRET: ${INSTAGRAM_APP_SECRET:-}
+      TIKTOK_CLIENT_KEY: ${TIKTOK_CLIENT_KEY:-}
+      TIKTOK_CLIENT_SECRET: ${TIKTOK_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+
     # Docker's own init, in place of tini: reaps zombies and forwards signals
     # so `docker stop` is prompt rather than waiting out the timeout.
     init: true

@@ -19,10 +19,8 @@ import { toast } from 'react-hot-toast'
 import { formatCurrency, formatDate, cn } from '../../lib/utils'
 import { notify } from '../../lib/notifications'
 
-const PAYMENT_CONFIG = {
-  PAYOUT_FEE_RATE: 0.03,
-  MIN_PAYOUT_AMOUNT: 100,
-}
+import useFeeSettings from '../../hooks/useFeeSettings'
+import { computePayoutFee } from '../../lib/platformSettings'
 
 const SOUTH_AFRICAN_BANKS = [
   { value: 'fnb', label: 'First National Bank (FNB)' },
@@ -52,6 +50,8 @@ const STATUS_TONES = {
 }
 
 const PayoutRequest = () => {
+  const feeSettings = useFeeSettings()
+  const PAYMENT_CONFIG = { MIN_PAYOUT_AMOUNT: feeSettings.minPayoutAmount }
   const { user, profile } = useAuth()
   const navigate = useNavigate()
 
@@ -189,8 +189,8 @@ const PayoutRequest = () => {
     }
   }
 
-  const fee = (parseFloat(amount) || 0) * PAYMENT_CONFIG.PAYOUT_FEE_RATE
-  const net = (parseFloat(amount) || 0) - fee
+  const fee = computePayoutFee(amount, feeSettings)
+  const net = Math.max((parseFloat(amount) || 0) - fee, 0)
 
   if (loading)
     return (
@@ -347,24 +347,10 @@ const PayoutRequest = () => {
               </div>
             </div>
 
-            {/* Fee breakdown */}
+            {/* What reaches the creator's bank account. Fees are never itemised for creators. */}
             {parseFloat(amount) > 0 && (
               <div className="bg-surface-container-low border border-outline-variant rounded p-md mb-md space-y-xs">
-                <div className="flex justify-between font-body-md text-body-md">
-                  <span className="text-on-surface-variant">Withdrawal Amount</span>
-                  <span className="font-data-mono text-data-mono text-on-surface">
-                    {formatCurrency(parseFloat(amount))}
-                  </span>
-                </div>
-                <div className="flex justify-between font-body-md text-body-md">
-                  <span className="text-on-error-container">
-                    Processing Fee ({PAYMENT_CONFIG.PAYOUT_FEE_RATE * 100}%)
-                  </span>
-                  <span className="font-data-mono text-data-mono text-error">
-                    -{formatCurrency(fee)}
-                  </span>
-                </div>
-                <div className="flex justify-between font-label-lg text-label-lg pt-sm border-t border-outline-variant">
+                <div className="flex justify-between font-label-lg text-label-lg">
                   <span className="text-on-surface">You'll Receive</span>
                   <span className="font-data-mono text-data-mono text-secondary">
                     {formatCurrency(net)}
@@ -418,7 +404,7 @@ const PayoutRequest = () => {
                         </div>
                         <div className="min-w-0">
                           <p className="font-data-mono text-data-mono text-on-surface">
-                            {formatCurrency(payout.amount)}
+                            {formatCurrency(payout.net_amount ?? payout.amount)}
                           </p>
                           <p className="font-body-sm text-body-sm text-on-surface-variant truncate">
                             {payout.bank_account?.bank_name} ****
@@ -461,7 +447,6 @@ const PayoutRequest = () => {
                 </h4>
                 <ul className="mt-sm flex flex-col gap-xs font-body-sm text-body-sm text-on-tertiary-fixed-variant">
                   <li>• Minimum withdrawal: {formatCurrency(PAYMENT_CONFIG.MIN_PAYOUT_AMOUNT)}</li>
-                  <li>• Processing fee: {PAYMENT_CONFIG.PAYOUT_FEE_RATE * 100}%</li>
                   <li>• Processing time: 2-3 business days</li>
                   <li>• Payouts run every Tuesday & Friday</li>
                 </ul>

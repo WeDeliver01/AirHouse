@@ -193,10 +193,6 @@ const BookCreator = () => {
                   <span>Subtotal</span>
                   <span>R {totals.subtotal.toLocaleString('en-ZA', { minimumFractionDigits: 2 })}</span>
                 </div>
-                <div className="flex justify-between text-gray-400 text-xs">
-                  <span>of which platform fee (2.7%)</span>
-                  <span>R {totals.platformFee.toLocaleString('en-ZA', { minimumFractionDigits: 2 })}</span>
-                </div>
                 <div className="flex justify-between font-semibold text-gray-900 pt-1">
                   <span>Total due</span>
                   <span>R {totals.total.toLocaleString('en-ZA', { minimumFractionDigits: 2 })}</span>

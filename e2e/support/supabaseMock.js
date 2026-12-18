@@ -252,9 +252,9 @@ function matches(row, filters) {
  * @param {string|null} options.signedInAs email of the user to sign in, or null
  * @param {object} options.data           dataset override
  */
-export async function installSupabaseMock(page, { signedInAs = null, data = null } = {}) {
+export async function installSupabaseMock(page, { signedInAs = null, data = null, allowCreatorSignups = true } = {}) {
   const db = data || seedData()
-  const state = { db, session: null, rpcCalls: [], inserts: [] }
+  const state = { db, session: null, rpcCalls: [], inserts: [], allowCreatorSignups }
 
   if (signedInAs) {
     const user = USERS[signedInAs]
@@ -387,6 +387,14 @@ export async function installSupabaseMock(page, { signedInAs = null, data = null
       state.rpcCalls.push({ fn, args })
 
       switch (fn) {
+        case 'get_public_signup_settings':
+          return route.fulfill(json({
+            allow_creator_signups: state.allowCreatorSignups,
+            platform_fee_rate: 0.027,
+            payout_fee_rate: 0.03,
+            payout_fee_flat: 0,
+            min_payout_amount: 100,
+          }))
         case 'resolve_referral_campaign': {
           // Mirrors migration 038: a referral code resolves only to a live campaign.
           const assignment = (state.db.campaign_assignments || [])

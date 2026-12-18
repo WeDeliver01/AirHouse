@@ -8,7 +8,7 @@ import {
   PageHeader, Button, Card, Chip, Icon, Input, Textarea, Select,
 } from '../../components/stitch'
 
-const PLATFORM_FEE_RATE = 0.027
+import useFeeSettings from '../../hooks/useFeeSettings'
 const MAX_IMAGE_SIZE = 50 * 1024 * 1024
 const MAX_BROCHURE_SIZE = 100 * 1024 * 1024
 
@@ -61,44 +61,8 @@ const formatFileSize = (bytes) => {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-const CommissionBreakdown = ({ totalBudget }) => {
-  const budget = parseFloat(totalBudget) || 0
-  if (budget < 5000) return null
-  const platformFee = budget * PLATFORM_FEE_RATE
-  const creatorBudget = budget - platformFee
-  return (
-    <Card className="bg-surface-container-low">
-      <div className="flex items-start gap-sm mb-sm">
-        <Icon name="info" size={20} className="text-primary flex-shrink-0 mt-xs" />
-        <div>
-          <p className="font-label-lg text-label-lg text-on-surface">Budget Breakdown</p>
-          <p className="font-body-sm text-body-sm text-on-surface-variant">
-            A flat 2.7% platform transaction fee is taken at checkout. There is no revenue
-            share -- the rest goes straight to the creator.
-          </p>
-        </div>
-      </div>
-      <dl className="flex flex-col gap-xs font-body-sm text-body-sm">
-        <div className="flex justify-between">
-          <dt className="text-on-surface-variant">Total Campaign Budget</dt>
-          <dd className="font-data-mono text-on-surface">{formatCurrency(budget)}</dd>
-        </div>
-        <div className="flex justify-between text-on-surface-variant">
-          <dt>Platform Transaction Fee (2.7%)</dt>
-          <dd className="font-data-mono">−{formatCurrency(platformFee)}</dd>
-        </div>
-        <div className="border-t border-outline-variant pt-xs flex justify-between">
-          <dt className="font-label-lg text-label-lg text-on-surface">Creator Budget</dt>
-          <dd className="font-data-mono font-label-lg text-label-lg text-secondary">
-            {formatCurrency(creatorBudget)}
-          </dd>
-        </div>
-      </dl>
-    </Card>
-  )
-}
-
 const CampaignWizard = () => {
+  const { platformFeeRate: PLATFORM_FEE_RATE } = useFeeSettings()
   const { campaignId } = useParams()
   const [searchParams] = useSearchParams()
   const [currentStep, setCurrentStep] = useState(1)
@@ -794,7 +758,6 @@ const CampaignWizard = () => {
             <Input label="Total Campaign Budget (ZAR) *" type="number" value={formData.total_budget}
               onChange={(e) => updateField('total_budget', e.target.value)}
               placeholder="e.g., 50000" error={errors.total_budget} />
-            <CommissionBreakdown totalBudget={formData.total_budget} />
             <div className="grid md:grid-cols-2 gap-sm">
               <Input label="Start Date *" type="date" value={formData.start_date}
                 onChange={(e) => updateField('start_date', e.target.value)} error={errors.start_date} />
@@ -868,10 +831,10 @@ const CampaignWizard = () => {
               <div className="flex flex-col gap-sm">
                 <Card className="bg-secondary-container/40">
                   <p className="font-label-md text-label-md text-on-secondary-container uppercase tracking-wider">
-                    Creator Budget
+                    Campaign Budget
                   </p>
                   <p className="font-headline-lg text-headline-lg text-on-secondary-container font-data-mono mt-xs">
-                    {formatCurrency((parseFloat(formData.total_budget) || 0) * (1 - PLATFORM_FEE_RATE))}
+                    {formatCurrency(parseFloat(formData.total_budget) || 0)}
                   </p>
                 </Card>
                 <ReviewItem label="Media"

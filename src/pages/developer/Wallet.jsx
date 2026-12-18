@@ -66,7 +66,7 @@ const DeveloperWallet = () => {
 
       const { data: campaignsData } = await supabase
         .from('campaigns')
-        .select('id, title, property_name, total_budget, platform_fee, creator_budget, escrow_amount, amount_paid_out, status')
+        .select('id, title, property_name, total_budget, escrow_amount, funded_at, status')
         .eq('developer_id', user.id)
         .order('created_at', { ascending: false })
 
@@ -107,8 +107,9 @@ const DeveloperWallet = () => {
   }
 
   const totalEscrowed = campaigns.reduce((sum, c) => sum + (parseFloat(c.escrow_amount) || 0), 0)
-  const totalPaidOut = campaigns.reduce((sum, c) => sum + (parseFloat(c.amount_paid_out) || 0), 0)
-  const totalPlatformFees = campaigns.reduce((sum, c) => sum + (parseFloat(c.platform_fee) || 0), 0)
+  // Developers see what they paid, never the creator's net after the platform share.
+  const totalPaidOut = campaigns.filter((c) => c.funded_at || ['active', 'completed'].includes(c.status))
+    .reduce((sum, c) => sum + (parseFloat(c.total_budget) || 0), 0)
   const totalBudgetSum = campaigns.reduce((sum, c) => sum + (parseFloat(c.total_budget) || 0), 0)
 
   if (loading) {
@@ -171,9 +172,9 @@ const DeveloperWallet = () => {
         />
         <MetricCard
           icon="north_east"
-          label="Paid to Creators"
+          label="Campaigns Paid"
           value={<span className="font-data-mono">{formatCurrency(totalPaidOut)}</span>}
-          helper="Released from escrow"
+          helper="Total paid for funded campaigns"
         />
       </div>
 
@@ -187,8 +188,8 @@ const DeveloperWallet = () => {
             <h3 className="font-headline-md text-headline-md text-on-surface">How payment works</h3>
             <ul className="mt-sm flex flex-col gap-xs font-body-sm text-body-sm text-on-surface-variant">
               <li>• A campaign is priced from the creator's rate card when you check out their cart.</li>
-              <li>• Once your payment is confirmed, the creator is paid 97.3% of it immediately.</li>
-              <li>• AirHouse keeps a flat 2.7% transaction fee -- there is no escrow hold or revenue share.</li>
+              <li>• Once your payment is confirmed, the campaign goes live and the creator is paid.</li>
+              <li>• There is no escrow hold and nothing extra to pay on top of the campaign price.</li>
             </ul>
           </div>
         </div>
@@ -213,9 +214,7 @@ const DeveloperWallet = () => {
                 <tr className="border-b border-outline-variant">
                   <th className="text-left py-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Campaign</th>
                   <th className="text-right py-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Total</th>
-                  <th className="text-right py-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Platform Fee</th>
                   <th className="text-right py-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">In Escrow</th>
-                  <th className="text-right py-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Paid Out</th>
                   <th className="text-center py-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Status</th>
                 </tr>
               </thead>
@@ -229,14 +228,8 @@ const DeveloperWallet = () => {
                     <td className="py-sm text-right font-data-mono text-body-md text-on-surface">
                       {formatCurrency(campaign.total_budget)}
                     </td>
-                    <td className="py-sm text-right font-data-mono text-body-md text-on-surface-variant">
-                      {formatCurrency(campaign.platform_fee)}
-                    </td>
                     <td className="py-sm text-right font-data-mono text-body-md text-primary">
                       {formatCurrency(campaign.escrow_amount || 0)}
-                    </td>
-                    <td className="py-sm text-right font-data-mono text-body-md text-secondary">
-                      {formatCurrency(campaign.amount_paid_out || 0)}
                     </td>
                     <td className="py-sm text-center">
                       <Chip tone={STATUS_TONE[campaign.status] || 'neutral'}>
@@ -250,9 +243,7 @@ const DeveloperWallet = () => {
                 <tr className="bg-surface-container-low">
                   <td className="py-sm font-label-lg text-label-lg text-on-surface">Total</td>
                   <td className="py-sm text-right font-data-mono text-on-surface">{formatCurrency(totalBudgetSum)}</td>
-                  <td className="py-sm text-right font-data-mono text-on-surface-variant">{formatCurrency(totalPlatformFees)}</td>
                   <td className="py-sm text-right font-data-mono text-primary">{formatCurrency(totalEscrowed)}</td>
-                  <td className="py-sm text-right font-data-mono text-secondary">{formatCurrency(totalPaidOut)}</td>
                   <td />
                 </tr>
               </tfoot>

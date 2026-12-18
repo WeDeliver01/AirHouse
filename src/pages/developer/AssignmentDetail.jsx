@@ -217,7 +217,7 @@ const AssignmentDetail = () => {
             <div className="flex items-baseline justify-between border-b border-outline-variant pb-sm mb-sm">
               <span className="font-body-md text-body-md text-on-surface-variant">Agreed Budget</span>
               <span className="font-headline-lg text-headline-lg text-primary font-data-mono">
-                {formatCurrency(assignment.agreed_budget || c.creator_budget || 0)}
+                {formatCurrency(assignment.agreed_budget || c.total_budget || 0)}
               </span>
             </div>
             <ul className="flex flex-col gap-sm">

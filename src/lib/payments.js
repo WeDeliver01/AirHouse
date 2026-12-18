@@ -16,8 +16,8 @@
  *
  * There is no escrow and no 75/25 revenue split. A campaign is priced from
  * the creator's rate card at checkout (see cart.js / pricing.js); once an
- * operator confirms the payment, the creator is credited 97.3% of it
- * directly and the platform keeps a flat 2.7% transaction fee. Nothing is
+ * operator confirms the payment, the creator is credited the payment less
+ * the platform fee (platform_fee_rate, set by a super admin). Nothing is
  * held back pending content approval.
  *
  * If you need a new financial operation, add a function to migration 016 (or
@@ -44,8 +44,9 @@ const IS_PRODUCTION = Boolean(import.meta.env?.PROD)
  * happened (AH-010).
  */
 export const PAYMENT_CONFIG = {
-  PLATFORM_FEE_RATE: 0.027, // 2.7% platform transaction fee, taken at checkout
-  PAYOUT_FEE_RATE: 0.03, // 3% payout fee
+  // Defaults only. The live values are admin-set: see useFeeSettings().
+  PLATFORM_FEE_RATE: 0.027,
+  PAYOUT_FEE_RATE: 0.03,
   MIN_PAYOUT_AMOUNT: 100, // Minimum R100 to withdraw
   CURRENCY: 'ZAR',
 

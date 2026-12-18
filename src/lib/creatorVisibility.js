@@ -8,9 +8,9 @@
  * regression in one place can't bypass the rule everywhere else.
  */
 
-// Wallet transaction types that disclose developer-side platform commission.
-// Creators must never see these rows.
-export const CREATOR_HIDDEN_TX_TYPES = new Set(['platform_fee'])
+// Wallet transaction types that disclose platform or payout fees. Creators
+// only ever see what is due to them after fees, never the fees themselves.
+export const CREATOR_HIDDEN_TX_TYPES = new Set(['platform_fee', 'payout_fee'])
 
 // Invoice types that bake the 25% platform commission into the document
 // itself (line items, totals, VAT). These should never be generated for a

@@ -127,6 +127,13 @@ const AdminFinancials = () => {
   }[status] || 'secondary')
 
   if (loading) return <div className="flex items-center justify-center min-h-[400px]"><LoadingSpinner size="lg" text="Loading..." /></div>
+
+  // The split actually realised: the fee rate is admin-set and can differ per
+  // campaign, so the historical share is computed rather than assumed.
+  const platformSharePct = stats.totalRevenue > 0
+    ? Math.round((stats.platformFees / stats.totalRevenue) * 1000) / 10
+    : 0
+  const creatorSharePct = stats.totalRevenue > 0 ? Math.round((100 - platformSharePct) * 10) / 10 : 0
   if (error) return <ErrorState message={error} onRetry={fetchAllData} />
 
   return (
@@ -150,7 +157,7 @@ const AdminFinancials = () => {
         </div>
         <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
           <div className="flex justify-between items-start mb-sm">
-            <span className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Platform Fees (2.7%)</span>
+            <span className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Platform Fees</span>
             <Percent className="w-5 h-5 text-primary" />
           </div>
           <p className="font-headline-xl text-headline-xl text-on-surface">{formatCurrency(stats.platformFees)}</p>
@@ -179,7 +186,7 @@ const AdminFinancials = () => {
         </div>
         <div className="bg-surface-container-low border border-outline-variant rounded-xl p-md text-center">
           <p className="font-headline-md text-headline-md text-on-surface">{formatCurrency(stats.payoutFees)}</p>
-          <p className="font-label-md text-label-md text-on-surface-variant mt-xs">Payout Fees (3%)</p>
+          <p className="font-label-md text-label-md text-on-surface-variant mt-xs">Payout Fees</p>
         </div>
         <div className="bg-surface-container-low border border-outline-variant rounded-xl p-md text-center">
           <p className="font-headline-md text-headline-md text-on-surface">{formatCurrency(stats.totalDeveloperBalance)}</p>
@@ -211,14 +218,14 @@ const AdminFinancials = () => {
             <h3 className="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2"><PieChart className="w-5 h-5 text-primary" />Revenue Split</h3>
             <div className="space-y-3">
               <div className="flex justify-between p-3 bg-primary-container/10 border border-outline-variant rounded font-body-md text-body-md text-on-surface">
-                <span>Platform (2.7%)</span><span className="font-data-mono text-data-mono">{formatCurrency(stats.platformFees)}</span>
+                <span>Platform ({platformSharePct}%)</span><span className="font-data-mono text-data-mono">{formatCurrency(stats.platformFees)}</span>
               </div>
               <div className="flex justify-between p-3 bg-secondary-container border border-outline-variant rounded font-body-md text-body-md text-on-secondary-fixed">
-                <span>Creators (97.3%)</span><span className="font-data-mono text-data-mono">{formatCurrency(stats.totalRevenue - stats.platformFees)}</span>
+                <span>Creators ({creatorSharePct}%)</span><span className="font-data-mono text-data-mono">{formatCurrency(stats.totalRevenue - stats.platformFees)}</span>
               </div>
               <div className="h-4 rounded flex overflow-hidden bg-surface-container-highest">
-                <div className="bg-primary" style={{ width: '2.7%' }} />
-                <div className="bg-secondary" style={{ width: '97.3%' }} />
+                <div className="bg-primary" style={{ width: `${platformSharePct}%` }} />
+                <div className="bg-secondary" style={{ width: `${creatorSharePct}%` }} />
               </div>
             </div>
           </div>

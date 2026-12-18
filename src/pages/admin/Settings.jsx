@@ -6,6 +6,8 @@ import { toast } from 'react-hot-toast'
 import { Settings, Globe, Bell, Shield, Database, Palette, Save, UserPlus, Copy, Trash2} from 'lucide-react'
 import PaymentModeCard from './PaymentModeCard'
 import IdentityVerificationCard from './IdentityVerificationCard'
+import FeesCard from './FeesCard'
+import CreatorSignupCard from './CreatorSignupCard'
 
 const AdminSettings = () => {
   const { isSuperAdmin } = useAuth()
@@ -19,7 +21,6 @@ const AdminSettings = () => {
     requireEmailVerification: true,
     maxLoginAttempts: 5,
     sessionTimeout: 30,
-    allowCreatorSignups: true,
     allowDeveloperSignups: true,
     maintenanceMode: false,
     defaultCampaignDuration: 3,
@@ -136,6 +137,8 @@ const AdminSettings = () => {
 
       {isSuperAdmin && (
         <>
+          <FeesCard />
+          <CreatorSignupCard />
           <PaymentModeCard />
           <IdentityVerificationCard />
 
@@ -273,7 +276,6 @@ const AdminSettings = () => {
           <h2 className="font-headline-md text-headline-md text-on-surface">Platform Access</h2>
         </div>
         <div className="space-y-4">
-          <ToggleSetting label="Allow Creator Signups" description="New creators can register on the platform" settingKey="allowCreatorSignups" />
           <ToggleSetting label="Allow Developer Signups" description="New developers can register on the platform" settingKey="allowDeveloperSignups" />
           <ToggleSetting label="Maintenance Mode" description="Only admins can access the platform" settingKey="maintenanceMode" danger />
         </div>

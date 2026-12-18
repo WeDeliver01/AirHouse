@@ -115,7 +115,7 @@ function normaliseToInvoice({ tx, owner, campaign, developer, payout, viewerRole
   const hidePlatformFee = viewerRole === 'creator'
 
   // Defensive sanitised invoice if a creator ever loads a platform_fee tx.
-  if (hidePlatformFee && tx.transaction_type === 'platform_fee') {
+  if (hidePlatformFee && (tx.transaction_type === 'platform_fee' || tx.transaction_type === 'payout_fee')) {
     const safeAmount = Math.abs(Number(tx.amount) || 0)
     return {
       invoiceNumber: 'INV-' + String(tx.id).slice(0, 8).toUpperCase(),
@@ -220,8 +220,14 @@ function normaliseToInvoice({ tx, owner, campaign, developer, payout, viewerRole
       amount: Math.abs(Number(payout.amount) || grossAmount),
     })
     const payoutFee = Math.abs(Number(payout.payout_fee) || 0)
-    summary.push({ label: 'Withdrawal Amount', value: Math.abs(Number(payout.amount) || grossAmount) })
-    if (payoutFee > 0) {
+    if (hidePlatformFee) {
+      // Creators see only what reaches their bank account.
+      items[items.length - 1].amount = Math.abs(Number(payout.net_amount) || grossAmount - payoutFee)
+      summary.push({ label: 'Paid To You', value: Math.abs(Number(payout.net_amount) || grossAmount - payoutFee) })
+    } else {
+      summary.push({ label: 'Withdrawal Amount', value: Math.abs(Number(payout.amount) || grossAmount) })
+    }
+    if (!hidePlatformFee && payoutFee > 0) {
       summary.push({
         label: `Payout Fee (${Math.round(FEE_RATES.PAYOUT * 100)}%)`,
         value: -payoutFee,
@@ -257,7 +263,7 @@ function normaliseToInvoice({ tx, owner, campaign, developer, payout, viewerRole
       amount: grossAmount,
     })
     summary.push({ label: meta.label, value: grossAmount })
-    if (fee > 0) {
+    if (fee > 0 && !hidePlatformFee) {
       summary.push({ label: 'Fee', value: -fee, color: 'error' })
     }
   }

@@ -161,7 +161,7 @@ const CreatorActiveCampaigns = () => {
                     <div className="text-right">
                       <p className="text-sm text-gray-500">Your Budget</p>
                       <p className="text-2xl font-bold text-green-600">
-                        {formatCurrency(assignment.agreed_budget || assignment.campaign?.creator_budget)}
+                        {formatCurrency(assignment.campaign?.creator_budget ?? assignment.agreed_budget)}
                       </p>
                     </div>
                   </div>
