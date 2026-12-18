@@ -807,6 +807,7 @@ const OnboardingWizard = ({ role, profile, onComplete }) => {
         <ul className="space-y-2.5">
           {(isCreator
             ? [
+                'Connect Instagram, TikTok or YouTube in Settings to verify your audience',
                 'Browse and apply to available campaigns',
                 'Share your unique referral links',
                 'Track your leads and earnings',

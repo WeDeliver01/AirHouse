@@ -56,15 +56,9 @@ const FundCampaign = () => {
     }
   }
 
-  const calculateFees = () => {
-    if (!campaign) return { total: 0, platformFee: 0, creatorBudget: 0 }
-    const total = campaign.total_budget || 0
-    const platformFee = total * PAYMENT_CONFIG.PLATFORM_FEE_RATE
-    const creatorBudget = total - platformFee
-    return { total, platformFee, creatorBudget }
-  }
-
-  const { total, platformFee, creatorBudget } = calculateFees()
+  // Developers see only what they pay. The platform's share is never shown
+  // to them; it is worked out server-side when the payment is confirmed.
+  const total = campaign?.total_budget || 0
 
   const handleFundCampaign = async () => {
     setProcessing(true)
@@ -191,14 +185,6 @@ const FundCampaign = () => {
               <div className="flex justify-between font-body-md text-body-md">
                 <span className="text-on-surface-variant">Total Paid</span>
                 <span className="text-on-surface font-data-mono">{formatCurrency(total)}</span>
-              </div>
-              <div className="flex justify-between font-body-md text-body-md">
-                <span className="text-on-surface-variant">Platform Fee (2.7%)</span>
-                <span className="text-on-surface-variant font-data-mono">{formatCurrency(platformFee)}</span>
-              </div>
-              <div className="flex justify-between font-body-md text-body-md pt-sm border-t border-outline-variant">
-                <span className="text-on-surface">Creator Payout</span>
-                <span className="text-secondary font-data-mono">{formatCurrency(creatorBudget)}</span>
               </div>
             </div>
           </div>
@@ -341,35 +327,13 @@ const FundCampaign = () => {
             <h3 className="font-headline-md text-headline-md text-on-surface">Payment Breakdown</h3>
 
             <div className="flex flex-col">
-              <div className="flex justify-between items-center py-md border-b border-outline-variant">
+              <div className="flex justify-between items-center py-md">
                 <div>
-                  <p className="font-label-lg text-label-lg text-on-surface">Campaign Budget</p>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">Total amount for creator payments</p>
+                  <p className="font-label-lg text-label-lg text-on-surface">Campaign Total</p>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant">The full amount you pay for this campaign</p>
                 </div>
                 <span className="font-headline-md text-headline-md text-on-surface font-data-mono">
                   {formatCurrency(total)}
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center py-md border-b border-outline-variant">
-                <div>
-                  <p className="font-label-lg text-label-lg text-on-surface-variant">Platform Fee (2.7%)</p>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">AirHouse service fee</p>
-                </div>
-                <span className="font-body-md text-body-md text-on-surface-variant font-data-mono">
-                  -{formatCurrency(platformFee)}
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center py-md bg-secondary-container/40 -mx-md px-md rounded mt-md">
-                <div>
-                  <p className="font-label-lg text-label-lg text-on-secondary-container">Creator Budget</p>
-                  <p className="font-body-sm text-body-sm text-on-secondary-container/80">
-                    Held in escrow until work is completed
-                  </p>
-                </div>
-                <span className="font-headline-md text-headline-md text-on-secondary-container font-data-mono">
-                  {formatCurrency(creatorBudget)}
                 </span>
               </div>
             </div>
@@ -379,8 +343,8 @@ const FundCampaign = () => {
               <div className="font-body-sm text-body-sm text-on-surface">
                 <p className="font-label-lg text-label-lg text-on-surface">How payment works</p>
                 <p className="text-on-surface-variant mt-xs">
-                  As soon as your payment is confirmed, the creator is paid 97.3% of it directly. There is no
-                  escrow hold -- nothing is released later against content approval.
+                  As soon as your payment is confirmed, the campaign goes live and the creator is paid. There is no
+                  escrow hold.
                 </p>
               </div>
             </div>
@@ -429,19 +393,9 @@ const FundCampaign = () => {
                 <span className="text-on-surface-variant">Campaign Budget</span>
                 <span className="font-data-mono text-on-surface">{formatCurrency(total)}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-on-surface-variant">Platform Fee</span>
-                <span className="font-data-mono text-on-surface">{formatCurrency(platformFee)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-on-surface-variant">VAT (15%)</span>
-                <span className="font-data-mono text-on-surface">{formatCurrency(platformFee * 0.15)}</span>
-              </div>
               <div className="border-t border-outline-variant pt-sm flex justify-between font-label-lg text-label-lg">
                 <span className="text-on-surface">Total</span>
-                <span className="font-data-mono text-on-surface">
-                  {formatCurrency(total + (platformFee * 0.15))}
-                </span>
+                <span className="font-data-mono text-on-surface">{formatCurrency(total)}</span>
               </div>
             </div>
 
@@ -507,12 +461,8 @@ const FundCampaign = () => {
             <div className="flex justify-between font-body-md text-body-md">
               <span className="text-on-surface">Total Payment</span>
               <span className="font-label-lg text-label-lg text-on-surface font-data-mono">
-                {formatCurrency(total + (platformFee * 0.15))}
+                {formatCurrency(total)}
               </span>
-            </div>
-            <div className="flex justify-between font-body-sm text-body-sm">
-              <span className="text-on-surface-variant">Creator Budget (Escrow)</span>
-              <span className="text-on-surface-variant font-data-mono">{formatCurrency(creatorBudget)}</span>
             </div>
           </div>
 
@@ -521,7 +471,7 @@ const FundCampaign = () => {
             <a href="/legal/terms" target="_blank" rel="noreferrer" className="text-primary hover:underline">Terms of Service</a>,{' '}
             <a href="/legal/developer-agreement" target="_blank" rel="noreferrer" className="text-primary hover:underline">Developer Agreement</a>{' '}and{' '}
             <a href="/legal/refunds" target="_blank" rel="noreferrer" className="text-primary hover:underline">Refund Policy</a>.{' '}
-            Once your payment is confirmed the creator is paid directly. The 2.7% platform fee is non-refundable except where a dispute refunds the booking.
+            Once your payment is confirmed the creator is paid directly.
           </p>
         </div>
       </Modal>

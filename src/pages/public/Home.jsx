@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { cn } from '../../lib/utils'
 import { LogoMark } from '../../components/brand/Logo'
+import useFeeSettings from '../../hooks/useFeeSettings'
 
 /*
  * Marketing home page.
@@ -31,6 +32,7 @@ const Icon = ({ name, className, fill = false }) => (
 )
 
 const Home = () => {
+  const { allowCreatorSignups } = useFeeSettings()
   return (
     <div className="bg-white">
       {/* ─── HERO ─────────────────────────────────────────────── */}
@@ -309,6 +311,47 @@ const Home = () => {
           <p className="mt-4 text-[12px] text-on-surface-variant">Example listings for illustration.</p>
         </div>
       </section>
+
+      {/* ─── FOR CREATORS ───────────────────────────────────── */}
+      {allowCreatorSignups && (
+        <section className="pb-20 sm:pb-28">
+          <div className="section">
+            <div className="rounded-[28px] sm:rounded-[40px] bg-surface-container-low p-8 sm:p-14 grid md:grid-cols-2 gap-10 items-center">
+              <div>
+                <p className="text-[13px] font-semibold uppercase tracking-wider text-secondary">For content creators</p>
+                <h2 className="mt-3 text-[32px] sm:text-[44px] leading-[1.05] tracking-[-0.035em] font-bold text-on-surface">
+                  Get booked to showcase real properties.
+                </h2>
+                <p className="mt-4 text-[17px] leading-relaxed text-on-surface-variant">
+                  Set your own rates, connect your Instagram, TikTok or YouTube so hosts see your verified
+                  audience, and get paid straight to your AirHouse wallet.
+                </p>
+                <Link
+                  to="/register?role=creator"
+                  className="mt-7 inline-flex items-center justify-center gap-1.5 h-12 px-7 rounded-full bg-primary text-white text-[16px] font-medium tracking-[-0.01em] hover:bg-black active:scale-[0.98] transition-all"
+                >
+                  Join as a creator
+                </Link>
+              </div>
+              <ul className="space-y-4">
+                {[
+                  { icon: 'verified', title: 'Verified stats', body: 'Link your accounts once. Your followers and engagement update automatically.' },
+                  { icon: 'sell', title: 'Your rates', body: 'Publish a rate card per platform and deliverable. Hosts book from it.' },
+                  { icon: 'account_balance_wallet', title: 'Paid on confirmation', body: 'Your earnings land in your wallet as soon as the booking is paid.' },
+                ].map((item) => (
+                  <li key={item.title} className="flex items-start gap-4 p-5 rounded-2xl bg-white">
+                    <Icon name={item.icon} className="text-secondary text-[24px]" />
+                    <div>
+                      <p className="text-[16px] font-semibold text-on-surface">{item.title}</p>
+                      <p className="text-[14px] text-on-surface-variant mt-0.5">{item.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ─── CTA ─────────────────────────────────────────────── */}
       <section className="pb-24 sm:pb-32">

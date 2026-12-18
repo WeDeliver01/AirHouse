@@ -13,6 +13,7 @@ import {
   Icon,
 } from '../../components/stitch'
 import InviteToCampaignModal from '../../components/InviteToCampaignModal'
+import VerifiedAudience from '../../components/VerifiedAudience'
 
 const StarRating = ({ rating, max = 5 }) => (
   <div className="flex gap-xs">
@@ -446,6 +447,8 @@ const CreatorProfile = () => {
           </p>
         </Card>
       )}
+
+      <VerifiedAudience creatorId={creatorId} />
 
       {/* Past campaigns */}
       <section className="flex flex-col gap-md">

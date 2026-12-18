@@ -5,7 +5,7 @@ const sections = [
   { id: 'authority',   label: '1. Authority to advertise' },
   { id: 'leads',       label: '2. Lead handling & POPIA' },
   { id: 'escrow',      label: '3. Payment at checkout' },
-  { id: 'fee',         label: '4. The 2.7% Transaction Fee' },
+  { id: 'fee',         label: '4. The Transaction Fee' },
   { id: 'reviews',     label: '5. Reviews & disputes' },
   { id: 'liability',   label: '6. Liability for property representations' },
 ]
@@ -51,19 +51,13 @@ const DeveloperAgreement = () => (
     </section>
 
     <section id="fee">
-      <h2>4. The 2.7% Transaction Fee</h2>
+      <h2>4. The Transaction Fee</h2>
       <p>
-        <strong>{COMPANY.tradingName} retains a flat 2.7% transaction fee on every Campaign, taken at
-        checkout.</strong>{' '} This Fee covers matching, payment processing, dispute handling, payout
-        processing and ongoing platform development. It is disclosed before you confirm payment and
-        reflected in every wallet transaction.
+        <strong>{COMPANY.tradingName} charges a fee at our discretion on every Campaign, included in
+        the prices shown at checkout.</strong>{' '} This Fee covers matching, payment processing,
+        dispute handling, payout processing and ongoing platform development. The total you pay is
+        shown before you confirm payment, and the Creator is paid once your payment is confirmed.
       </p>
-      <p><strong>Worked example:</strong></p>
-      <ul>
-        <li>You check out a cart totalling R 20 000.</li>
-        <li>R 540 (2.7%) is retained as the Transaction Fee.</li>
-        <li>R 19 460 is paid to the Creator immediately once your payment is confirmed.</li>
-      </ul>
     </section>
 
     <section id="reviews">

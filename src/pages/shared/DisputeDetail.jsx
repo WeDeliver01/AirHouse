@@ -16,6 +16,7 @@ import {
   Textarea,
 } from '../../components/stitch'
 import { formatRelativeTime, formatCurrency } from '../../lib/utils'
+import { developerAssignmentBudget } from '../../lib/pricing'
 import {
   DISPUTE_STATUS,
   DISPUTE_TYPES,
@@ -82,7 +83,7 @@ export default function DisputeDetail() {
         .select(`
           *,
           campaigns(
-            id, title, property_name, property_location, total_budget,
+            id, title, property_name, property_location, total_budget, creator_budget,
             escrow_amount, amount_paid_out, status, developer_id
           ),
           reporter:reporter_id(id, full_name, avatar_url, role),
@@ -251,6 +252,9 @@ export default function DisputeDetail() {
     [dispute],
   )
   const isClosed = dispute && ['resolved', 'closed'].includes(dispute.status)
+  // Creators see only what is due to them; everyone else sees what the
+  // developer paid.
+  const viewerIsCreator = profile?.role === 'creator' && !isSuperAdmin
   // A refund claws money back out of the creator's wallet, so it can never
   // exceed what the creator was actually paid for this campaign, or what
   // is still sitting in their wallet (whichever is smaller).
@@ -389,10 +393,12 @@ export default function DisputeDetail() {
                   {campaign?.status || 'campaign'}
                 </Chip>
               </div>
-              <DataRow
-                label="Total budget"
-                value={formatCurrency(escrow.total_budget)}
-              />
+              {!viewerIsCreator && (
+                <DataRow
+                  label="Total budget"
+                  value={formatCurrency(escrow.total_budget)}
+                />
+              )}
               <DataRow
                 label="Paid to creator"
                 value={formatCurrency(escrow.amount_paid_out)}
@@ -421,7 +427,11 @@ export default function DisputeDetail() {
               />
               <DataRow
                 label="Agreed budget"
-                value={formatCurrency(assignment.agreed_budget || 0)}
+                value={formatCurrency(
+                  viewerIsCreator
+                    ? assignment.agreed_budget || 0
+                    : developerAssignmentBudget(assignment.agreed_budget, campaign),
+                )}
               />
               <DataRow
                 label="Paid so far"

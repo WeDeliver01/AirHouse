@@ -137,7 +137,6 @@ export function seedData() {
     platform_settings: [
       { key: 'payments_mode', value: 'manual' },
       { key: 'platform_fee_rate', value: 0.25 },
-      { key: 'payout_fee_rate', value: 0.03 },
       { key: 'min_payout_amount', value: 100 },
       { key: 'require_mfa_for_admins', value: false },
     ],
@@ -252,9 +251,9 @@ function matches(row, filters) {
  * @param {string|null} options.signedInAs email of the user to sign in, or null
  * @param {object} options.data           dataset override
  */
-export async function installSupabaseMock(page, { signedInAs = null, data = null } = {}) {
+export async function installSupabaseMock(page, { signedInAs = null, data = null, allowCreatorSignups = true } = {}) {
   const db = data || seedData()
-  const state = { db, session: null, rpcCalls: [], inserts: [] }
+  const state = { db, session: null, rpcCalls: [], inserts: [], allowCreatorSignups }
 
   if (signedInAs) {
     const user = USERS[signedInAs]
@@ -387,6 +386,12 @@ export async function installSupabaseMock(page, { signedInAs = null, data = null
       state.rpcCalls.push({ fn, args })
 
       switch (fn) {
+        case 'get_public_signup_settings':
+          return route.fulfill(json({
+            allow_creator_signups: state.allowCreatorSignups,
+            platform_fee_rate: 0.027,
+            min_payout_amount: 100,
+          }))
         case 'resolve_referral_campaign': {
           // Mirrors migration 038: a referral code resolves only to a live campaign.
           const assignment = (state.db.campaign_assignments || [])
@@ -420,8 +425,7 @@ export async function installSupabaseMock(page, { signedInAs = null, data = null
         case 'request_creator_payout':
           return route.fulfill(json({
             success: true, payout_id: 'payout-1', amount: args.p_amount,
-            payout_fee: Number((args.p_amount * 0.03).toFixed(2)),
-            net_amount: Number((args.p_amount * 0.97).toFixed(2)), status: 'pending',
+            payout_fee: 0, net_amount: args.p_amount, status: 'pending',
           }))
         case 'run_reconciliation':
           return route.fulfill(json({

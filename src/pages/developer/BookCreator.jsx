@@ -4,14 +4,16 @@ import { toast } from 'react-hot-toast'
 import { ShoppingCart, Plus, Minus, Trash2, ArrowLeft } from 'lucide-react'
 import { supabase, handleSupabaseError } from '../../lib/supabase'
 import { Button, LoadingSpinner, ErrorState } from '../../components/ui'
-import { listCreatorRateCard, computeCheckoutTotals, PLATFORMS, DELIVERABLE_TYPES } from '../../lib/pricing'
+import { listCreatorRateCard, developerPriceCents, cartDeveloperTotalCents, PLATFORMS, DELIVERABLE_TYPES } from '../../lib/pricing'
+import { useFeeSettings } from '../../hooks'
 import {
   getOrCreateDraftCart, addCartItem, updateCartItemQuantity,
-  removeCartItem, cartSubtotalCents, checkoutCart,
+  removeCartItem, checkoutCart,
 } from '../../lib/cart'
 
 const platformLabel = (v) => PLATFORMS.find((p) => p.value === v)?.label || v
 const typeLabel = (v) => DELIVERABLE_TYPES.find((d) => d.value === v)?.label || v
+const rands = (cents) => (cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 /**
  * Purchase a video collaboration: pick deliverables from a creator's rate
@@ -21,6 +23,9 @@ const typeLabel = (v) => DELIVERABLE_TYPES.find((d) => d.value === v)?.label || 
 const BookCreator = () => {
   const { creatorId } = useParams()
   const navigate = useNavigate()
+  const { platformFeeRate } = useFeeSettings()
+  // Rate-card prices are the creator's net; developers see the price they pay.
+  const priceFor = (netCents) => developerPriceCents(netCents, platformFeeRate)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -89,8 +94,7 @@ const BookCreator = () => {
     }
   }
 
-  const subtotalCents = cart ? cartSubtotalCents(cart) : 0
-  const totals = computeCheckoutTotals(subtotalCents / 100)
+  const subtotalCents = cart ? cartDeveloperTotalCents(cart.items, platformFeeRate) : 0
 
   const handleCheckout = async () => {
     if (!title.trim()) {
@@ -141,7 +145,7 @@ const BookCreator = () => {
               </div>
               <div className="flex items-center gap-3">
                 <span className="font-semibold text-gray-900">
-                  R {(item.unit_price_cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 2 })}
+                  R {rands(priceFor(item.unit_price_cents))}
                 </span>
                 <Button variant="secondary" onClick={() => handleAdd(item)}>
                   <Plus className="w-4 h-4 mr-1" />Add
@@ -168,7 +172,7 @@ const BookCreator = () => {
                   <div>
                     <p className="font-medium text-gray-900">{item.label}</p>
                     <p className="text-gray-500">
-                      R {(item.unit_price_cents / 100).toLocaleString('en-ZA', { minimumFractionDigits: 2 })} each
+                      R {rands(priceFor(item.unit_price_cents))} each
                     </p>
                   </div>
                   <div className="flex items-center gap-1">
@@ -188,18 +192,10 @@ const BookCreator = () => {
             </div>
 
             {subtotalCents > 0 && (
-              <div className="mt-4 pt-4 border-t border-gray-100 space-y-1 text-sm">
-                <div className="flex justify-between text-gray-600">
-                  <span>Subtotal</span>
-                  <span>R {totals.subtotal.toLocaleString('en-ZA', { minimumFractionDigits: 2 })}</span>
-                </div>
-                <div className="flex justify-between text-gray-400 text-xs">
-                  <span>of which platform fee (2.7%)</span>
-                  <span>R {totals.platformFee.toLocaleString('en-ZA', { minimumFractionDigits: 2 })}</span>
-                </div>
-                <div className="flex justify-between font-semibold text-gray-900 pt-1">
+              <div className="mt-4 pt-4 border-t border-gray-100 text-sm">
+                <div className="flex justify-between font-semibold text-gray-900">
                   <span>Total due</span>
-                  <span>R {totals.total.toLocaleString('en-ZA', { minimumFractionDigits: 2 })}</span>
+                  <span>R {rands(subtotalCents)}</span>
                 </div>
               </div>
             )}

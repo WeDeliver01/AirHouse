@@ -13,6 +13,11 @@ import { isUuid, resolveLeadNotification } from './leads.js';
 import { EMAIL_TYPES, sendNotification } from './email.js';
 import { registerImageTransformRoute } from './imageTransform.js';
 import { registerVideoLinkRoute } from './videoLinks.js';
+import { buildProviders } from './social/providers.js';
+import { createSocialService } from './social/service.js';
+import { registerSocialRoutes } from './social/routes.js';
+import { supabaseStore } from './social/store.js';
+import { parseKey } from './social/tokenCrypto.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -286,6 +291,37 @@ registerImageTransformRoute(app);
 
 // Follows TikTok share links to the full video link the player needs.
 registerVideoLinkRoute(app);
+
+// Creators' connected Instagram, TikTok and YouTube accounts.
+const socialProviders = buildProviders(config.social);
+const socialKey = parseKey(config.social.tokenKey);
+if (Object.keys(socialProviders).length && !socialKey) {
+  logEvent('warn', 'social_disabled', {
+    reason: 'SOCIAL_TOKEN_KEY is missing or not 32 bytes; no platform can be connected.',
+  });
+}
+const socialService = createSocialService({
+  providers: socialProviders,
+  store: supabaseStore,
+  key: socialKey,
+  redirectBaseUrl: config.social.redirectBaseUrl,
+});
+registerSocialRoutes(app, {
+  authenticate,
+  service: socialService,
+  appBaseUrl: config.social.redirectBaseUrl,
+  secureCookies: config.isProduction,
+  log: logEvent,
+});
+
+if (socialService.enabled && socialService.availablePlatforms().length) {
+  setInterval(() => {
+    socialService
+      .syncStale({ staleAfterMs: config.social.staleAfterMs, log: logEvent })
+      .then((r) => (r.synced || r.failed) && logEvent('info', 'social_sync_run', r))
+      .catch((error) => logEvent('error', 'social_sync_run_failed', { error: error.message }));
+  }, config.social.syncIntervalMs).unref?.();
+}
 
 /** Surface body-parser and CORS errors as JSON rather than HTML stack traces. */
 app.use((error, req, res, next) => {

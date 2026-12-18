@@ -206,7 +206,7 @@ const MyCampaigns = () => {
                   </div>
                   <div className="text-center">
                     <p className="font-headline-md text-headline-md text-primary font-data-mono">
-                      {formatCurrency(campaign.creator_budget)}
+                      {formatCurrency(campaign.total_budget)}
                     </p>
                     <p className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">
                       Budget

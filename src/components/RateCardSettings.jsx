@@ -85,8 +85,8 @@ const RateCardSettings = () => {
         <div>
           <h2 className="font-semibold text-gray-900">Rate Card</h2>
           <p className="text-sm text-gray-500">
-            Set your price per platform and deliverable. Clients book you by adding these to a cart --
-            you receive 97.3% of what they pay; AirHouse keeps a flat 2.7% transaction fee.
+            Set your price per platform and deliverable. This is exactly what you are paid for each one,
+            once the client's payment is confirmed.
           </p>
         </div>
       </div>

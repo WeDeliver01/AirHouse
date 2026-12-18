@@ -3,6 +3,7 @@ import { Link, useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { formatCurrency, formatDate, cn } from '../../lib/utils'
+import { developerAssignmentBudget } from '../../lib/pricing'
 import {
   PageHeader, Button, Card, Chip, Icon, EmptyState, Skeleton,
 } from '../../components/stitch'
@@ -217,7 +218,7 @@ const AssignmentDetail = () => {
             <div className="flex items-baseline justify-between border-b border-outline-variant pb-sm mb-sm">
               <span className="font-body-md text-body-md text-on-surface-variant">Agreed Budget</span>
               <span className="font-headline-lg text-headline-lg text-primary font-data-mono">
-                {formatCurrency(assignment.agreed_budget || c.creator_budget || 0)}
+                {formatCurrency(developerAssignmentBudget(assignment.agreed_budget, c))}
               </span>
             </div>
             <ul className="flex flex-col gap-sm">

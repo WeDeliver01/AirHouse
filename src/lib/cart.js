@@ -54,7 +54,11 @@ export async function getCart(cartId) {
   return data
 }
 
-/** Add a rate-card deliverable to the cart, snapshotting its current price. */
+/**
+ * Add a rate-card deliverable to the cart, snapshotting its current price
+ * (the creator's net) for display. Checkout re-prices every line from the
+ * live rate card, so this snapshot is never what anyone is charged.
+ */
 export async function addCartItem(cartId, rateCardItem, quantity = 1) {
   const qty = Math.max(1, Math.round(Number(quantity) || 1))
 
@@ -95,7 +99,7 @@ export async function removeCartItem(itemId) {
   return { success: true }
 }
 
-/** Sum of quantity x unit price across a cart's items, in cents. */
+/** Creator-net sum across a cart's items, in cents. Developers see cartDeveloperTotalCents() in pricing.js. */
 export function cartSubtotalCents(cart) {
   return (cart?.items || []).reduce((sum, item) => sum + item.quantity * item.unit_price_cents, 0)
 }

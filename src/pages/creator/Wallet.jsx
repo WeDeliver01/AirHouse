@@ -20,7 +20,7 @@ import { formatCurrency, formatRelativeTime, cn } from '../../lib/utils'
 import { isVisibleToCreator } from '../../lib/creatorVisibility'
 import { toast } from 'react-hot-toast'
 
-const PAYOUT_FEE_RATE = 0.03 // 3% payout fee
+import useFeeSettings from '../../hooks/useFeeSettings'
 
 const TX_ICONS = {
   deposit: 'south_west',
@@ -47,6 +47,8 @@ const STATUS_TONES = {
 }
 
 const CreatorWallet = () => {
+  const feeSettings = useFeeSettings()
+  const minPayout = feeSettings.minPayoutAmount
   const { user } = useAuth()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -127,17 +129,14 @@ const CreatorWallet = () => {
   const handlePayoutRequest = async () => {
     const amount = parseFloat(payoutAmount)
 
-    if (!amount || amount < 100) return toast.error('Minimum payout is R100')
+    if (!amount || amount < minPayout) return toast.error(`Minimum payout is ${formatCurrency(minPayout)}`)
     if (amount > (wallet?.balance || 0)) return toast.error('Insufficient balance')
     if (!selectedBankAccount) return toast.error('Please select a bank account')
 
     setProcessing(true)
     try {
-      // This was four separate browser writes -- payout row, wallet balance,
-      // then two ledger entries -- with the fee computed client-side. A
-      // failure part-way through left the records inconsistent. It now runs
-      // as one transaction in request_creator_payout(), which recomputes the
-      // fee and holds the funds server-side.
+      // One transaction in request_creator_payout(), which holds the funds
+      // server-side. Payouts carry no fee.
       const result = await requestPayout(user.id, amount, selectedBankAccount)
       const netAmount = result?.net_amount ?? amount
 
@@ -184,8 +183,7 @@ const CreatorWallet = () => {
     }
   }
 
-  const payoutFeePreview = parseFloat(payoutAmount || 0) * PAYOUT_FEE_RATE
-  const netPayoutPreview = parseFloat(payoutAmount || 0) - payoutFeePreview
+  const netPayoutPreview = Math.max(parseFloat(payoutAmount || 0), 0)
 
   const csvEscape = (value) => {
     const s = value == null ? '' : String(value)
@@ -247,7 +245,7 @@ const CreatorWallet = () => {
             variant="primary"
             icon="north_east"
             onClick={() => setShowPayoutModal(true)}
-            disabled={!wallet || wallet.balance < 100}
+            disabled={!wallet || wallet.balance < minPayout}
           >
             Request Payout
           </Button>
@@ -384,9 +382,6 @@ const CreatorWallet = () => {
                   </div>
                   <div className="text-right flex-shrink-0">
                     <Chip tone={status.tone}>{status.label}</Chip>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant mt-xs">
-                      Fee: {formatCurrency(payout.payout_fee)}
-                    </p>
                   </div>
                 </div>
               )
@@ -486,25 +481,13 @@ const CreatorWallet = () => {
             value={payoutAmount}
             onChange={(e) => setPayoutAmount(e.target.value)}
             placeholder="1000"
-            min="100"
+            min={minPayout}
             max={wallet?.balance || 0}
           />
 
-          {parseFloat(payoutAmount) >= 100 && (
+          {parseFloat(payoutAmount) >= minPayout && (
             <div className="p-md bg-surface-container-low border border-outline-variant rounded space-y-xs">
-              <div className="flex justify-between font-body-md text-body-md">
-                <span className="text-on-surface-variant">Withdrawal Amount</span>
-                <span className="font-data-mono text-data-mono text-on-surface">
-                  {formatCurrency(parseFloat(payoutAmount) || 0)}
-                </span>
-              </div>
-              <div className="flex justify-between font-body-md text-body-md">
-                <span className="text-on-error-container">Payout Fee (3%)</span>
-                <span className="font-data-mono text-data-mono text-error">
-                  - {formatCurrency(payoutFeePreview)}
-                </span>
-              </div>
-              <div className="flex justify-between font-label-lg text-label-lg pt-xs border-t border-outline-variant">
+              <div className="flex justify-between font-label-lg text-label-lg">
                 <span className="text-on-surface">You'll Receive</span>
                 <span className="font-data-mono text-data-mono text-secondary">
                   {formatCurrency(netPayoutPreview)}
@@ -544,7 +527,7 @@ const CreatorWallet = () => {
             onClick={handlePayoutRequest}
             disabled={
               !payoutAmount ||
-              parseFloat(payoutAmount) < 100 ||
+              parseFloat(payoutAmount) < minPayout ||
               !selectedBankAccount ||
               processing
             }

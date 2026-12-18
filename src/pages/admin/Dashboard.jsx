@@ -245,7 +245,7 @@ const AdminDashboard = () => {
             icon={Wallet}
           />
           <MetricCard
-            label="Transaction Fees (2.7%)"
+            label="Platform Fees"
             value={formatCurrency(stats.platformFees)}
             hint="Across all campaigns"
             hintTone="neutral"

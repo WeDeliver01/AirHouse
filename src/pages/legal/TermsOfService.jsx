@@ -99,13 +99,12 @@ const TermsOfService = () => (
       <p>
         A Campaign is priced from the Creator's own rate card for the deliverables the Developer adds
         to their cart at checkout. There is no escrow account: once the Developer's payment is
-        confirmed, the Creator is paid directly and in full for the agreed deliverables at that moment.
-        No fee is deducted from a Creator's earnings.
+        confirmed, the Creator is paid directly for the agreed deliverables at that moment.
       </p>
       <p>
-        We retain a flat <strong>2.7% transaction fee</strong> on the checkout total to operate the
-        Platform. The Fee is disclosed to the Developer before they confirm payment and is set out in
-        the <a href="/legal/developer-agreement">Developer Agreement</a>. Refund treatment is governed
+        We charge <strong>a fee at our discretion</strong>, included in the checkout total, to operate
+        the Platform. The total payable is shown to the Developer before they confirm payment, and the
+        Fee is described in the <a href="/legal/developer-agreement">Developer Agreement</a>. Refund treatment is governed
         by the <a href="/legal/refunds">Refund Policy</a>.
       </p>
     </section>

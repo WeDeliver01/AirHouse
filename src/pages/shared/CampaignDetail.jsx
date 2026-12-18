@@ -14,6 +14,9 @@ const CampaignDetail = () => {
   const navigate = useNavigate()
   const isCreator = profile?.role === 'creator'
   const isDeveloper = profile?.role === 'developer'
+  // Creators see what is due to them; everyone else sees the campaign price.
+  // Neither sees the platform's share.
+  const budgetFor = (c) => (isCreator ? (c.creator_budget ?? c.total_budget) : (c.total_budget ?? c.creator_budget))
 
   const [campaign, setCampaign] = useState(null)
   const [applications, setApplications] = useState([])
@@ -248,10 +251,10 @@ const CampaignDetail = () => {
 
       {isDeveloper && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <StatCard label="Budget" value={formatCurrency(campaign.creator_budget || campaign.total_budget)} icon={DollarSign} />
+          <StatCard label="Budget" value={formatCurrency(budgetFor(campaign))} icon={DollarSign} />
           <StatCard label="Applications" value={applications.length} icon={Users} />
           <StatCard label="Leads" value={leads.length} icon={TrendingUp} />
-          <StatCard label="CPL" value={leads.length > 0 ? formatCurrency((campaign.creator_budget || campaign.total_budget) / leads.length) : 'N/A'} icon={DollarSign} />
+          <StatCard label="CPL" value={leads.length > 0 ? formatCurrency((budgetFor(campaign)) / leads.length) : 'N/A'} icon={DollarSign} />
         </div>
       )}
 
@@ -318,7 +321,7 @@ const CampaignDetail = () => {
         <div className="space-y-6">
           <Card>
             <h3 className="font-semibold mb-2">Creator Budget</h3>
-            <p className="text-3xl font-bold text-green-600">{formatCurrency(campaign.creator_budget || campaign.total_budget)}</p>
+            <p className="text-3xl font-bold text-green-600">{formatCurrency(budgetFor(campaign))}</p>
           </Card>
           <Card>
             <h3 className="font-semibold mb-3">Posted By</h3>
@@ -383,7 +386,7 @@ const CampaignDetail = () => {
 
       <Modal isOpen={showApplyModal} onClose={() => setShowApplyModal(false)} title="Apply to Campaign">
         <div className="space-y-4">
-          <div className="p-4 bg-gray-50 rounded-xl"><h4 className="font-medium">{campaign.title}</h4><p className="text-sm text-gray-500">{campaign.property_name} • {formatCurrency(campaign.creator_budget || campaign.total_budget)}</p></div>
+          <div className="p-4 bg-gray-50 rounded-xl"><h4 className="font-medium">{campaign.title}</h4><p className="text-sm text-gray-500">{campaign.property_name} • {formatCurrency(budgetFor(campaign))}</p></div>
           <Textarea label="Your Pitch" value={pitchMessage} onChange={e => setPitchMessage(e.target.value)} placeholder="Why you're perfect for this campaign..." rows={6} />
         </div>
         <ModalFooter>

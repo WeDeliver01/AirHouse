@@ -38,14 +38,21 @@ test.describe('Registration', () => {
     expect(body.toLowerCase()).not.toMatch(/\badministrator\b|\bsuper admin\b/)
   })
 
-  test('the registration form does not offer a creator role', async ({ page }) => {
+  test('a creator can choose the creator role when signups are open', async ({ page }) => {
     await installSupabaseMock(page)
     await visit(page, '/register')
 
-    // Creator signup is being held back while there is a single, manually
-    // provisioned creator account -- the public form must not offer it.
-    const body = await page.locator('body').innerText()
-    expect(body.toLowerCase()).not.toMatch(/\bcreator\b/)
+    await page.getByRole('button', { name: /content creator/i }).click()
+    await expect(page.getByText(/creator account/i)).toBeVisible()
+    await expect(page.getByRole('link', { name: /creator agreement/i })).toBeVisible()
+  })
+
+  test('the creator role is not offered when an admin closes creator signups', async ({ page }) => {
+    await installSupabaseMock(page, { allowCreatorSignups: false })
+    await visit(page, '/register?role=creator')
+
+    await expect(page.getByRole('button', { name: /host or property owner/i })).toBeVisible()
+    await expect(page.getByRole('button', { name: /content creator/i })).toHaveCount(0)
   })
 })
 

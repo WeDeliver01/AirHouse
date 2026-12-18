@@ -76,6 +76,37 @@ export const config = {
    * $remote_addr will then be the CDN's edge rather than the visitor.
    */
   trustProxy: process.env.TRUST_PROXY || 'loopback',
+
+  /**
+   * Connected social accounts (server/social). Every platform is optional:
+   * one is offered to creators only when its client id and secret are set
+   * AND SOCIAL_TOKEN_KEY is, since tokens are never stored unencrypted.
+   *
+   * SOCIAL_TOKEN_KEY: 32 random bytes, base64 or hex
+   *   (`openssl rand -base64 32`). Changing it disconnects every account.
+   * SOCIAL_REDIRECT_BASE_URL: the public origin the platforms redirect back
+   *   to. Defaults to APP_URL. Each platform's app must list
+   *   <base>/api/social/<platform>/callback as an allowed redirect URI.
+   */
+  social: {
+    tokenKey: process.env.SOCIAL_TOKEN_KEY || '',
+    redirectBaseUrl: (process.env.SOCIAL_REDIRECT_BASE_URL || process.env.APP_URL || 'https://airhouse.co.za').replace(/\/+$/, ''),
+    syncIntervalMs: parseInteger(process.env.SOCIAL_SYNC_INTERVAL_MS, 6 * 60 * 60 * 1000),
+    staleAfterMs: parseInteger(process.env.SOCIAL_STALE_AFTER_MS, 12 * 60 * 60 * 1000),
+    instagram: {
+      clientId: process.env.INSTAGRAM_APP_ID || '',
+      clientSecret: process.env.INSTAGRAM_APP_SECRET || '',
+      graphVersion: process.env.INSTAGRAM_GRAPH_VERSION || 'v23.0',
+    },
+    tiktok: {
+      clientId: process.env.TIKTOK_CLIENT_KEY || '',
+      clientSecret: process.env.TIKTOK_CLIENT_SECRET || '',
+    },
+    youtube: {
+      clientId: process.env.GOOGLE_CLIENT_ID || '',
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+    },
+  },
 };
 
 /**

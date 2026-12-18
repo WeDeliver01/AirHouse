@@ -1,12 +1,14 @@
 /**
  * Creator rate cards and checkout pricing.
  *
- * A creator prices their own deliverables (platform + type), a developer
- * builds a cart from one creator's rate card, and checkout charges the cart
- * subtotal plus a flat 2.7% platform transaction fee -- see
- * supabase/migrations/030_pricing_cart_checkout.sql. There is no 75/25
- * revenue split and no escrow hold: the creator is paid the remaining 97.3%
- * directly once the payment is confirmed.
+ * A creator prices their own deliverables (platform + type). That price is
+ * NET: exactly what the creator is paid. A developer sees each line with the
+ * platform share added on top, developerPriceCents(net, rate), where rate is
+ * platform_fee_rate (set by a super admin in Settings; 2.7% by default).
+ *
+ * The server prices checkout itself from the live rate card with the same
+ * formula (developer_price_cents() in supabase/migrations/044), so what this
+ * file shows is a preview: a price written onto a cart line is never trusted.
  */
 
 import { supabase } from './supabase'
@@ -34,12 +36,49 @@ export const DELIVERABLE_TYPES = [
   { value: 'other', label: 'Other' },
 ]
 
-/** Split a subtotal (rand) into the platform's 2.7% fee and the creator's share. */
-export function computeCheckoutTotals(subtotal) {
+/**
+ * What a developer pays, in cents, for a line the creator prices at netCents.
+ * Rounds up so the creator never receives less than their price.
+ */
+export function developerPriceCents(netCents, feeRate = PLATFORM_FEE_RATE) {
+  const net = Math.max(Math.round(Number(netCents) || 0), 0)
+  const rate = Number(feeRate)
+  if (!Number.isFinite(rate) || rate <= 0) return net
+  if (rate >= 1) return net
+  // Guard against float noise (e.g. 50000 / 0.973) pushing an exact result up a cent.
+  return Math.ceil(Number((net / (1 - rate)).toFixed(6)))
+}
+
+/** Developer-facing total, in cents, for cart lines priced at the creator's net. */
+export function cartDeveloperTotalCents(items, feeRate = PLATFORM_FEE_RATE) {
+  return (items || []).reduce(
+    (sum, item) => sum + (Number(item.quantity) || 0) * developerPriceCents(item.unit_price_cents, feeRate),
+    0,
+  )
+}
+
+/**
+ * An assignment's budget as the developer sees it (rand). agreed_budget is
+ * the creator's net; scale it by the campaign's own gross-to-net ratio so a
+ * single-creator booking shows exactly what the developer pays.
+ */
+export function developerAssignmentBudget(agreedBudget, campaign) {
+  const agreed = Number(agreedBudget)
+  const total = Number(campaign?.total_budget)
+  const net = Number(campaign?.creator_budget)
+  if (!Number.isFinite(agreed) || agreed <= 0) return Number.isFinite(total) ? total : 0
+  if (!Number.isFinite(total) || !Number.isFinite(net) || net <= 0 || total <= 0) return agreed
+  if (Math.abs(agreed - net) < 0.005) return total
+  return Math.round(agreed * (total / net) * 100) / 100
+}
+
+/** Split a subtotal (rand) into the platform's fee and the creator's share. */
+export function computeCheckoutTotals(subtotal, feeRate = PLATFORM_FEE_RATE) {
   const sub = Number(subtotal) || 0
-  const platformFee = Math.round(sub * PLATFORM_FEE_RATE * 100) / 100
+  const rate = Number.isFinite(Number(feeRate)) ? Number(feeRate) : PLATFORM_FEE_RATE
+  const platformFee = Math.round(sub * rate * 100) / 100
   const creatorAmount = Math.round((sub - platformFee) * 100) / 100
-  return { subtotal: sub, platformFee, creatorAmount, total: sub }
+  return { subtotal: sub, platformFee, creatorAmount, total: sub, feeRate: rate }
 }
 
 /** The signed-in creator's own rate card, including inactive rows. */
@@ -115,6 +154,9 @@ export default {
   PLATFORMS,
   DELIVERABLE_TYPES,
   computeCheckoutTotals,
+  developerPriceCents,
+  cartDeveloperTotalCents,
+  developerAssignmentBudget,
   listMyRateCard,
   listCreatorRateCard,
   upsertRateCardItem,
