@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { formatCurrency, formatDate, cn } from '../../lib/utils'
+import { developerAssignmentBudget } from '../../lib/pricing'
 import {
   PageHeader, Button, MetricCard, Card, Chip, Icon, EmptyState, Skeleton,
 } from '../../components/stitch'
@@ -66,7 +67,7 @@ const DeveloperAssignments = () => {
         .select(`
           id, agreed_budget, agreed_deliverables, assigned_at, is_completed,
           completed_at, leads_generated, amount_paid,
-          campaign:campaigns(id, title, property_name, property_location, end_date, status),
+          campaign:campaigns(id, title, property_name, property_location, end_date, status, total_budget, creator_budget),
           creator:creator_profiles(id, profiles:profiles(full_name, avatar_url))
         `)
         .in('campaign_id', campaignIds)
@@ -271,7 +272,7 @@ const DeveloperAssignments = () => {
                       </div>
                       <div className="text-right">
                         <p className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Budget</p>
-                        <p className="font-data-mono text-on-surface">{formatCurrency(a.agreed_budget || 0)}</p>
+                        <p className="font-data-mono text-on-surface">{formatCurrency(developerAssignmentBudget(a.agreed_budget, a.campaign))}</p>
                       </div>
                     </div>
                   </Card>
